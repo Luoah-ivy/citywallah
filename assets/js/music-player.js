@@ -620,7 +620,7 @@ And I'll write your name`
       try {
         localStorage.setItem(STATE_KEY, JSON.stringify({
           current: current,
-          volume: audio.volume,
+          volume: parseFloat(volumeEl.value) || audio.volume,
           mode: mode,
           time: audio.currentTime || 0,
           playing: !audio.paused
