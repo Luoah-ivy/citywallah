@@ -5,12 +5,21 @@
   </button>
 
   <div class="mp-panel" id="mp-panel" hidden>
-    <button type="button" class="mp-close" id="mp-close" aria-label="收起播放器">&times;</button>
+    <div class="mp-panel-head">
+      <span class="mp-panel-title">🎵 音乐</span>
+      <div class="mp-head-actions">
+        <button type="button" class="mp-mode-btn" id="mp-mode-btn" title="切换简略 / 完整视图">简略</button>
+        <label class="mp-pin" title="固定面板，鼠标移出不收起">
+          <input type="checkbox" id="mp-pin"> 固定
+        </label>
+        <button type="button" class="mp-close" id="mp-close" aria-label="收起播放器">&times;</button>
+      </div>
+    </div>
 
     <div class="mp-main">
       <div class="mp-disc-wrap">
         <div class="mp-disc" id="mp-disc">
-          <img class="mp-disc-cover" id="mp-cover" alt="专辑封面">
+          <img class="mp-disc-cover" id="mp-cover" alt="专辑封面" decoding="async">
         </div>
       </div>
 
@@ -44,11 +53,13 @@
       </div>
     </div>
 
+    <div class="mp-lyrics" id="mp-lyrics"></div>
+
     <ul class="mp-list" id="mp-list"></ul>
   </div>
 </div>
 
-<audio id="mp-audio" preload="metadata" crossorigin="anonymous"></audio>
+<audio id="mp-audio" preload="auto" crossorigin="anonymous"></audio>
 <script>window.MP_BASE = "{{ '/assets' | relative_url }}";</script>
 
 <style>
@@ -100,7 +111,7 @@
     left: 0;
     bottom: 0;
     width: 340px;
-    padding: 18px 16px 14px;
+    padding: 14px 16px 12px;
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
@@ -117,10 +128,35 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* 头部 */
+  .mp-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .mp-panel-title { font-weight: 700; font-size: 15px; }
+  .mp-head-actions { display: flex; align-items: center; gap: 10px; }
+  .mp-mode-btn {
+    background: rgba(128, 128, 128, 0.15);
+    border: none;
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    color: inherit;
+  }
+  .mp-mode-btn:hover { background: rgba(128, 128, 128, 0.25); }
+  .mp-pin {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    opacity: 0.75;
+    cursor: pointer;
+  }
+  .mp-pin input { accent-color: var(--primary-color, #B23A2E); cursor: pointer; }
   .mp-close {
-    position: absolute;
-    top: 8px;
-    right: 10px;
     background: none;
     border: none;
     font-size: 20px;
@@ -135,7 +171,6 @@
     display: flex;
     gap: 16px;
     align-items: center;
-    margin-bottom: 12px;
   }
 
   /* 黑胶唱片 */
@@ -242,10 +277,25 @@
     cursor: pointer;
   }
 
+  /* 歌词区 */
+  .mp-lyrics {
+    margin: 12px 0 4px;
+    max-height: 96px;
+    overflow-y: auto;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.7;
+    opacity: 0.8;
+    scroll-behavior: smooth;
+  }
+  .mp-lyrics .mp-lyric-line { padding: 2px 0; }
+  .mp-lyrics .mp-lyric-line.active { color: var(--primary-color, #B23A2E); font-weight: 700; }
+  .mp-lyrics .mp-lyric-empty { opacity: 0.5; }
+
   /* 曲目清单 */
   .mp-list {
     list-style: none;
-    margin: 0;
+    margin: 8px 0 0;
     padding: 0;
     border-top: 1px solid rgba(128, 128, 128, 0.2);
   }
@@ -280,6 +330,12 @@
     font-size: 11px;
     opacity: 0.6;
   }
+
+  /* 简略模式：隐藏转盘、歌词与清单，面板收紧 */
+  .mp-panel.compact .mp-disc-wrap,
+  .mp-panel.compact .mp-lyrics,
+  .mp-panel.compact .mp-list { display: none; }
+  .mp-panel.compact { width: 280px; }
 
   @media (max-width: 480px) {
     .mp-panel { width: calc(100vw - 40px); }
