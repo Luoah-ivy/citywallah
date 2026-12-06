@@ -10,9 +10,6 @@
       <span class="mp-panel-title">🎵 我的音乐</span>
       <div class="mp-head-actions">
         <button type="button" class="mp-mode-btn" id="mp-mode-btn" title="切换简略 / 完整视图">展开</button>
-        <label class="mp-pin" title="固定面板，鼠标移出不收起">
-          <input type="checkbox" id="mp-pin"> 固定
-        </label>
         <button type="button" class="mp-close" id="mp-close" aria-label="收起播放器">&times;</button>
       </div>
     </div>
@@ -163,15 +160,6 @@
     color: inherit;
   }
   .mp-mode-btn:hover { background: rgba(120, 155, 180, 0.28); }
-  .mp-pin {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    opacity: 0.75;
-    cursor: pointer;
-  }
-  .mp-pin input { accent-color: var(--mp-accent-deep); cursor: pointer; }
   .mp-close {
     background: none;
     border: none;
