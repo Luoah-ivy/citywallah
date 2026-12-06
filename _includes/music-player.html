@@ -10,9 +10,7 @@
     <div class="mp-main">
       <div class="mp-disc-wrap">
         <div class="mp-disc" id="mp-disc">
-          <div class="mp-disc-label">
-            <span class="mp-disc-hole"></span>
-          </div>
+          <img class="mp-disc-cover" id="mp-cover" alt="专辑封面">
         </div>
       </div>
 
@@ -152,20 +150,12 @@
     align-items: center;
     justify-content: center;
   }
-  .mp-disc-label {
+  .mp-disc-cover {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: var(--primary-color, #B23A2E);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .mp-disc-hole {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #fff;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
   }
   .mp-disc.spinning { animation: mp-spin 8s linear infinite; }
   @keyframes mp-spin { to { transform: rotate(360deg); } }
@@ -270,6 +260,13 @@
   }
   .mp-item:hover { background: rgba(128, 128, 128, 0.12); }
   .mp-item.active { background: rgba(178, 58, 46, 0.12); }
+  .mp-item-cover {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
   .mp-item.active .mp-item-title { color: var(--primary-color, #B23A2E); font-weight: 700; }
   .mp-item-title {
     flex: 1 1 auto;
