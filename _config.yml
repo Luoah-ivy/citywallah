@@ -97,7 +97,7 @@ navigation:
 
 # Footer Configuration
 footer:
-  copyright_text: "© 2026 明清城墙研究项目 · Luoah"
+  copyright_text: "明清城墙研究项目 · Luoah"
   show_theme_credit: false
   theme_name: "Spectrum"
   theme_url: "https://github.com/dudududukim/spectrum"
