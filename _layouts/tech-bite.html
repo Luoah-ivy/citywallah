@@ -28,6 +28,24 @@ layout: default
             {{ content }}
         </article>
 
+        <!-- Giscus 评论区 -->
+        <section class="giscus-comments">
+            <script src="https://giscus.app/client.js"
+                data-repo="Luoah-ivy/citywallah"
+                data-repo-id="R_kgDOWIgs8A"
+                data-category="Announcements"
+                data-category-id="DIC_kwDOWIgs8M4DMxyT"
+                data-mapping="pathname"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="preferred_color_scheme"
+                data-lang="zh-CN"
+                crossorigin="anonymous"
+                async>
+            </script>
+        </section>
+
         <!-- Navigation to other tech bites -->
         <nav class="post-navigation">
             {% assign tech_bites = site.tech-bites | sort: 'date' %}
