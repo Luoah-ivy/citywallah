@@ -76,13 +76,15 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.5);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--primary-color, #B23A2E), #7d241c);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    backdrop-filter: blur(14px) saturate(180%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   .mp-fab:hover { transform: scale(1.06); }
@@ -103,29 +105,36 @@
     background: var(--primary-color, #B23A2E);
   }
 
-  .mp-panel[hidden] { display: none !important; }
-
-  /* 展开态：卡片面板 */
+  /* 展开态：毛玻璃卡片面板 */
   .mp-panel {
     position: absolute;
     left: 0;
     bottom: 0;
     width: 340px;
     padding: 14px 16px 12px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
     color: #222;
-    animation: mp-pop 0.18s ease;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    transform-origin: bottom left;
+    transition: opacity 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.24s;
+  }
+  .mp-panel.open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
   body.dark-mode .mp-panel {
-    background: rgba(28, 28, 28, 0.96);
+    background: rgba(30, 30, 34, 0.55);
+    border-color: rgba(255, 255, 255, 0.12);
     color: #eee;
-  }
-
-  @keyframes mp-pop {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
   }
 
   /* 头部 */
@@ -280,7 +289,7 @@
   /* 歌词区 */
   .mp-lyrics {
     margin: 12px 0 4px;
-    max-height: 96px;
+    max-height: 110px;
     overflow-y: auto;
     text-align: center;
     font-size: 12.5px;
