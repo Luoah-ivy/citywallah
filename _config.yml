@@ -11,7 +11,7 @@ timezone: UTC
 # Site Identity
 site:
   title: "明清城墙研究"
-  description: "南京郑和外国语学校初中二年级语文综合性研究性学习项目 - Produced by Luoah"
+  description: "南京郑和外国语学校初中二年级语文综合性研究性学习项目 · 中国明清城墙（南京）"
   url: "https://Luoah-ivy.github.io"
   baseurl: "/citywallah"
   author: "Luoah-ivy"
@@ -20,8 +20,8 @@ site:
 # Theme Configuration
 site_theme:
   colors:
-    primary: "#3498db"  # Change this color to customize your entire theme!
-  
+    primary: "#B23A2E"  # 城墙朱红，改这一个颜色即可定制全站
+
   typography:
     font_family: "Lato"
     font_weights:
@@ -46,10 +46,10 @@ site_theme:
 
 # Personal Information
 personal:
-  name: "Duhyeon Kim"
-  tagline: "spectrum jekyll owner"
-  bio: "Developer passionate about technology, hardware, and continuous learning"
-  location: "Seoul, Korea"
+  name: "Luoah"
+  tagline: "明清城墙研究性学习项目"
+  bio: "南京郑和外国语学校初二学生，围绕中国明清城墙（以南京城墙为重点）开展语文综合性研究性学习，整理史料、考察记录与随笔心得。"
+  location: "南京"
 
 # Social Media Links
 social:
@@ -57,16 +57,16 @@ social:
   platforms:
     email:
       enabled: true
-      url: "mailto:kdhluck@naver.com"
+      url: "mailto:3385531450@qq.com"
       label: "Email"
       icon: "fa-solid fa-envelope"
     github:
       enabled: true
-      url: "https://github.com/dudududukim"
+      url: "https://github.com/Luoah-ivy"
       label: "GitHub"
       icon: "fa-brands fa-github"
     linkedin:
-      enabled: true
+      enabled: false
       url: "https://www.linkedin.com/in/duhyeon-kim-6623082b1/"
       label: "LinkedIn"
       icon: "fa-brands fa-linkedin"
@@ -91,14 +91,14 @@ accessibility:
 
 # Navigation Configuration
 navigation:
-  home_text: "Home"
+  home_text: "首页"
   show_social: true
   social_position: "right"
 
 # Footer Configuration
 footer:
-  copyright_text: "All rights reserved."
-  show_theme_credit: true
+  copyright_text: "© 2026 明清城墙研究项目 · Luoah"
+  show_theme_credit: false
   theme_name: "Spectrum"
   theme_url: "https://github.com/dudududukim/spectrum"
 
@@ -106,51 +106,47 @@ footer:
 content:
   pages:
     about:
-      title: "About"
-      welcome_message: "Welcome 🤗"
-      intro_text: "I'm Duhyeon Kim, an Electrical and Electronic Engineering major from Korea University. I have a broad curiosity about all things AI, and I enjoy diving deep into areas where I can focus and grow."
-      main_description: "My hope is that, even if just a little, the path I take will leave something valuable for humanity. My dreams are big, but I'm still figuring out how to make them a reality."
+      title: "关于项目"
+      welcome_message: "欢迎来到本项目 🤗"
+      intro_text: "这是南京郑和外国语学校初中二年级语文综合性研究性学习项目，研究主题为中国明清城墙，重点考察南京城墙。"
+      main_description: "网站整理了研究过程中查阅的史料、实地考察记录、数据资料与随笔心得，希望通过文字与图片，呈现南京城墙作为京师城池的历史价值，以及中国明清城墙联合申遗的整体图景。"
       sections:
-        - title: "Areas of Study & Work"
-          content: "Here are a few topics I've studied or worked on:\n\n- Computer vision / NLP\n- FPGA & VLSI\n- Computer architecture"
-      closing_text: "🌈 Wishing everyone a wonderful day!"
-    
+        - title: "研究内容"
+          content: "- 南京城墙的本体数据与四重城垣格局\n- 中国明清城墙三次列入预备名单的历程\n- 14 城联合申遗体系与南京的牵头地位\n- 城墙砖文、瓮城、藏兵洞等营造细节"
+      closing_text: "🌈 感谢浏览，欢迎在文章下方留言交流。"
+
     tech_bites:
-      title: "Tech Bites"
-      description: "Daily tech insights and discoveries"
+      title: "研究文章"
+      description: "研究资料、考察记录与随笔心得"
       list_page:
-        welcome_message: "Welcome to my collection of tech insights!"
-        intro_text: "Here you'll find bite-sized posts covering everything from JavaScript tips to performance optimization techniques, accessibility best practices, and modern web development workflows."
-        description: "Each post is designed to be a quick read while providing practical, actionable information that you can apply to your own projects. Whether you're a seasoned developer or just starting out, there's something here for everyone."
-        categories_title: "Categories"
+        welcome_message: "欢迎来到研究文章栏目！"
+        intro_text: "这里收录项目组成员撰写的研究笔记、资料整理、实地考察记录和学习随笔。"
+        description: "每篇文章围绕明清城墙的一个侧面展开，既有史料梳理，也有我们自己的观察与思考。"
+        categories_title: "研究分类"
         categories:
-          - name: "JavaScript"
-            description: "Modern ES6+ features, frameworks, and best practices"
-          - name: "CSS"
-            description: "Layout techniques, animations, and responsive design"
-          - name: "Performance"
-            description: "Optimization strategies and Core Web Vitals"
-          - name: "Accessibility"
-            description: "Building inclusive web experiences"
-          - name: "Development"
-            description: "Workflows, tools, and productivity tips"
-        closing_text: "Browse through the posts below, or use the category filter to find content that interests you most."
+          - name: "研究资料"
+            description: "史料梳理、数据整理与背景考据"
+          - name: "考察记录"
+            description: "实地走访南京城墙与相关遗迹的记录"
+          - name: "随笔心得"
+            description: "研究过程中的感想、收获与思考"
+        closing_text: "浏览以下文章，或通过分类筛选感兴趣的内容。"
       card:
-        read_more_text: "Read More"
+        read_more_text: "阅读全文"
         min_read_text: "min read"
       navigation:
-        previous_text: "← Previous"
-        next_text: "Next →"
-    
+        previous_text: "← 上一篇"
+        next_text: "下一篇 →"
+
     films:
-      title: "Films"
-      description: "Photography collection showcasing moments captured through the lens"
-  
+      title: "考察相册"
+      description: "城墙考察与项目相关影像记录"
+
   ui:
     buttons:
-      view_all_tech_bites: "View All Tech Bites"
-      read_more: "Read More"
-    
+      view_all_tech_bites: "查看全部研究文章"
+      read_more: "阅读全文"
+
     pagination:
       showing_text: "Showing"
       of_text: "of"
@@ -158,10 +154,10 @@ content:
       page_text: "Page"
       previous_text: "Previous"
       next_text: "Next"
-    
+
     error:
       404:
-        title: "Page Not Found"
+        title: "页面未找到"
         message: "Sorry, the page you're looking for doesn't exist."
         suggestion: "You might want to go back to the homepage or check out our tech bites."
         back_home_text: "Back to Home"
@@ -172,20 +168,19 @@ homepage_sections:
     enabled: true
     show_count: 5
     show_read_more_button: true
-    custom_title: "Recent Tech Bites"  # Optional override
-  
+    custom_title: "最新研究文章"
+
   films_preview:
     enabled: true
     show_count: 6
     show_view_all_button: true
-    custom_title: "Recent Films"    # Optional override
+    custom_title: "考察相册"
     animation_duration: 60
-  
-  # Future extensibility
+
   papers_preview:
     enabled: false
     show_count: 3
-  
+
   gallery_preview:
     enabled: false
     show_count: 8
@@ -193,24 +188,24 @@ homepage_sections:
 # Design Customization (maintain current defaults)
 design_options:
   tech_bite_cards:
-    compact_mode: true          # Current ultra-compact design
+    compact_mode: true
     show_excerpts: true
     show_reading_time: true
     max_excerpt_length: 150
-  
+
   gallery_track:
     auto_scroll: true
-    scroll_speed: 60           # Current animation duration
+    scroll_speed: 60
     show_overlay_on_hover: true
-    
+
   navigation:
     fixed_position: true
     show_breadcrumbs: true
-    social_position: "right"   # Current position
-  
+    social_position: "right"
+
   footer:
-    show_theme_credit: true    # Current setting
-    compact_layout: true       # Current design
+    show_theme_credit: false
+    compact_layout: true
 
 # Section Configuration
 sections:
@@ -220,7 +215,7 @@ sections:
     show_categories: true
     show_dates: true
     pagination: 10
-  
+
   gallery_track:
     enabled: true
     image_count: 6
