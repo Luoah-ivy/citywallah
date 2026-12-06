@@ -6,9 +6,9 @@
   "use strict";
 
   var TRACKS = [
-    { title: "爱爱爱", artist: "方大同", file: "ai-ai-ai.mp3" },
-    { title: "麦恩莉 (My only)", artist: "方大同", file: "mai-enli.mp3" },
-    { title: "Love Song", artist: "方大同", file: "love-song.mp3" }
+    { title: "爱爱爱", artist: "方大同", file: "ai-ai-ai.mp3", cover: "cover-ai-ai-ai.jpg" },
+    { title: "麦恩莉 (My only)", artist: "方大同", file: "mai-enli.mp3", cover: "cover-mai-enli.jpg" },
+    { title: "Love Song", artist: "方大同", file: "love-song.mp3", cover: "cover-love-song.jpg" }
   ];
 
   function $(id) { return document.getElementById(id); }
@@ -34,7 +34,8 @@
 
     if (!audio || !fab || !panel) return;
 
-    var base = (window.MP_BASE || "/assets") + "/audio/";
+    var audioBase = (window.MP_BASE || "/assets") + "/audio/";
+    var coverBase = (window.MP_BASE || "/assets") + "/images/covers/";
     var current = 0;
 
     function formatTime(sec) {
@@ -50,12 +51,17 @@
       TRACKS.forEach(function (t, i) {
         var li = document.createElement("li");
         li.className = "mp-item" + (i === current ? " active" : "");
+        var coverImg = document.createElement("img");
+        coverImg.className = "mp-item-cover";
+        coverImg.src = coverBase + t.cover;
+        coverImg.alt = t.title;
         var titleSpan = document.createElement("span");
         titleSpan.className = "mp-item-title";
         titleSpan.textContent = t.title;
         var artistSpan = document.createElement("span");
         artistSpan.className = "mp-item-artist";
         artistSpan.textContent = t.artist;
+        li.appendChild(coverImg);
         li.appendChild(titleSpan);
         li.appendChild(artistSpan);
         li.addEventListener("click", function () {
@@ -71,7 +77,9 @@
       var track = TRACKS[current];
       titleEl.textContent = track.title;
       artistEl.textContent = track.artist;
-      audio.src = base + track.file;
+      audio.src = audioBase + track.file;
+      var coverEl = $("mp-cover");
+      if (coverEl) coverEl.src = coverBase + track.cover;
       progressFill.style.width = "0%";
       curEl.textContent = "0:00";
       durEl.textContent = "0:00";
