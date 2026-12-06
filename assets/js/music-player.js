@@ -215,7 +215,6 @@ Love 你就像那夏天的凉风
     var modeBtn = $("mp-mode-btn");
     var modeModeBtn = $("mp-mode");
     var modeModeIcon = $("mp-mode-icon");
-    var pinChk = $("mp-pin");
 
     if (!audio || !fab || !panel) return;
 
