@@ -275,6 +275,216 @@ My heart 并无所求
 多久 每天都在期待
 有时候 转一个弯的幸福
 才是最真的幸福`
+    },
+    {
+      title: "Welcome To New York",
+      artist: "Taylor Swift",
+      file: "welcome-new-york.mp3",
+      cover: "cover-1989.jpg",
+      lyric: `Walking through a crowd
+The village is aglow
+Kaleidoscope of loud heartbeats under coats
+Everybody here wanted something more
+Searching for a sound we hadn't heard before
+And it said
+Welcome to New York
+It's been waiting for you
+Welcome to New York
+Welcome to New York
+Welcome to New York
+It's been waiting for you
+Welcome to New York
+Welcome to New York
+It's a new soundtrack I could dance to this beat, beat
+Forevermore
+The lights are so bright
+But they never blind me, me
+Welcome to New York
+It's been waiting for you
+Welcome to New York
+Welcome to New York
+When we first dropped our bags
+On apartment floors
+Took our broken hearts
+Put them in a drawer
+Everybody here was someone else before
+And you can want who you want
+Boys and boys and girls and girls
+Welcome to New York
+It's been waiting for you
+Welcome to New York
+Welcome to New York
+Welcome to New York
+It's been waiting for you
+Welcome to New York
+Welcome to New York
+It's a new soundtrack I could dance to this beat, beat
+Forevermore
+The lights are so bright
+But they never blind me, me
+Welcome to New York
+It's been waiting for you
+Welcome to New York
+Welcome to New York
+Like any great love
+It keeps you guessing
+Like any real love
+It's ever changing
+Like any true love
+It drives you crazy
+But you know you wouldn't change Anything, anything, anything…
+Welcome to New York
+It's been waiting for you
+Welcome to New York
+Welcome to New York
+Welcome to New York
+It's been waiting for you
+Welcome to New York
+Welcome to New York
+It's a new soundtrack I could dance to this beat
+The lights are so bright
+But they never blind me
+(Welcome to New York) new soundtrack
+It's been waiting for you
+(Welcome to New York) The lights are so bright
+But they never blind me
+(Welcome to New York) so bright
+But they never blind me
+(Welcome to New York)`
+    },
+    {
+      title: "Style",
+      artist: "Taylor Swift",
+      file: "style.mp3",
+      cover: "cover-1989.jpg",
+      lyric: `Midnight, you come and pick me up, no headlights
+Long drive, could end in burning flames or paradise
+Fade into view, oh,
+It's been a while since I have even heard from you
+(Heard from you)
+I should just tell you to leave 'cause I
+Know exactly where it leads but I
+Watch it go round and round each time
+You got that James Dean daydream look in your eye
+And I got that red lip, classic thing that you like
+And when we go crashing down, we come back every time
+'Cause we never go out of style, we never go out of style
+You've got that long hair slick back, white t-shirt
+And I got that good girl faith and a tight little skirt
+And when we go crashing down, we come back every time
+'Cause we never go out of style, we never go out of style
+So it goes, he can't keep his wild eyes on the road
+Takes me home, lights are off he's taking off his coat
+(Hm yeah)
+I say "I've heard that you've been out and about with some other girl"
+(Some other girl)
+He says "What you've heard is true but I
+Can't stop thinking about you and I."
+I said "I've been there too a few times"
+'Cause you got that James Dean daydream look in your eye
+And I got that red lip, classic thing that you like
+And when we go crashing down, we come back every time
+'Cause we never go out of style, we never go out of style
+You've got that long hair slick back, white t-shirt
+And I got that good girl faith and a tight little skirt
+(A tight little skirt)
+And when we go crashing down, we come back every time
+'Cause we never go (We never go) out of style, we never go out of style
+Take me home
+Just take me home
+Yeah just take me home, oh
+(Out of style) You got that James Dean daydream look in your eye
+And I got that red lip, classic thing that you like
+And when we go crashing down, we come back every time
+'Cause we never go out of style, we never go out of style`
+    },
+    {
+      title: "Blank Space",
+      artist: "Taylor Swift",
+      file: "blank-space.mp3",
+      cover: "cover-1989.jpg",
+      lyric: `Nice to meet you, where you been?
+I could show you incredible things
+Magic, madness, heaven, sin
+Saw you there and I thought
+Oh my God, look at that face
+You look like my next mistake
+Love's a game, wanna play?
+New money, suit and tie
+I can read you like a magazine
+Ain't it funny, rumors fly
+And I know you heard about me
+So hey, let's be friends
+I'm dying to see how this one ends
+Grab your passport and my hand
+I can make the bad guys good for a weekend
+So it's gonna be forever
+Or it's gonna go down in flames
+You can tell me when it's over
+If the high was worth the pain
+Got a long list of ex-lovers
+They'll tell you I'm insane
+'Cause you know I love the players
+And you love the game
+'Cause we're young and we're reckless
+We'll take this way too far
+It'll leave you breathless
+Or with a nasty scar
+Got a long list of ex-lovers
+They'll tell you I'm insane
+But I've got a blank space, baby
+And I'll write your name
+Cherry lips, crystal skies
+I could show you incredible things
+Stolen kisses, pretty lies
+You're the King, baby, I'm your Queen
+Find out what you want
+Be that girl for a month
+Wait, the worst is yet to come, oh no
+Screaming, crying, perfect storms
+I can make all the tables turn
+Rose garden filled with thorns
+Keep you second guessing like
+"Oh my God, who is she?"
+I get drunk on jealousy
+But you'll come back each time you leave
+'Cause, darling, I'm a nightmare dressed like a daydream
+So it's gonna be forever
+Or it's gonna go down in flames
+You can tell me when it's over
+If the high was worth the pain
+Got a long list of ex-lovers
+They'll tell you I'm insane
+'Cause you know I love the players
+And you love the game
+'Cause we're young and we're reckless
+We'll take this way too far
+It'll leave you breathless
+Or with a nasty scar
+Got a long list of ex-lovers
+They'll tell you I'm insane
+But I've got a blank space, baby
+And I'll write your name
+Boys only want love if it's torture
+Don't say I didn't say, I didn't warn ya
+Boys only want love if it's torture
+Don't say I didn't say, I didn't warn ya
+So it's gonna be forever
+Or it's gonna go down in flames
+You can tell me when it's over
+If the high was worth the pain
+Got a long list of ex-lovers
+They'll tell you I'm insane
+'Cause you know I love the players
+And you love the game
+'Cause we're young and we're reckless
+We'll take this way too far
+It'll leave you breathless
+Or with a nasty scar
+Got a long list of ex-lovers
+They'll tell you I'm insane
+But I've got a blank space, baby
+And I'll write your name`
     }
   ];
 
