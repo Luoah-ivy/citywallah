@@ -524,7 +524,7 @@ And I'll write your name`
     var MODES = ["list", "single", "random"];
     var MODE_META = {
       list: { icon: "fa-repeat", title: "列表循环" },
-      single: { icon: "fa-repeat-1", title: "单曲循环" },
+      single: { icon: "fa-repeat", title: "单曲循环", one: true },
       random: { icon: "fa-shuffle", title: "随机播放" }
     };
     var mode = "list";
@@ -683,6 +683,8 @@ And I'll write your name`
       var meta = MODE_META[mode];
       modeModeIcon.className = "fa-solid " + meta.icon;
       if (modeModeBtn) modeModeBtn.title = meta.title;
+      var oneBadge = $("mp-mode-one");
+      if (oneBadge) oneBadge.classList.toggle("show", !!meta.one);
     }
 
     function cycleMode() {
