@@ -2,26 +2,26 @@
 # =======================
 
 primary:
-  - title: "Home"
+  - title: "首页"
     url: "/"
     icon: "fa-solid fa-home"
-  - title: "Tech Bites"
+  - title: "研究文章"
     url: "/tech-bites/"
     icon: "fa-solid fa-code"
-  - title: "Films"
+  - title: "考察相册"
     url: "/films/"
     icon: "fa-solid fa-camera"
+  - title: "关于项目"
+    url: "/about/"
+    icon: "fa-solid fa-user"
   - title: "Papers"
     url: "/papers/"
     icon: "fa-solid fa-file-text"
-    enabled: false  # Disabled until implemented
-  - title: "About"
-    url: "/about/"
-    icon: "fa-solid fa-user"
+    enabled: false
   - title: "Gallery"
     url: "/gallery/"
     icon: "fa-solid fa-images"
-    enabled: false  # Disabled until implemented
+    enabled: false
 
 # Footer navigation
 footer:
