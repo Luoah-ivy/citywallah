@@ -332,7 +332,15 @@
     margin: 8px 0 0;
     padding: 0;
     border-top: 1px solid rgba(128, 128, 128, 0.2);
+    max-height: 156px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.4) transparent;
   }
+  .mp-list::-webkit-scrollbar { width: 5px; }
+  .mp-list::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.4); border-radius: 4px; }
+  .mp-list::-webkit-scrollbar-track { background: transparent; }
   .mp-item {
     display: flex;
     align-items: center;
