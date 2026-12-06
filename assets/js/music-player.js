@@ -213,6 +213,8 @@ Love 你就像那夏天的凉风
     var listEl = $("mp-list");
     var lyricsEl = $("mp-lyrics");
     var modeBtn = $("mp-mode-btn");
+    var modeModeBtn = $("mp-mode");
+    var modeModeIcon = $("mp-mode-icon");
     var pinChk = $("mp-pin");
 
     if (!audio || !fab || !panel) return;
@@ -221,6 +223,14 @@ Love 你就像那夏天的凉风
     var coverBase = (window.MP_BASE || "/assets") + "/images/covers/";
     var current = 0;
     var compact = false;
+
+    var MODES = ["list", "single", "random"];
+    var MODE_META = {
+      list: { icon: "fa-repeat", title: "列表循环" },
+      single: { icon: "fa-repeat-1", title: "单曲循环" },
+      random: { icon: "fa-shuffle", title: "随机播放" }
+    };
+    var mode = "list";
 
     function formatTime(sec) {
       if (!isFinite(sec) || isNaN(sec)) return "0:00";
@@ -349,6 +359,38 @@ Love 你就像那夏天的凉风
     function prevTrack() { loadTrack(current - 1); audio.play().catch(function () {}); }
     function nextTrack() { loadTrack(current + 1); audio.play().catch(function () {}); }
 
+    function updateModeIcon() {
+      if (!modeModeIcon) return;
+      var meta = MODE_META[mode];
+      modeModeIcon.className = "fa-solid " + meta.icon;
+      if (modeModeBtn) modeModeBtn.title = meta.title;
+    }
+
+    function cycleMode() {
+      var idx = MODES.indexOf(mode);
+      mode = MODES[(idx + 1) % MODES.length];
+      updateModeIcon();
+    }
+
+    function randomIndex() {
+      if (TRACKS.length <= 1) return 0;
+      var r;
+      do { r = Math.floor(Math.random() * TRACKS.length); } while (r === current);
+      return r;
+    }
+
+    function handleEnded() {
+      if (mode === "single") {
+        loadTrack(current);
+        audio.play().catch(function () {});
+      } else if (mode === "random") {
+        loadTrack(randomIndex());
+        audio.play().catch(function () {});
+      } else {
+        nextTrack();
+      }
+    }
+
     // ===== 事件绑定 =====
     fab.addEventListener("click", togglePanel);
     if (closeBtn) closeBtn.addEventListener("click", closePanel);
@@ -363,6 +405,7 @@ Love 你就像那夏天的凉风
     playBtn.addEventListener("click", togglePlay);
     prevBtn.addEventListener("click", prevTrack);
     nextBtn.addEventListener("click", nextTrack);
+    if (modeModeBtn) modeModeBtn.addEventListener("click", cycleMode);
 
     volumeEl.addEventListener("input", function () {
       audio.volume = parseFloat(volumeEl.value);
@@ -404,12 +447,13 @@ Love 你就像那夏天的凉风
       syncLyrics(audio.currentTime);
     });
 
-    audio.addEventListener("ended", nextTrack);
+    audio.addEventListener("ended", handleEnded);
     audio.addEventListener("error", function () {
       console.warn("音频加载失败:", TRACKS[current].file);
     });
 
     loadTrack(0);
+    updateModeIcon();
     audio.volume = parseFloat(volumeEl.value);
   }
 
