@@ -334,14 +334,22 @@ Love 你就像那夏天的凉风
 
     function openPanel() {
       panel.removeAttribute("hidden");
-      panel.classList.add("open");
       fab.setAttribute("aria-expanded", "true");
+      // 先让元素脱离 hidden，再在下一帧加 open，保证过渡动画真正触发
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          panel.classList.add("open");
+        });
+      });
     }
 
     function closePanel() {
       panel.classList.remove("open");
-      panel.setAttribute("hidden", "");
       fab.setAttribute("aria-expanded", "false");
+      // 等收起过渡结束后再隐藏，避免下一帧直接消失
+      setTimeout(function () {
+        if (!panel.classList.contains("open")) panel.setAttribute("hidden", "");
+      }, 320);
     }
 
     function togglePanel() {
@@ -381,7 +389,7 @@ Love 你就像那夏天的凉风
 
     function handleEnded() {
       if (mode === "single") {
-        loadTrack(current);
+        audio.currentTime = 0;
         audio.play().catch(function () {});
       } else if (mode === "random") {
         loadTrack(randomIndex());
