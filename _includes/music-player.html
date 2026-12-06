@@ -59,6 +59,14 @@
 
       <div class="mp-lyrics" id="mp-lyrics"></div>
 
+      <div class="mp-toolbar">
+        <div class="mp-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="mp-search" placeholder="搜索歌曲 / 歌手 / 专辑" autocomplete="off">
+        </div>
+      </div>
+      <div class="mp-albums" id="mp-albums"></div>
+
       <ul class="mp-list" id="mp-list"></ul>
     </div>
   </div>
@@ -380,15 +388,81 @@
     text-overflow: ellipsis;
     font-size: 13px;
   }
-  .mp-item-artist {
+  .mp-item-meta {
     flex: 0 0 auto;
+    max-width: 42%;
     font-size: 11px;
     opacity: 0.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 搜索框 */
+  .mp-toolbar { margin: 8px 0 0; }
+  .mp-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(120, 155, 180, 0.14);
+    border-radius: 10px;
+    padding: 7px 10px;
+  }
+  .mp-search i { font-size: 12px; opacity: 0.55; }
+  .mp-search input {
+    flex: 1 1 auto;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    color: inherit;
+    min-width: 0;
+  }
+  .mp-search input::placeholder { opacity: 0.5; }
+
+  /* 专辑筛选栏 */
+  .mp-albums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 0;
+  }
+  .mp-chip {
+    border: 1px solid rgba(120, 155, 180, 0.35);
+    background: transparent;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.75;
+    transition: background 0.15s ease, opacity 0.15s ease;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mp-chip:hover { background: rgba(120, 155, 180, 0.14); }
+  .mp-chip.active {
+    background: var(--mp-accent);
+    border-color: var(--mp-accent);
+    color: #33475a;
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  .mp-empty {
+    padding: 14px 6px;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.5;
   }
 
   /* 简略模式：隐藏歌词与清单，面板收紧 */
   .mp-panel.compact .mp-lyrics,
-  .mp-panel.compact .mp-list { display: none; }
+  .mp-panel.compact .mp-list,
+  .mp-panel.compact .mp-toolbar,
+  .mp-panel.compact .mp-albums { display: none; }
   .mp-panel.compact { width: 272px; }
 
   @media (max-width: 480px) {
