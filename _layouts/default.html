@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-        {% if page.title %}
+        {% if page.title and page.title != site.site.title %}
             {{ page.title }} - {{ site.site.title }}
         {% else %}
             {{ site.site.title }}
@@ -41,7 +41,7 @@
     <meta name="theme-color" content="{{ site.site_theme.colors.primary | default: '#3498db' }}">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ '/assets/images/favicon.ico' | relative_url }}">
+    <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
 
     <!-- Critical CSS - Prevents FOUC -->
     <style>
@@ -190,7 +190,7 @@
 
     <!-- JavaScript -->
     <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script>
-    <script src="{{ '/assets/js/music-player.js' | relative_url }}?v=17"></script>
+    <script src="{{ '/assets/js/music-player.js' | relative_url }}?v=18"></script>
 
     {% if page.custom_js %}
         <script>{{ page.custom_js }}</script>
