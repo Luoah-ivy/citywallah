@@ -584,6 +584,8 @@ And I'll write your name`
     var compact = true;
     var query = "";
     var albumFilter = "all";
+    var STATE_KEY = "mp-player-state-v1";
+    var lastSave = 0;
 
     var MODES = ["list", "single", "random"];
     var MODE_META = {
@@ -612,6 +614,25 @@ And I'll write your name`
       var m = Math.floor(sec / 60);
       var s = Math.floor(sec % 60);
       return m + ":" + (s < 10 ? "0" + s : s);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify({
+          current: current,
+          volume: audio.volume,
+          mode: mode,
+          time: audio.currentTime || 0,
+          playing: !audio.paused
+        }));
+      } catch (e) { /* 隐私模式等场景下忽略 */ }
+    }
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STATE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
     }
 
     function parseLrc(text) {
@@ -760,6 +781,7 @@ And I'll write your name`
       durEl.textContent = "0:00";
       renderList();
       renderLyrics();
+      saveState();
     }
 
     function openPanel() {
@@ -810,6 +832,7 @@ And I'll write your name`
       var idx = MODES.indexOf(mode);
       mode = MODES[(idx + 1) % MODES.length];
       updateModeIcon();
+      saveState();
     }
 
     function randomIndex() {
@@ -843,6 +866,7 @@ And I'll write your name`
 
     volumeEl.addEventListener("input", function () {
       audio.volume = parseFloat(volumeEl.value);
+      saveState();
     });
 
     if (searchEl) {
@@ -870,12 +894,14 @@ And I'll write your name`
       playIcon.classList.remove("fa-play");
       playIcon.classList.add("fa-pause");
       startSpin();
+      saveState();
     });
 
     audio.addEventListener("pause", function () {
       playIcon.classList.remove("fa-pause");
       playIcon.classList.add("fa-play");
       stopSpin();
+      saveState();
     });
 
     audio.addEventListener("timeupdate", function () {
@@ -886,6 +912,8 @@ And I'll write your name`
         durEl.textContent = formatTime(audio.duration);
       }
       syncLyrics(audio.currentTime);
+      var now = Date.now();
+      if (now - lastSave > 2000) { lastSave = now; saveState(); }
     });
 
     audio.addEventListener("ended", handleEnded);
@@ -893,12 +921,37 @@ And I'll write your name`
       console.warn("音频加载失败:", TRACKS[current].file);
     });
 
-    loadTrack(0);
+    var saved = loadState();
+    var startIndex = 0;
+    if (saved && Number.isInteger(saved.current) && saved.current >= 0 && saved.current < TRACKS.length) {
+      startIndex = saved.current;
+    }
+    if (saved && MODES.indexOf(saved.mode) !== -1) mode = saved.mode;
+
+    loadTrack(startIndex);
     renderAlbums();
     updateModeIcon();
     panel.classList.add("compact");
     if (modeBtn) modeBtn.textContent = "展开";
-    audio.volume = parseFloat(volumeEl.value);
+
+    if (saved && isFinite(saved.volume)) {
+      audio.volume = saved.volume;
+      volumeEl.value = saved.volume;
+    } else {
+      audio.volume = parseFloat(volumeEl.value);
+    }
+
+    // 恢复上次播放进度；若上次正在播放，尝试继续播放（可能被浏览器自动播放策略拦截）
+    if (saved && isFinite(saved.time) && saved.time > 0) {
+      var seekOnce = function () {
+        audio.removeEventListener("loadedmetadata", seekOnce);
+        if (isFinite(saved.time)) audio.currentTime = saved.time;
+      };
+      audio.addEventListener("loadedmetadata", seekOnce);
+    }
+    if (saved && saved.playing) {
+      audio.play().catch(function () { /* 自动播放被拦截时静默停留 */ });
+    }
   }
 
   if (document.readyState === "loading") {
