@@ -194,7 +194,7 @@ Love 你就像那夏天的凉风
     {
       title: "雨天",
       artist: "孙燕姿",
-      album: "未知专辑",
+      album: "My Story, Your Song",
       file: "yutian.mp3",
       cover: "cover-yutian.jpg",
       lyric: `站在十字路的交点
