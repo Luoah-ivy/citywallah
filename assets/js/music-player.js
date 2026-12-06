@@ -1,14 +1,193 @@
 /**
- * 悬浮黑胶音乐播放器（本地音源版）
+ * 悬浮黑胶音乐播放器（本地音源版 · 毛玻璃）
  * 曲目在 TRACKS 数组里配置，后续加歌只需加 { title, artist, file, cover, lyric }。
  */
 (function () {
   "use strict";
 
   var TRACKS = [
-    { title: "爱爱爱", artist: "方大同", file: "ai-ai-ai.mp3", cover: "cover-ai-ai-ai.jpg", lyric: "" },
-    { title: "麦恩莉 (My only)", artist: "方大同", file: "mai-enli.mp3", cover: "cover-mai-enli.jpg", lyric: "" },
-    { title: "Love Song", artist: "方大同", file: "love-song.mp3", cover: "cover-love-song.jpg", lyric: "" }
+    {
+      title: "爱爱爱",
+      artist: "方大同",
+      file: "ai-ai-ai.mp3",
+      cover: "cover-ai-ai-ai.jpg",
+      lyric: `在哪里记载 第一个桃花贼
+谁在 哪里典卖 第一支紫玉钗
+我在 这里见怪更怪
+见过电影里面人家的海 更想去看海
+唱过人家的爱 更想找爱
+你哭起来 我笑起来
+都为了 爱爱爱
+有一天翻开辞海找不到爱
+花不开 树不摆 还是更畅快
+爱 还是会期待
+还是觉得孤单太失败 我爱故我在
+找到爱 幸福的人 肯不肯躲起来
+正在 寂寞的人 能不能站起来
+我在 这里陪你无奈
+看过小说里面人家等待 更习惯等待
+唱过人家的爱 更想找爱
+你喊出来 我静下来
+都为了 爱爱爱
+有一天翻开辞海找不到爱
+花不开 树不摆 还是更畅快
+爱 还是会期待
+还是觉得孤单太失败 我爱故我在
+挥不去满天满地的尘埃
+买不起满街口袋的品牌
+你闷起来 我傻起来 可以爱
+会不会整个时代只有一个告白
+谁不爱过不存在
+不明不白 不分好歹
+都为了 爱爱爱
+有一天翻开辞海找不到爱
+花不开 树不摆 还是更畅快
+爱 还是会期待
+还是觉得孤单太失败 我爱故我在`
+    },
+    {
+      title: "麦恩莉 (My only)",
+      artist: "方大同",
+      file: "mai-enli.mp3",
+      cover: "cover-mai-enli.jpg",
+      lyric: `曾经受过一些伤害
+曾经有些看不开
+却也胆怯迎接将来
+怕爱再卷来
+所以我已停止爱
+倒也过得挺自在
+我的爱 停泊在
+无风的海
+有点奇怪
+天使带你来
+叫我期待重新振作起来
+别让自己后悔
+把眼泪收回
+不跟谁 斗苦斗累
+感谢你的出现
+过去的往事就如烟
+在眼前 什么都 不欠
+你是下雨时的屋檐
+那份爱没时限
+幸福就在我们指尖
+感动得 模糊了 视线
+那憧憬的 一转眼
+一瞬间 就能实现
+在有生之年
+My only girl friend
+My only girl friend
+曾经有过一些时候
+以为所谓的自由
+是每个路口往后只有
+我一个人走
+曾经我以为成熟
+是寂寞能够承受
+收起了 孤独的
+那一双手
+有点奇怪
+天使带你来
+叫我期待重新振作起来
+别让自己后悔
+把眼泪收回
+不跟谁 斗苦斗累
+感谢你的出现
+过去的往事就如烟
+在眼前 什么都 不欠
+你是下雨时的屋檐
+那份爱没时限
+幸福就在我们指尖
+感动得 模糊了 视线
+那憧憬的 一转眼
+一瞬间 就能实现
+在有生之年
+不知道该怎么说
+感谢的话这么多
+你就像是救了我
+在广阔寂寞漩涡解脱
+感谢上天杰作
+管结果 是对 是错 是福 是祸
+使我 对爱再没那么多疑惑
+Oh it's hard to believe it
+Oh it's hard to believe it
+I don't believe it babe
+想不想到原来是你
+爱来爱去为了等你
+猜不猜到因为有你
+爱来爱去有了目的
+感谢你的出现
+过去的往事就如烟
+在眼前 什么都 不欠
+你是下雨时的屋檐
+那份爱没时限
+幸福就在我们指尖
+感动得 模糊了 视线
+那憧憬的 一转眼
+一瞬间 就能实现
+在有生之年
+My only girl friend
+My only girl friend`
+    },
+    {
+      title: "Love Song",
+      artist: "方大同",
+      file: "love-song.mp3",
+      cover: "cover-love-song.jpg",
+      lyric: `我写了这首歌 是一首简单的
+不复杂也不难唱的那一种歌
+这不是那种 只剩下那钢琴的歌
+也不是那种 不能只是朋友的歌
+这不是那种 两个人的故事写在一本小说
+那小说里有谁会在花田里犯了错
+这就是一首写给你听的一个
+Love song 一直想写一首
+Love song 你给了我一首
+Love song 那DJ会播放
+这也许会上榜
+不过我只想写出一首
+Love song 一直想写一首
+Love song 你给了我一首
+你就像那夏天的凉风
+吹过我的面孔 情翔飞
+在我心底 你就是我第一
+想说爱你
+我写了这首歌 是一首简单的
+不复杂也不难唱的那一种歌
+这不是那种 童话里会遇见的歌
+也不是那种 真真切切爱我的歌
+这不是那种 两个人的故事写在一本小说
+那小说里有谁陪她看流星再降落
+这就是一首写给你听的一个
+Love song 一直想写一首
+Love song 你给了我一首
+Love song 那DJ会播放
+这也许会上榜
+不过我只想写出一首
+Love song 一直想写一首
+Love song 你给了我一首
+你就像那夏天的凉风
+吹过我的面孔 情翔飞
+在我心底 你就是我第一
+想说爱你
+如果你是一幅画
+你会是最珍贵的一幅画
+如果那画家是梵高的话
+有何贵人前来有钱花
+个个向你求嫁
+梵高他说 你们都该回家
+又或者你是 melody 就是最动听
+所有的人都会跟着你齐唱
+就算在夜晚 你的星太亮
+让我忘了月亮代表我的
+Love song 你给了我一首
+Love song 那DJ会播放
+这也许会上榜
+不过我只想写出一首
+Love song 一直想写一首
+Love song 你给了我一首
+Love 你就像那夏天的凉风
+吹过我的 情翔飞
+在我心底 你就是我第一`
+    }
   ];
 
   function $(id) { return document.getElementById(id); }
@@ -65,25 +244,30 @@
       return lines;
     }
 
+    function hasLrcTag(text) { return /\[\d+:\d+/.test(text || ""); }
+
     function renderLyrics() {
       if (!lyricsEl) return;
-      var lines = parseLrc(TRACKS[current].lyric);
-      if (!lines.length) {
+      var text = TRACKS[current].lyric || "";
+      if (!text.trim()) {
         lyricsEl.innerHTML = '<div class="mp-lyric-empty">暂无歌词</div>';
         return;
       }
       lyricsEl.innerHTML = "";
+      var lines = hasLrcTag(text) ? parseLrc(text) : text.split(/\r?\n/).filter(function (l) { return l.trim(); });
       lines.forEach(function (ln) {
         var div = document.createElement("div");
         div.className = "mp-lyric-line";
-        div.textContent = ln.text;
+        div.textContent = typeof ln === "string" ? ln : ln.text;
         lyricsEl.appendChild(div);
       });
     }
 
     function syncLyrics(time) {
       if (!lyricsEl) return;
-      var lines = parseLrc(TRACKS[current].lyric);
+      var text = TRACKS[current].lyric || "";
+      if (!hasLrcTag(text)) return; // 纯文本歌词不做逐句高亮
+      var lines = parseLrc(text);
       if (!lines.length) return;
       var idx = 0;
       for (var i = 0; i < lines.length; i++) {
@@ -92,9 +276,7 @@
       var nodes = lyricsEl.querySelectorAll(".mp-lyric-line");
       nodes.forEach(function (n, i) { n.classList.toggle("active", i === idx); });
       var activeNode = nodes[idx];
-      if (activeNode) {
-        activeNode.scrollIntoView({ block: "center", behavior: "smooth" });
-      }
+      if (activeNode) activeNode.scrollIntoView({ block: "center", behavior: "smooth" });
     }
 
     function renderList() {
@@ -141,17 +323,17 @@
     }
 
     function openPanel() {
-      panel.removeAttribute("hidden");
+      panel.classList.add("open");
       fab.setAttribute("aria-expanded", "true");
     }
 
     function closePanel() {
-      panel.setAttribute("hidden", "");
+      panel.classList.remove("open");
       fab.setAttribute("aria-expanded", "false");
     }
 
     function togglePanel() {
-      if (panel.hasAttribute("hidden")) openPanel(); else closePanel();
+      if (panel.classList.contains("open")) closePanel(); else openPanel();
     }
 
     function togglePlay() {
@@ -169,7 +351,6 @@
     fab.addEventListener("click", togglePanel);
     if (closeBtn) closeBtn.addEventListener("click", closePanel);
 
-    // 鼠标悬停自动展开，移出时若未固定则收起
     if (player) {
       player.addEventListener("mouseenter", openPanel);
       player.addEventListener("mouseleave", function () {
@@ -188,12 +369,9 @@
     progress.addEventListener("click", function (e) {
       var rect = progress.getBoundingClientRect();
       var ratio = (e.clientX - rect.left) / rect.width;
-      if (isFinite(audio.duration)) {
-        audio.currentTime = ratio * audio.duration;
-      }
+      if (isFinite(audio.duration)) audio.currentTime = ratio * audio.duration;
     });
 
-    // 简略 / 完整视图切换
     if (modeBtn) {
       modeBtn.addEventListener("click", function () {
         compact = !compact;
@@ -229,7 +407,6 @@
       console.warn("音频加载失败:", TRACKS[current].file);
     });
 
-    // 初始化第一首
     loadTrack(0);
     audio.volume = parseFloat(volumeEl.value);
   }
