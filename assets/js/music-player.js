@@ -323,12 +323,14 @@ Love 你就像那夏天的凉风
     }
 
     function openPanel() {
+      panel.removeAttribute("hidden");
       panel.classList.add("open");
       fab.setAttribute("aria-expanded", "true");
     }
 
     function closePanel() {
       panel.classList.remove("open");
+      panel.setAttribute("hidden", "");
       fab.setAttribute("aria-expanded", "false");
     }
 
