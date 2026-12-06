@@ -190,6 +190,7 @@
 
     <!-- JavaScript -->
     <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/music-player.js' | relative_url }}"></script>
 
     {% if page.custom_js %}
         <script>{{ page.custom_js }}</script>
@@ -209,5 +210,6 @@
 
     <!-- Dynamic Color Calculator -->
     {% include color-calculator.html %}
+    {% include music-player.html %}
 </body>
 </html>
