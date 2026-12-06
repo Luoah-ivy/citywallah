@@ -10,12 +10,12 @@ timezone: UTC
 
 # Site Identity
 site:
-  title: "Duhyeon Kim"
-  description: "Personal website showcasing tech insights and development journey"
-  url: "https://dudududukim.github.io"
-  baseurl: "/spectrum"
-  author: "Duhyeon Kim"
-  email: "kdhluck@naver.com"
+  title: "明清城墙研究"
+  description: "南京郑和外国语学校初中二年级语文综合性研究性学习项目 - Produced by Luoah"
+  url: "https://Luoah-ivy.github.io"
+  baseurl: "/citywallah"
+  author: "Luoah-ivy"
+  email: "3385531450@qq.com"
 
 # Theme Configuration
 site_theme:
