@@ -222,7 +222,7 @@ Love 你就像那夏天的凉风
     var audioBase = (window.MP_BASE || "/assets") + "/audio/";
     var coverBase = (window.MP_BASE || "/assets") + "/images/covers/";
     var current = 0;
-    var compact = false;
+    var compact = true;
 
     var MODES = ["list", "single", "random"];
     var MODE_META = {
@@ -417,13 +417,7 @@ Love 你就像那夏天的凉风
     fab.addEventListener("click", togglePanel);
     if (closeBtn) closeBtn.addEventListener("click", closePanel);
 
-    if (player) {
-      player.addEventListener("mouseenter", openPanel);
-      player.addEventListener("mouseleave", function () {
-        if (!(pinChk && pinChk.checked)) closePanel();
-      });
-    }
-
+    // 只靠点击开关面板，鼠标悬停不再自动弹出
     playBtn.addEventListener("click", togglePlay);
     prevBtn.addEventListener("click", prevTrack);
     nextBtn.addEventListener("click", nextTrack);
@@ -443,7 +437,7 @@ Love 你就像那夏天的凉风
       modeBtn.addEventListener("click", function () {
         compact = !compact;
         panel.classList.toggle("compact", compact);
-        modeBtn.textContent = compact ? "完整" : "简略";
+        modeBtn.textContent = compact ? "展开" : "收起";
       });
     }
 
@@ -476,6 +470,8 @@ Love 你就像那夏天的凉风
 
     loadTrack(0);
     updateModeIcon();
+    panel.classList.add("compact");
+    if (modeBtn) modeBtn.textContent = "展开";
     audio.volume = parseFloat(volumeEl.value);
   }
 
