@@ -20,7 +20,7 @@ site:
 # Theme Configuration
 site_theme:
   colors:
-    primary: "#B23A2E"  # 城墙朱红，改这一个颜色即可定制全站
+    primary: "#5E8FAE"  # 柔和淡蓝，改这一个颜色即可定制全站
 
   typography:
     font_family: "Lato"
