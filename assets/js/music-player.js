@@ -232,6 +232,20 @@ Love 你就像那夏天的凉风
     };
     var mode = "list";
 
+    var spinRaf = null;
+    var discAngle = 0;
+    function spinStep() {
+      discAngle += 0.55;
+      disc.style.transform = "rotate(" + discAngle + "deg)";
+      spinRaf = requestAnimationFrame(spinStep);
+    }
+    function startSpin() {
+      if (spinRaf == null) spinRaf = requestAnimationFrame(spinStep);
+    }
+    function stopSpin() {
+      if (spinRaf != null) { cancelAnimationFrame(spinRaf); spinRaf = null; }
+    }
+
     function formatTime(sec) {
       if (!isFinite(sec) || isNaN(sec)) return "0:00";
       var m = Math.floor(sec / 60);
@@ -436,13 +450,13 @@ Love 你就像那夏天的凉风
     audio.addEventListener("play", function () {
       playIcon.classList.remove("fa-play");
       playIcon.classList.add("fa-pause");
-      disc.classList.add("spinning");
+      startSpin();
     });
 
     audio.addEventListener("pause", function () {
       playIcon.classList.remove("fa-pause");
       playIcon.classList.add("fa-play");
-      disc.classList.remove("spinning");
+      stopSpin();
     });
 
     audio.addEventListener("timeupdate", function () {
