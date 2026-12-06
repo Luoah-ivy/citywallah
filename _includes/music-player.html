@@ -1,4 +1,4 @@
-<!-- 悬浮黑胶音乐播放器（本地音源版 · 毛玻璃 · 天蓝） -->
+<!-- 悬浮黑胶音乐播放器（本地音源版 · 毛玻璃 · 低饱和淡蓝） -->
 <div class="mp-player" id="mp-player">
   <button type="button" class="mp-fab" id="mp-fab" aria-label="打开音乐播放器" aria-expanded="false">
     <i class="fa-solid fa-music mp-fab-icon"></i>
@@ -9,7 +9,7 @@
     <div class="mp-panel-head">
       <span class="mp-panel-title">🎵 我的音乐</span>
       <div class="mp-head-actions">
-        <button type="button" class="mp-mode-btn" id="mp-mode-btn" title="切换简略 / 完整视图">简略</button>
+        <button type="button" class="mp-mode-btn" id="mp-mode-btn" title="切换简略 / 完整视图">展开</button>
         <label class="mp-pin" title="固定面板，鼠标移出不收起">
           <input type="checkbox" id="mp-pin"> 固定
         </label>
@@ -17,50 +17,52 @@
       </div>
     </div>
 
-    <div class="mp-main">
-      <div class="mp-disc-wrap">
-        <div class="mp-disc" id="mp-disc">
-          <img class="mp-disc-cover" id="mp-cover" alt="专辑封面" decoding="async">
+    <div class="mp-body">
+      <div class="mp-main">
+        <div class="mp-disc-wrap">
+          <div class="mp-disc" id="mp-disc">
+            <img class="mp-disc-cover" id="mp-cover" alt="专辑封面" decoding="async">
+          </div>
+        </div>
+
+        <div class="mp-info">
+          <div class="mp-title" id="mp-title">未选择曲目</div>
+          <div class="mp-artist" id="mp-artist"></div>
+
+          <div class="mp-progress" id="mp-progress" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="mp-progress-fill" id="mp-progress-fill"></div>
+          </div>
+          <div class="mp-time">
+            <span id="mp-cur">0:00</span>
+            <span id="mp-dur">0:00</span>
+          </div>
         </div>
       </div>
 
-      <div class="mp-info">
-        <div class="mp-title" id="mp-title">未选择曲目</div>
-        <div class="mp-artist" id="mp-artist"></div>
-
-        <div class="mp-progress" id="mp-progress" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="mp-progress-fill" id="mp-progress-fill"></div>
-        </div>
-        <div class="mp-time">
-          <span id="mp-cur">0:00</span>
-          <span id="mp-dur">0:00</span>
-        </div>
+      <div class="mp-controls">
+        <button type="button" class="mp-btn" id="mp-mode" title="播放模式">
+          <i class="fa-solid fa-repeat" id="mp-mode-icon"></i>
+        </button>
+        <button type="button" class="mp-btn" id="mp-prev" aria-label="上一首">
+          <i class="fa-solid fa-backward-step"></i>
+        </button>
+        <button type="button" class="mp-btn mp-btn-play" id="mp-play" aria-label="播放或暂停">
+          <i class="fa-solid fa-play" id="mp-play-icon"></i>
+        </button>
+        <button type="button" class="mp-btn" id="mp-next" aria-label="下一首">
+          <i class="fa-solid fa-forward-step"></i>
+        </button>
       </div>
+
+      <div class="mp-volume-row">
+        <i class="fa-solid fa-volume-high"></i>
+        <input type="range" id="mp-volume" min="0" max="1" step="0.01" value="0.7" aria-label="音量">
+      </div>
+
+      <div class="mp-lyrics" id="mp-lyrics"></div>
+
+      <ul class="mp-list" id="mp-list"></ul>
     </div>
-
-    <div class="mp-controls">
-      <button type="button" class="mp-btn" id="mp-mode" title="播放模式">
-        <i class="fa-solid fa-repeat" id="mp-mode-icon"></i>
-      </button>
-      <button type="button" class="mp-btn" id="mp-prev" aria-label="上一首">
-        <i class="fa-solid fa-backward-step"></i>
-      </button>
-      <button type="button" class="mp-btn mp-btn-play" id="mp-play" aria-label="播放或暂停">
-        <i class="fa-solid fa-play" id="mp-play-icon"></i>
-      </button>
-      <button type="button" class="mp-btn" id="mp-next" aria-label="下一首">
-        <i class="fa-solid fa-forward-step"></i>
-      </button>
-    </div>
-
-    <div class="mp-volume-row">
-      <i class="fa-solid fa-volume-high"></i>
-      <input type="range" id="mp-volume" min="0" max="1" step="0.01" value="0.7" aria-label="音量">
-    </div>
-
-    <div class="mp-lyrics" id="mp-lyrics"></div>
-
-    <ul class="mp-list" id="mp-list"></ul>
   </div>
 </div>
 
@@ -69,8 +71,8 @@
 
 <style>
   :root {
-    --mp-accent: #38bdf8;
-    --mp-accent-deep: #0284c7;
+    --mp-accent: #a7c3d8;
+    --mp-accent-deep: #68879f;
   }
 
   .mp-player {
@@ -92,10 +94,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--mp-accent), var(--mp-accent-deep));
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    backdrop-filter: blur(14px) saturate(180%);
-    box-shadow: 0 10px 26px rgba(2, 132, 199, 0.35);
+    background: linear-gradient(135deg, #bcd3e3, #82a6bf);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: 0 8px 22px rgba(70, 96, 116, 0.28);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   .mp-fab:hover { transform: scale(1.07); }
@@ -118,18 +120,18 @@
     width: 330px;
     padding: 14px 16px 12px;
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.62);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
     border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 20px 50px rgba(2, 60, 90, 0.28);
-    color: #1f2937;
+    box-shadow: 0 18px 44px rgba(60, 84, 102, 0.22);
+    color: #2b3540;
     visibility: hidden;
     opacity: 0;
-    transform: translateX(-26px) translateY(18px) scale(0.94);
+    transform: translateX(-24px) translateY(16px) scale(0.94);
     transform-origin: bottom left;
-    transition: opacity 0.32s cubic-bezier(0.22, 0.9, 0.28, 1),
-      transform 0.32s cubic-bezier(0.22, 0.9, 0.28, 1), visibility 0.32s;
+    transition: opacity 0.34s cubic-bezier(0.34, 1.35, 0.5, 1),
+      transform 0.34s cubic-bezier(0.34, 1.35, 0.5, 1), visibility 0.34s;
   }
   .mp-panel.open {
     visibility: visible;
@@ -137,12 +139,12 @@
     transform: translateX(0) translateY(0) scale(1);
   }
   body.dark-mode .mp-panel {
-    background: rgba(24, 32, 42, 0.62);
+    background: rgba(26, 33, 42, 0.62);
     border-color: rgba(255, 255, 255, 0.14);
     color: #eee;
   }
 
-  /* 头部 */
+  /* 头部：先随面板拉出的一条 */
   .mp-panel-head {
     display: flex;
     align-items: center;
@@ -152,7 +154,7 @@
   .mp-panel-title { font-weight: 700; font-size: 15px; }
   .mp-head-actions { display: flex; align-items: center; gap: 10px; }
   .mp-mode-btn {
-    background: rgba(56, 189, 248, 0.16);
+    background: rgba(120, 155, 180, 0.16);
     border: none;
     border-radius: 8px;
     padding: 4px 10px;
@@ -160,7 +162,7 @@
     cursor: pointer;
     color: inherit;
   }
-  .mp-mode-btn:hover { background: rgba(56, 189, 248, 0.28); }
+  .mp-mode-btn:hover { background: rgba(120, 155, 180, 0.28); }
   .mp-pin {
     display: flex;
     align-items: center;
@@ -169,7 +171,7 @@
     opacity: 0.75;
     cursor: pointer;
   }
-  .mp-pin input { accent-color: var(--mp-accent); cursor: pointer; }
+  .mp-pin input { accent-color: var(--mp-accent-deep); cursor: pointer; }
   .mp-close {
     background: none;
     border: none;
@@ -180,6 +182,20 @@
     opacity: 0.6;
   }
   .mp-close:hover { opacity: 1; }
+
+  /* 主体：头部拉出后再向上展开 */
+  .mp-body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.32s cubic-bezier(0.22, 0.9, 0.28, 1),
+      opacity 0.28s ease;
+  }
+  .mp-panel.open .mp-body {
+    max-height: 560px;
+    opacity: 1;
+    transition-delay: 0.13s;
+  }
 
   .mp-main {
     display: flex;
@@ -271,17 +287,17 @@
     border-radius: 50%;
     transition: background 0.15s ease;
   }
-  .mp-btn:hover { background: rgba(56, 189, 248, 0.18); }
+  .mp-btn:hover { background: rgba(120, 155, 180, 0.18); }
   .mp-btn-play {
     width: 44px;
     height: 44px;
     aspect-ratio: 1 / 1;
     background: var(--mp-accent);
-    color: #fff;
+    color: #33475a;
     font-size: 18px;
     border-radius: 50%;
   }
-  .mp-btn-play:hover { filter: brightness(1.08); }
+  .mp-btn-play:hover { filter: brightness(1.05); }
   .mp-btn.active-mode { color: var(--mp-accent-deep); }
 
   /* 音量独立一行，右对齐 */
@@ -296,7 +312,7 @@
   }
   .mp-volume-row input[type="range"] {
     width: 76px;
-    accent-color: var(--mp-accent);
+    accent-color: var(--mp-accent-deep);
     cursor: pointer;
   }
 
@@ -338,8 +354,8 @@
     cursor: pointer;
     transition: background 0.15s ease;
   }
-  .mp-item:hover { background: rgba(56, 189, 248, 0.12); }
-  .mp-item.active { background: rgba(56, 189, 248, 0.16); }
+  .mp-item:hover { background: rgba(120, 155, 180, 0.12); }
+  .mp-item.active { background: rgba(120, 155, 180, 0.16); }
   .mp-item-cover {
     flex: 0 0 auto;
     width: 34px;
@@ -361,11 +377,10 @@
     opacity: 0.6;
   }
 
-  /* 简略模式：隐藏转盘、歌词与清单，面板收紧 */
-  .mp-panel.compact .mp-disc-wrap,
+  /* 简略模式：隐藏歌词与清单，面板收紧 */
   .mp-panel.compact .mp-lyrics,
   .mp-panel.compact .mp-list { display: none; }
-  .mp-panel.compact { width: 270px; }
+  .mp-panel.compact { width: 272px; }
 
   @media (max-width: 480px) {
     .mp-panel { width: calc(100vw - 40px); }
