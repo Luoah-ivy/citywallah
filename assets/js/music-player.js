@@ -9,6 +9,7 @@
     {
       title: "爱爱爱",
       artist: "方大同",
+      album: "爱爱爱 This Love",
       file: "ai-ai-ai.mp3",
       cover: "cover-ai-ai-ai.jpg",
       lyric: `在哪里记载 第一个桃花贼
@@ -48,6 +49,7 @@
     {
       title: "麦恩莉 (My only)",
       artist: "方大同",
+      album: "回到未来",
       file: "mai-enli.mp3",
       cover: "cover-mai-enli.jpg",
       lyric: `曾经受过一些伤害
@@ -130,6 +132,7 @@ My only girl friend`
     {
       title: "Love Song",
       artist: "方大同",
+      album: "未來 Wonderland",
       file: "love-song.mp3",
       cover: "cover-love-song.jpg",
       lyric: `我写了这首歌 是一首简单的
@@ -191,6 +194,7 @@ Love 你就像那夏天的凉风
     {
       title: "雨天",
       artist: "孙燕姿",
+      album: "未知专辑",
       file: "yutian.mp3",
       cover: "cover-yutian.jpg",
       lyric: `站在十字路的交点
@@ -228,6 +232,7 @@ Love 你就像那夏天的凉风
     {
       title: "关于爱的定义",
       artist: "方大同",
+      album: "回到未来",
       file: "guanyuaide.mp3",
       cover: "cover-mai-enli.jpg",
       lyric: `LOVE 用色彩最美丽
@@ -279,6 +284,7 @@ My heart 并无所求
     {
       title: "Welcome To New York",
       artist: "Taylor Swift",
+      album: "1989 (Taylor's Version)",
       file: "welcome-new-york.mp3",
       cover: "cover-1989.jpg",
       lyric: `Walking through a crowd
@@ -355,6 +361,7 @@ But they never blind me
     {
       title: "Style",
       artist: "Taylor Swift",
+      album: "1989 (Taylor's Version)",
       file: "style.mp3",
       cover: "cover-1989.jpg",
       lyric: `Midnight, you come and pick me up, no headlights
@@ -401,6 +408,7 @@ And when we go crashing down, we come back every time
     {
       title: "Blank Space",
       artist: "Taylor Swift",
+      album: "1989 (Taylor's Version)",
       file: "blank-space.mp3",
       cover: "cover-1989.jpg",
       lyric: `Nice to meet you, where you been?
@@ -485,6 +493,58 @@ Got a long list of ex-lovers
 They'll tell you I'm insane
 But I've got a blank space, baby
 And I'll write your name`
+    },
+    {
+      title: "太聪明",
+      artist: "陈绮贞",
+      album: "Groupies 吉他手",
+      file: "taicongming.mp3",
+      cover: "cover-groupies.jpg",
+      lyric: `总以为谜一般难懂的我
+在你了解了以后
+其实也没什么
+我总是忽冷又忽热
+隐藏我的感受
+只是怕爱你的心被你看透
+猜的没错想得太多
+不会有结果
+被你看穿了以后
+我更无处可躲
+我开始后悔不应该太聪明的卖弄
+只是怕亲手将我的真心葬送
+我猜着你的心
+要再一次确定
+遥远的距离都是因为太过聪明
+要猜着你的心
+要再一次确定
+混乱的思绪都是因为
+太想靠近你
+猜的没错想得太多
+不会有结果
+被你看穿了以后
+我更无处可躲
+我开始后悔不应该
+太聪明的卖弄
+只是怕亲手将我的真心葬送
+我猜着你的心
+要再一次确定
+遥远的距离
+都是因为太过聪明
+要猜着你的心
+要再一次确定
+混乱的思绪
+都是因为太想靠近你
+猜的没错想得太多
+不会有结果
+被你看穿了以后
+我更无处可躲
+我开始后悔不应该
+太聪明的卖弄
+只是怕亲手将我的真心葬送
+只是怕亲手将我的真心葬送
+我开始后悔不应该
+太聪明的卖弄
+只是怕亲手将我的真心葬送`
     }
   ];
 
@@ -513,6 +573,8 @@ And I'll write your name`
     var modeBtn = $("mp-mode-btn");
     var modeModeBtn = $("mp-mode");
     var modeModeIcon = $("mp-mode-icon");
+    var searchEl = $("mp-search");
+    var albumsEl = $("mp-albums");
 
     if (!audio || !fab || !panel) return;
 
@@ -520,6 +582,8 @@ And I'll write your name`
     var coverBase = (window.MP_BASE || "/assets") + "/images/covers/";
     var current = 0;
     var compact = true;
+    var query = "";
+    var albumFilter = "all";
 
     var MODES = ["list", "single", "random"];
     var MODE_META = {
@@ -600,10 +664,65 @@ And I'll write your name`
       if (activeNode) activeNode.scrollIntoView({ block: "center", behavior: "smooth" });
     }
 
+    function sortedTracks() {
+      return TRACKS.map(function (t, origIndex) { return { t: t, origIndex: origIndex }; })
+        .sort(function (a, b) {
+          var ka = (a.t.artist || "") + "|" + (a.t.album || "") + "|" + (a.t.title || "");
+          var kb = (b.t.artist || "") + "|" + (b.t.album || "") + "|" + (b.t.title || "");
+          return ka.localeCompare(kb, "zh-Hans-CN");
+        });
+    }
+
+    function visibleTracks() {
+      var q = query.trim().toLowerCase();
+      return sortedTracks().filter(function (item) {
+        var t = item.t;
+        if (albumFilter !== "all" && t.album !== albumFilter) return false;
+        if (q) {
+          var hay = (t.title + " " + t.artist + " " + (t.album || "")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function makeChip(label, value) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mp-chip" + (albumFilter === value ? " active" : "");
+      b.textContent = label;
+      b.addEventListener("click", function () {
+        albumFilter = value;
+        renderAlbums();
+        renderList();
+      });
+      return b;
+    }
+
+    function renderAlbums() {
+      if (!albumsEl) return;
+      albumsEl.innerHTML = "";
+      var albums = [];
+      TRACKS.forEach(function (t) { if (albums.indexOf(t.album) === -1) albums.push(t.album); });
+      albums.sort(function (a, b) { return a.localeCompare(b, "zh-Hans-CN"); });
+      albumsEl.appendChild(makeChip("全部", "all"));
+      albums.forEach(function (al) { albumsEl.appendChild(makeChip(al, al)); });
+    }
+
     function renderList() {
       if (!listEl) return;
       listEl.innerHTML = "";
-      TRACKS.forEach(function (t, i) {
+      var visible = visibleTracks();
+      if (!visible.length) {
+        var empty = document.createElement("li");
+        empty.className = "mp-empty";
+        empty.textContent = "没有匹配的歌曲";
+        listEl.appendChild(empty);
+        return;
+      }
+      visible.forEach(function (item) {
+        var t = item.t;
+        var i = item.origIndex;
         var li = document.createElement("li");
         li.className = "mp-item" + (i === current ? " active" : "");
         var coverImg = document.createElement("img");
@@ -614,12 +733,12 @@ And I'll write your name`
         var titleSpan = document.createElement("span");
         titleSpan.className = "mp-item-title";
         titleSpan.textContent = t.title;
-        var artistSpan = document.createElement("span");
-        artistSpan.className = "mp-item-artist";
-        artistSpan.textContent = t.artist;
+        var metaSpan = document.createElement("span");
+        metaSpan.className = "mp-item-meta";
+        metaSpan.textContent = t.artist + " · " + (t.album || "");
         li.appendChild(coverImg);
         li.appendChild(titleSpan);
-        li.appendChild(artistSpan);
+        li.appendChild(metaSpan);
         li.addEventListener("click", function () {
           loadTrack(i);
           audio.play().catch(function () {});
@@ -726,6 +845,13 @@ And I'll write your name`
       audio.volume = parseFloat(volumeEl.value);
     });
 
+    if (searchEl) {
+      searchEl.addEventListener("input", function () {
+        query = searchEl.value;
+        renderList();
+      });
+    }
+
     progress.addEventListener("click", function (e) {
       var rect = progress.getBoundingClientRect();
       var ratio = (e.clientX - rect.left) / rect.width;
@@ -768,6 +894,7 @@ And I'll write your name`
     });
 
     loadTrack(0);
+    renderAlbums();
     updateModeIcon();
     panel.classList.add("compact");
     if (modeBtn) modeBtn.textContent = "展开";
