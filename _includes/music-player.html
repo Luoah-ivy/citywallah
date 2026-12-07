@@ -480,6 +480,12 @@
   .mp-panel.compact .mp-list,
   .mp-panel.compact .mp-toolbar,
   .mp-panel.compact .mp-albums { display: none; }
+  /* 简略模式：纵向排列，歌词放在播放控制栏上方 */
+  .mp-panel.compact .mp-body { display: flex; flex-direction: column; }
+  .mp-panel.compact .mp-main { order: 1; }
+  .mp-panel.compact .mp-lyrics { order: 2; }
+  .mp-panel.compact .mp-controls { order: 3; }
+  .mp-panel.compact .mp-volume-row { order: 4; }
   .mp-panel.compact .mp-lyrics {
     height: auto;
     max-height: 1.7em;
