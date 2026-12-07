@@ -879,9 +879,13 @@
     audio.addEventListener("play", function () {
       playIcon.classList.remove("fa-play");
       playIcon.classList.add("fa-pause");
-      startSpin();
       saveState();
     });
+
+    // 音频真正就绪并开始出声（playing）才转动唱片；缓冲未完成前不转
+    audio.addEventListener("playing", function () { startSpin(); });
+    // 缓冲等待时暂停旋转
+    audio.addEventListener("waiting", function () { stopSpin(); });
 
     audio.addEventListener("pause", function () {
       playIcon.classList.remove("fa-pause");
@@ -935,9 +939,7 @@
       };
       audio.addEventListener("loadedmetadata", seekOnce);
     }
-    if (saved && saved.playing) {
-      audio.play().catch(function () { /* 自动播放被拦截时静默停留 */ });
-    }
+    // 展开面板不自动播放：仅恢复曲目/进度/音量，需用户手动点播放键
   }
 
   if (document.readyState === "loading") {
