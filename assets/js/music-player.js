@@ -287,76 +287,52 @@
       album: "1989 (Taylor's Version)",
       file: "welcome-new-york.mp3",
       cover: "cover-1989.jpg",
-      lyric: `[00:31.74]Walking through a crowd
-[00:34.24]The village is aglow
-[00:38.64]Kaleidoscope of loud heartbeats under coats
-[00:41.64]Everybody here wanted something more
-[00:43.98]Searching for a sound we hadn't heard before
-[00:45.40]And it said
-[00:48.28]Welcome to New York
-[00:49.92]It's been waiting for you
-[00:52.94]Welcome to New York
-[00:55.68]Welcome to New York
-[00:57.52]Welcome to New York
-[00:59.30]It's been waiting for you
-[01:03.20]Welcome to New York
-[01:04.82]Welcome to New York
-[01:10.38]It's a new soundtrack I could dance to this beat, beat
-[01:12.06]Forevermore
-[01:17.56]The lights are so bright
-[01:20.30]But they never blind me, me
-[01:22.12]Welcome to New York
-[01:23.94]It's been waiting for you
-[01:28.30]Welcome to New York
-[01:30.76]Welcome to New York
-[01:33.34]When we first dropped our bags
-[01:36.38]On apartment floors
-[01:38.58]Took our broken hearts
-[01:40.58]Put them in a drawer
-[01:42.64]Everybody here was someone else before
-[01:44.28]And you can want who you want
-[01:46.96]Boys and boys and girls and girls
-[01:48.74]Welcome to New York
-[01:50.56]It's been waiting for you
-[01:53.72]Welcome to New York
-[01:56.24]Welcome to New York
-[01:58.06]Welcome to New York
-[02:01.40]It's been waiting for you
-[02:03.74]Welcome to New York
-[02:08.42]Welcome to New York
-[02:10.38]It's a new soundtrack I could dance to this beat, beat
-[02:12.48]Forevermore
-[02:18.84]The lights are so bright
-[02:20.84]But they never blind me, me
-[02:22.84]Welcome to New York
-[02:25.88]It's been waiting for you
-[02:28.02]Welcome to New York
-[02:31.12]Welcome to New York
-[02:34.12]Like any great love
-[02:36.20]It keeps you guessing
-[02:38.24]Like any real love
-[02:44.82]It's ever changing
-[02:48.34]Like any true love
-[02:49.92]It drives you crazy
-[02:51.82]But you know you wouldn't change Anything, anything, anything…
-[02:54.66]Welcome to New York
-[02:57.52]It's been waiting for you
-[02:59.18]Welcome to New York
-[03:02.72]Welcome to New York
-[03:04.92]Welcome to New York
-[03:07.04]It's been waiting for you
-[03:08.82]Welcome to New York
-[03:10.44]Welcome to New York
-[03:12.32]It's a new soundtrack I could dance to this beat
-[03:14.18]The lights are so bright
-[03:15.18]But they never blind me
-[03:17.04](Welcome to New York) new soundtrack
-[03:18.66]It's been waiting for you
-[03:20.74](Welcome to New York) The lights are so bright
-[03:22.76]But they never blind me
-[03:26.18](Welcome to New York) so bright
-[03:26.18]But they never blind me
-[03:26.18](Welcome to New York)`
+      lyric: `[00:28.16]Searching for a sound we haven't heard before.
+[00:28.35]Walking through a crowd, the village is a globe.
+[00:32.16]Kaleidoscopes of loud heartbeats under coats.
+[00:36.27]Everybody here wanted something more,
+[00:44.01]And it said welcome to New York, It's been waiting for you
+[00:48.66]Welcome to New York, welcome to New York
+[00:52.71]Welcome to New York, it's been waiting for you
+[00:56.78]Welcome to New York, welcome to New York.
+[01:01.58]It's a new soundtrack I can dance to this beat,
+[01:08.59]forevermore.
+[01:09.12]The light are so bright but they never blind me, me.
+[01:17.56]Welcome to New York, it's been waiting for you
+[01:21.38]Welcome to New York, welcome to New York
+[01:27.64]When we first dropped our bags on apartment floors,
+[01:31.69]took our broken hearts, put them in a drawer.
+[01:35.97]Everybody here was someone else before,
+[01:39.27]And you can want who you want,
+[01:42.23]boys & boys and girls & girls.
+[01:44.57]Welcome to New York, it's been waiting for you.
+[01:48.11]Welcome to New York, welcome to New York.
+[01:52.22]Welcome to New York, it's been waiting for you.
+[01:56.23]Welcome to New York, welcome to New York.
+[02:01.14]It's a new soundtrack I can dance to this beat,
+[02:08.07]forevermore.
+[02:08.90]The light are so bright but they never blind me, me.
+[02:16.94]Welcome to New York (New York), it's been waiting for you
+[02:20.83]Welcome to New York, Welcome to New York
+[02:25.60]Like any great love, it keeps you guessing.
+[02:29.40]Like any real love, it's ever changing.
+[02:33.53]Like any true love, it drives you crazy.
+[02:37.55]But you know you wouldn't change, anything, anything,
+[02:41.11]Anything..
+[02:45.77]Welcome to New York, it's been waiting for you
+[02:49.57]Welcome to New York, welcome to New York
+[02:53.71]Welcome to New York, it's been waiting for you
+[02:57.77]Welcome to New York, welcome to New York
+[03:02.70]It's a new soundtrack I can dance to this beat,
+[03:07.25]The lights are so bright but they never blind me.
+[03:10.71]Welcome to New York.
+[03:12.03]New soundtrack, it's been waiting for you
+[03:14.24]Welcome to New York.
+[03:15.81]The lights are so bright but they never blind me.
+[03:18.61]Welcome to New York.
+[03:20.05]So bright, they never blind me.
+[03:22.80]Welcome to New York.
+[03:25.86]Welcome to New York`
     },
     {
       title: "Style",
