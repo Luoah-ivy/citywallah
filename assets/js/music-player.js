@@ -12,39 +12,51 @@
       album: "爱爱爱 This Love",
       file: "ai-ai-ai.mp3",
       cover: "cover-ai-ai-ai.jpg",
-      lyric: `[00:16.02]在哪里记载 第一个桃花贼
-[00:25.36]谁在 哪里典卖 第一支紫玉钗
-[00:30.80]我在 这里见怪更怪
-[00:37.06]见过电影里面人家的海 更想去看海
-[00:41.88]唱过人家的爱 更想找爱
-[00:44.40]你哭起来 我笑起来
-[00:48.52]都为了 爱爱爱
-[00:52.04]有一天翻开辞海找不到爱
-[00:56.86]花不开 树不摆 还是更畅快
-[01:00.64]爱 还是会期待
-[01:03.52]还是觉得孤单太失败 我爱故我在
-[01:29.00]找到爱 幸福的人 肯不肯躲起来
-[01:38.54]正在 寂寞的人 能不能站起来
-[01:45.80]我在 这里陪你无奈
-[01:49.44]看过小说里面人家等待 更习惯等待
-[01:54.38]唱过人家的爱 更想找爱
-[01:56.76]你喊出来 我静下来
-[02:01.04]都为了 爱爱爱
-[02:04.56]有一天翻开辞海找不到爱
-[02:09.38]花不开 树不摆 还是更畅快
-[02:13.80]爱 还是会期待
-[02:16.06]还是觉得孤单太失败 我爱故我在
-[02:25.38]挥不去满天满地的尘埃
-[02:27.88]买不起满街口袋的品牌
-[02:31.82]你闷起来 我傻起来 可以爱
-[02:38.02]会不会整个时代只有一个告白
-[02:42.02]谁不爱过不存在
-[02:46.96]不明不白 不分好歹
-[02:50.16]都为了 爱爱爱
-[02:53.84]有一天翻开辞海找不到爱
-[02:58.44]花不开 树不摆 还是更畅快
-[03:02.54]爱 还是会期待
-[03:04.90]还是觉得孤单太失败 我爱故我在`
+      lyric: `[00:16.04]在哪里记载第一个
+[00:19.80]桃花贼
+[00:22.43]谁在哪里典卖第一支
+[00:26.98]紫玉钗
+[00:29.79]我在这里见怪更怪
+[00:36.07]见过电影里面人家的海
+[00:39.13]更想去看海
+[00:41.16]唱过人家的爱更想找爱
+[00:44.04]你哭起来我笑起来
+[00:47.68]都为了 爱爱爱
+[00:51.05]有一天翻开辞海找不到爱
+[00:56.02]花不开树不摆还是更畅快
+[00:59.63]爱还是会期待
+[01:02.13]还是觉得孤单太失败 woo
+[01:06.83]我爱故我在
+[01:18.83]woo...... yeah......
+[01:27.81]找到爱幸福的人肯不肯
+[01:32.16]躲起来
+[01:34.96]正在寂寞的人能不能
+[01:39.47]站起来
+[01:42.36]我在这里陪你无奈 yeah
+[01:48.62]看过小说里面人家等待
+[01:51.63]更习惯等待
+[01:53.53]唱过人家的爱更想找爱
+[01:56.61]你喊出来我静下来
+[02:00.31]都为了 爱爱爱
+[02:03.46]有一天翻开辞海找不到爱
+[02:08.56]花不开树不摆还是更畅快
+[02:12.06]爱还是会期待
+[02:14.60]还是觉得孤单太失败 woo
+[02:19.45]我爱故我在
+[02:24.64]挥不出满天满地的尘埃
+[02:28.03]买不起满街口袋的品牌
+[02:31.80]你闷起来我傻起来可以爱
+[02:36.96]会不会整个时代
+[02:38.85]只有一个告白
+[02:40.47]谁不爱过不存在
+[02:45.31]不明不白不分好歹
+[02:49.01]都为了 爱爱爱
+[02:52.36]有一天翻开辞海找不到爱
+[02:57.26]花不开树不摆还是更畅快
+[03:00.92]爱还是会期待
+[03:03.48]还是觉得孤单太失败 woo
+[03:08.28]我爱故我在
+[03:12.64]ye...... ho......`
     },
     {
       title: "麦恩莉 (My only)",
@@ -52,82 +64,82 @@
       album: "回到未来",
       file: "mai-enli.mp3",
       cover: "cover-mai-enli.jpg",
-      lyric: `[00:00.84]曾经受过一些伤害
-[00:03.34]曾经有些看不开
-[00:04.38]却也胆怯迎接将来
-[00:06.42]怕爱再卷来
-[00:07.74]所以我已停止爱
-[00:10.32]倒也过得挺自在
-[00:12.20]我的爱 停泊在
-[00:14.58]无风的海
-[00:15.68]有点奇怪
-[00:16.54]天使带你来
-[00:19.32]叫我期待重新振作起来
-[00:22.60]别让自己后悔
-[00:24.26]把眼泪收回
-[00:25.70]不跟谁 斗苦斗累
-[00:28.34]感谢你的出现
-[00:30.74]过去的往事就如烟
-[00:33.60]在眼前 什么都 不欠
-[00:37.56]你是下雨时的屋檐
-[00:41.44]那份爱没时限
-[00:45.06]幸福就在我们指尖
-[00:49.02]感动得 模糊了 视线
-[00:53.14]那憧憬的 一转眼
-[00:56.80]一瞬间 就能实现
-[00:59.66]在有生之年
-[01:01.28]My only girl friend
-[01:06.02]My only girl friend
-[01:19.40]曾经有过一些时候
-[01:22.36]以为所谓的自由
-[01:27.44]是每个路口往后只有
-[01:29.66]我一个人走
-[01:31.20]曾经我以为成熟
-[01:32.82]是寂寞能够承受
-[01:35.42]收起了 孤独的
-[01:37.12]那一双手
-[01:37.60]有点奇怪
-[01:38.34]天使带你来
-[01:40.18]叫我期待重新振作起来
-[01:44.76]别让自己后悔
-[01:46.58]把眼泪收回
-[01:48.40]不跟谁 斗苦斗累
-[01:50.60]感谢你的出现
-[01:52.54]过去的往事就如烟
-[01:55.84]在眼前 什么都 不欠
-[01:58.54]你是下雨时的屋檐
-[02:02.62]那份爱没时限
-[02:05.70]幸福就在我们指尖
-[02:09.76]感动得 模糊了 视线
-[02:13.88]那憧憬的 一转眼
-[02:17.90]一瞬间 就能实现
-[02:21.00]在有生之年
-[02:23.00]不知道该怎么说
-[02:26.04]感谢的话这么多
-[02:28.08]你就像是救了我
-[02:30.18]在广阔寂寞漩涡解脱
-[02:35.66]感谢上天杰作
-[02:38.48]管结果 是对 是错 是福 是祸
-[02:41.36]使我 对爱再没那么多疑惑
-[02:45.46]Oh it's hard to believe it
-[02:55.16]Oh it's hard to believe it
-[03:05.64]I don't believe it babe
-[03:19.92]想不想到原来是你
-[03:25.02]爱来爱去为了等你
-[03:28.04]猜不猜到因为有你
-[03:30.98]爱来爱去有了目的
-[03:33.60]感谢你的出现
-[03:39.28]过去的往事就如烟
-[03:43.98]在眼前 什么都 不欠
-[03:47.60]你是下雨时的屋檐
-[03:51.78]那份爱没时限
-[03:53.72]幸福就在我们指尖
-[03:58.66]感动得 模糊了 视线
-[04:02.74]那憧憬的 一转眼
-[04:05.26]一瞬间 就能实现
-[04:08.40]在有生之年
-[04:09.78]My only girl friend
-[04:17.40]My only girl friend`
+      lyric: `[00:01.59]曾经受过一些伤害
+[00:03.54]曾经有些看不开
+[00:05.72]却也胆怯迎接将来
+[00:07.66]怕爱再卷来
+[00:09.75]所以我已停止爱
+[00:11.79]倒也过得挺自在
+[00:13.85]我的爱 停泊在
+[00:15.87]无风的海
+[00:18.01]有点奇怪
+[00:19.58]天使带你来
+[00:22.00]叫我期待重新振作起来
+[00:25.47]别让自己后悔
+[00:27.74]把眼泪收回
+[00:30.05]不跟谁 斗苦斗累
+[00:32.75]感谢你的出现
+[00:36.24]过去的往事就如烟
+[00:40.05]在眼前 甚么都 不欠
+[00:44.25]你是下雨时的屋檐
+[00:48.48]那份爱没时限
+[00:52.33]幸福就在我们指尖
+[00:56.39]感动得 模糊了 视线
+[01:00.27]那憧憬的 一转眼
+[01:02.64]一瞬间 就能实现
+[01:05.28]在有生之年
+[01:09.83]My only girl friend
+[01:13.88]My only girl friend
+[01:27.01]曾经有过一些时候
+[01:29.08]以为所谓的自由
+[01:30.89]是每个路口往后只有
+[01:32.87]我一个人走
+[01:35.23]曾经我以为成熟
+[01:37.12]是寂寞能够承受
+[01:39.21]收起了 孤独的
+[01:41.30]那一双手
+[01:43.34]有点奇怪
+[01:44.90]天使带你来
+[01:47.16]叫我期待重新振作起来
+[01:50.95]别让自己后悔
+[01:53.02]把眼泪收回
+[01:55.37]不跟谁 斗苦斗累
+[01:58.11]感谢你的出现
+[02:01.79]过去的往事就如烟
+[02:05.66]在眼前 甚么都 不欠
+[02:09.54]你是下雨时的屋檐
+[02:13.75]那份爱没时限
+[02:17.80]幸福就在我们指尖
+[02:21.96]感动得 模糊了 视线
+[02:25.78]那憧憬的 一转眼
+[02:28.05]一瞬间 就能实现
+[02:30.73]在有生之年
+[02:36.80]不知道该怎么说
+[02:38.84]感谢的话这么多
+[02:40.66]你就像是救了我
+[02:42.42]在广阔寂寞漩涡解脱
+[02:47.51]感谢上天杰作
+[02:51.72]管结果 是对 是错 是福 是祸
+[02:56.99]使我 对爱再没那么多疑惑
+[03:03.35]Oh it's hard to believe it
+[03:09.91]Oh it's hard to believe it
+[03:21.39]I dont believe it babe
+[03:25.80]想不想到原来是你
+[03:29.44]爱来爱去为了等你
+[03:33.14]猜不猜到因为有你
+[03:37.37]爱来爱去有了目的
+[03:40.23]感谢你的出现
+[03:43.25]过去的往事就如烟
+[03:47.49]在眼前 甚么都 不欠
+[03:51.42]你是下雨时的屋檐
+[03:55.43]那份爱没时限
+[03:59.51]幸福就在我们指尖
+[04:03.59]感动得 模糊了 视线
+[04:07.46]那憧憬的 一转眼
+[04:09.79]一瞬间 就能实现
+[04:12.35]在有生之年
+[04:16.80]My only girl friend
+[04:21.03]My only girl friend`
     },
     {
       title: "Love Song",
@@ -135,61 +147,67 @@
       album: "未來 Wonderland",
       file: "love-song.mp3",
       cover: "cover-love-song.jpg",
-      lyric: `[00:20.94]我写了这首歌 是一首简单的
-[00:27.14]不复杂也不难唱的那一种歌
-[00:33.40]这不是那种 只剩下那钢琴的歌
-[00:38.04]也不是那种 不能只是朋友的歌
-[00:41.70]这不是那种 两个人的故事写在一本小说
-[00:46.92]那小说里有谁会在花田里犯了错
-[00:50.58]这就是一首写给你听的一个
-[00:52.94]Love song 一直想写一首
-[00:57.00]Love song 你给了我一首
-[01:04.30]Love song 那DJ会播放
-[01:09.52]这也许会上榜
-[01:11.44]不过我只想写出一首
-[01:13.54]Love song 一直想写一首
-[01:18.48]Love song 你给了我一首
-[01:24.60]你就像那夏天的凉风
-[01:26.88]吹过我的面孔 情翔飞
-[01:29.82]在我心底 你就是我第一
-[01:33.96]想说爱你
-[01:37.88]我写了这首歌 是一首简单的
-[01:47.50]不复杂也不难唱的那一种歌
-[01:53.28]这不是那种 童话里会遇见的歌
-[01:58.94]也不是那种 真真切切爱我的歌
-[02:02.32]这不是那种 两个人的故事写在一本小说
-[02:07.28]那小说里有谁陪她看流星再降落
-[02:10.18]这就是一首写给你听的一个
-[02:13.30]Love song 一直想写一首
-[02:16.92]Love song 你给了我一首
-[02:22.90]Love song 那DJ会播放
-[02:28.10]这也许会上榜
-[02:30.90]不过我只想写出一首
-[02:33.32]Love song 一直想写一首
-[02:37.40]Love song 你给了我一首
-[02:43.78]你就像那夏天的凉风
-[02:47.12]吹过我的面孔 情翔飞
-[02:49.66]在我心底 你就是我第一
-[02:53.76]想说爱你
-[02:55.16]如果你是一幅画
-[02:59.26]你会是最珍贵的一幅画
-[03:03.28]如果那画家是梵高的话
-[03:06.04]有何贵人前来有钱花
-[03:08.78]个个向你求嫁
-[03:10.94]梵高他说 你们都该回家
-[03:14.02]又或者你是 melody 就是最动听
-[03:17.82]所有的人都会跟着你齐唱
-[03:21.46]就算在夜晚 你的星太亮
-[03:25.00]让我忘了月亮代表我的
-[03:27.66]Love song 你给了我一首
-[03:33.04]Love song 那DJ会播放
-[03:43.00]这也许会上榜
-[03:45.88]不过我只想写出一首
-[03:48.20]Love song 一直想写一首
-[03:52.00]Love song 你给了我一首
-[03:59.64]Love 你就像那夏天的凉风
-[04:06.54]吹过我的 情翔飞
-[04:10.18]在我心底 你就是我第一`
+      lyric: `[00:21.87]我写了这首歌 是一首简单的
+[00:30.15]不复杂也不难唱的那一种歌
+[00:36.80]这不是那种
+[00:38.07]只剩下那钢琴的歌
+[00:40.91]也不是那种
+[00:42.25]不能只是朋友的歌
+[00:45.06]这不是那种
+[00:46.46]两个人的故事写在一本小说
+[00:50.31]那小说里有谁会在花田里犯了错
+[00:54.27]这就是一首写给你听的一个
+[00:58.99]Love song 一直想写一首
+[01:03.08]Love song 你给了我一首
+[01:07.19]Love song 那DJ会播放
+[01:11.10]这也许会上榜
+[01:13.10]不过我只想写出一首
+[01:15.53]Love song 一直想写一首
+[01:19.70]Love song 你给了我一首
+[01:24.51]你就像那夏天的凉风
+[01:27.59]吹过我的面孔 情翔飞
+[01:31.88]在我心底 你就是我第一
+[01:37.45]想说爱你
+[01:43.47]我写了这首歌 是一首简单的
+[01:51.60]不复杂也不难唱的那一种歌
+[01:58.32]这不是那种
+[01:59.55]童话里会遇见的歌
+[02:02.33]也不是那种
+[02:03.51]真真切切爱我的歌
+[02:06.49]这不是那种
+[02:07.68]两个人的故事写在一本小说
+[02:11.72]那小说里有谁陪她看流星再降落
+[02:15.70]这就是一首写给你听的一个
+[02:20.38]Love song 一直想写一首
+[02:24.37]Love song 你给了我一首
+[02:28.73]Love song 那DJ会播放
+[02:32.56]这也许会上榜
+[02:34.52]不过我只想写出一首
+[02:37.07]Love song 一直想写一首
+[02:41.17]Love song 你给了我一首
+[02:45.86]你就像那夏天的凉风
+[02:48.92]吹过我的面孔 情翔飞
+[02:53.22]在我心底 你就是我第一
+[02:58.86]想说爱你
+[03:01.49]如果你是一幅画
+[03:03.94]你会是最珍贵的一幅画
+[03:07.40]如果那画家是梵高的话
+[03:10.65]有何贵人前来有钱花
+[03:14.09]个个向你求嫁
+[03:15.97]梵高他说 你们都该回家
+[03:19.21]又或者你是 melody 就是最动听
+[03:23.19]所有的人都会跟着你齐唱
+[03:26.70]就算在夜晚 你的星太亮
+[03:30.43]让我忘了月亮代表我的
+[03:39.86]Love song 你给了我一首
+[03:43.86]Love song 那DJ会播放
+[03:47.64]这也许会上榜
+[03:49.70]不过我只想写出一首
+[03:53.36]Love song 一直想写一首
+[03:57.49]Love song 你给了我一首
+[04:01.79]Love 你就像那夏天的凉风
+[04:05.31]吹过我的 情翔飞
+[04:09.83]在我心底 你就是我第一`
     },
     {
       title: "雨天",
@@ -197,37 +215,63 @@
       album: "My Story, Your Song",
       file: "yutian.mp3",
       cover: "cover-yutian.jpg",
-      lyric: `[00:17.00]站在十字路的交点
-[00:21.06]该怎么走 我却只想回头
-[00:29.94]除了你给的伞 我再也没有
-[00:38.68]别的借口 去拥有你的什么
-[00:48.24]你能体谅我有雨天
-[00:53.20]偶尔胆怯你都了解
-[00:56.68]过去那些 大雨落下的瞬间
-[01:02.40]我突然发现
-[01:05.69]谁能体谅我的雨天
-[01:10.05]所以情愿回你身边
-[01:13.74]此刻脚步会慢一些
-[01:18.12]如此坚决 你却越来越远
-[01:42.88]牵手和分手来自同一双手
-[01:48.04]做回朋友 我却悔恨不懂挽留
-[01:54.32]你能体谅我有雨天
-[02:00.50]偶尔胆怯你都了解
-[02:04.52]过去那些 大雨落下的瞬间
-[02:10.02]我突然发现
-[02:12.68]谁能体谅我的雨天
-[02:17.22]所以情愿回你身边
-[02:21.44]此刻脚步会慢一些
-[02:25.26]如此坚决 你却越来越远
-[02:32.68]是否太晚 路已走远
-[02:40.34]我的眼眶泪太满 走不回你身边
-[02:46.16]你能体谅我有雨天
-[02:50.58]偶尔胆怯你都了解
-[02:54.58]过去那些 大雨落下的瞬间
-[03:00.06]我突然发现
-[03:02.74]谁能体谅 我的雨天
-[03:09.32]此刻脚步会慢一些
-[03:15.12]如此坚决 你却越来越远`
+      lyric: `[00:17.85]站在十字路的交点
+[00:24.47]该怎么走
+[00:28.49]我却只想回头
+[00:34.35]除了你给的伞
+[00:37.53]我再也没有
+[00:41.21]别的借口
+[00:43.18]去拥有你的什么
+[00:49.49]你能体谅
+[00:51.51]我有雨天
+[00:53.94]偶尔胆怯
+[00:55.76]你都了解
+[00:58.03]过去那些大雨
+[01:00.86]落下的瞬间
+[01:03.43]我突然发现
+[01:06.36]谁能体谅
+[01:08.33]我的雨天
+[01:10.50]所以情愿
+[01:12.37]回你身边
+[01:14.69]此刻脚步会慢一些
+[01:18.83]如此坚决
+[01:22.87]你却越来越远
+[01:43.48]牵手和分手
+[01:45.99]来自同一双手
+[01:50.23]做回朋友
+[01:52.05]我却悔恨不懂挽留
+[01:58.20]你能体谅
+[02:00.38]我有雨天
+[02:02.66]偶尔胆怯
+[02:04.53]你都了解
+[02:06.75]过去那些大雨
+[02:09.52]落下的瞬间
+[02:12.16]我突然发现
+[02:15.03]谁能体谅
+[02:16.95]我的雨天
+[02:19.13]所以情愿
+[02:20.99]回你身边
+[02:23.37]此刻脚步
+[02:25.38]会慢一些
+[02:27.34]如此坚决
+[02:31.49]你却越来越远
+[02:35.99]是否太晚
+[02:40.19]路已走远
+[02:42.20]我的眼眶泪太满
+[02:45.29]走不回你身边
+[02:48.62]你能体谅
+[02:50.68]我有雨天
+[02:52.75]偶尔胆怯
+[02:54.62]你都了解
+[02:56.84]过去那些大雨
+[02:59.67]落下的瞬间
+[03:02.20]我突然发现
+[03:05.18]谁能体谅
+[03:09.07]我的雨天
+[03:13.21]此刻脚步
+[03:15.28]会慢一些
+[03:17.16]如此坚决
+[03:23.76]你却越来越远`
     },
     {
       title: "关于爱的定义",
@@ -235,51 +279,51 @@
       album: "回到未来",
       file: "guanyuaide.mp3",
       cover: "cover-mai-enli.jpg",
-      lyric: `[00:14.82]LOVE 用色彩最美丽
-[00:21.10]用歌声最甜蜜无法形容
-[00:25.68]爱情流动在你走过的空气里
-[00:31.36]多么爱你
-[00:33.64]只要 天空开始下雨
-[00:39.20]想念在心里就漫漫而来
-[00:44.16]在熟悉却寂寞的城市 爱如此的迂回
-[00:50.34]是还要等多久 好近又好远
-[00:54.74]现在的我该如何 能走进你最深的心
-[01:02.02]要多久 有些花会晚开
-[01:05.98]多久 有些人要等待
-[01:09.50]多久 为了你一句话 Baby
-[01:14.22]那一句话 Baby
-[01:17.44]要等多久 痴心像个小孩
-[01:21.66]多久 每天都在期待
-[01:24.74]有时候 转一个弯的幸福
-[01:28.92]才是最真的幸福
-[01:36.28]当 天空开始下雨
-[01:41.48]想念在心里就漫漫而来
-[01:46.44]在熟悉却寂寞的城市 爱如此的迂回
-[01:52.74]是还要等多久 好近又好远
-[01:57.20]现在的我该如何 能走进你最深的心
-[02:04.24]要多久 有些花会晚开
-[02:08.30]多久 有些人要等待
-[02:11.78]多久 为了你一句话 Baby
-[02:16.20]那一句话 Baby
-[02:18.82]要等多久 痴心像个小孩
-[02:23.54]多久 每天都在期待
-[02:27.00]有时候 转一个弯的幸福
-[02:31.20]才是最真的幸福
-[02:34.74]爱是没有回头的路
-[02:39.60]关于爱的定义模糊
-[02:42.94]就算最后受了伤害 不在乎
-[02:47.84]不在乎 BABY 你就是最甜蜜
-[02:54.34]是又痛又傻
-[02:56.04]我的心 都不会退 只是爱你
-[03:02.12]My heart 并无所求
-[03:24.82]要多久 有些花会晚开
-[03:28.70]多久 有些人要等待
-[03:31.44]多久 为了你一句话 Baby
-[03:35.82]那一句话 Baby
-[03:40.38]要等多久 痴心像个小孩
-[03:44.32]多久 每天都在期待
-[03:46.42]有时候 转一个弯的幸福
-[03:51.68]才是最真的幸福`
+      lyric: `[00:15.36]LOVE 用色彩最美丽
+[00:20.48]用歌声最甜蜜无法形容
+[00:25.34]爱情流动在你走过的空气里
+[00:31.27]多么爱你
+[00:33.20]只要 天空开始下雨
+[00:38.82]想念在心里就漫漫而来
+[00:43.75]在熟悉却寂寞的城市 爱如此的迂回
+[00:50.80]是还要等多久 好近又好远
+[00:54.86]现在的我该如何 能走进你最深的心
+[01:02.72]要多久 有些花会晚开
+[01:06.90]多久 有些人要等待
+[01:10.52]多久 为了你一句话 Baby
+[01:14.89]那一句话 Baby
+[01:17.01]要等多久 痴心像个小孩
+[01:21.38]多久 每天都在期待
+[01:25.19]有时候 转一个弯的幸福
+[01:30.62]才是最真的幸福
+[01:36.73]当 天空开始下雨
+[01:41.66]想念在心里就漫漫而来
+[01:46.47]在熟悉却寂寞的城市 爱如此的迂回
+[01:53.58]是还要等多久 好近又好远
+[01:57.95]现在的我该如何 能走进你最深的心
+[02:05.37]要多久 有些花会晚开
+[02:09.55]多久 有些人要等待
+[02:13.24]多久 为了你一句话 Baby
+[02:17.73]那一句话 Baby
+[02:19.85]要等多久 痴心像个小孩
+[02:24.34]多久 每天都在期待
+[02:28.21]有时候 转一个弯的幸福
+[02:33.02]才是最真的幸福
+[02:38.26]爱是没有回头的路
+[02:42.13]关于爱的定义模糊
+[02:45.64]就算最后受了伤害 不在乎
+[02:51.88]不在乎 BABY 你是最甜蜜
+[02:55.19]是又痛又傻
+[02:57.43]我的心 都不会退 只是爱你
+[03:02.49]My heart 并无所求
+[03:23.13]要多久 有些花会晚开
+[03:26.94]多久 有些人要等待
+[03:30.68]多久 为了你一句话 Baby
+[03:35.11]那一句话 Baby
+[03:37.41]要等多久 痴心像个小孩
+[03:41.66]多久 每天都在期待
+[03:45.78]有时候 转一个弯的幸福
+[03:50.59]才是最真的幸福`
     },
     {
       title: "Welcome To New York",
@@ -340,46 +384,50 @@
       album: "1989 (Taylor's Version)",
       file: "style.mp3",
       cover: "cover-1989.jpg",
-      lyric: `[00:22.52]Midnight, you come and pick me up, no headlights
-[00:30.86]Long drive, could end in burning flames or paradise
-[00:39.78]Fade into view, oh,
-[00:44.12]It's been a while since I have even heard from you
-[00:47.14](Heard from you)
-[00:52.58]I should just tell you to leave 'cause I
-[00:55.74]Know exactly where it leads but I
-[00:59.44]Watch it go round and round each time
-[01:03.96]You got that James Dean daydream look in your eye
-[01:07.90]And I got that red lip, classic thing that you like
-[01:11.64]And when we go crashing down, we come back every time
-[01:15.92]'Cause we never go out of style, we never go out of style
-[01:19.86]You've got that long hair slick back, white t-shirt
-[01:23.82]And I got that good girl faith and a tight little skirt
-[01:27.66]And when we go crashing down, we come back every time
-[01:31.04]'Cause we never go out of style, we never go out of style
-[01:35.48]So it goes, he can't keep his wild eyes on the road
-[01:39.04]Takes me home, lights are off he's taking off his coat
-[01:45.50](Hm yeah)
-[01:54.76]I say "I've heard that you've been out and about with some other girl"
-[02:01.34](Some other girl)
-[02:05.94]He says "What you've heard is true but I
-[02:12.52]Can't stop thinking about you and I."
-[02:15.08]I said "I've been there too a few times"
-[02:18.00]'Cause you got that James Dean daydream look in your eye
-[02:21.28]And I got that red lip, classic thing that you like
-[02:26.02]And when we go crashing down, we come back every time
-[02:30.02]'Cause we never go out of style, we never go out of style
-[02:34.22]You've got that long hair slick back, white t-shirt
-[02:38.18]And I got that good girl faith and a tight little skirt
-[02:41.80](A tight little skirt)
-[02:45.74]And when we go crashing down, we come back every time
-[02:49.38]'Cause we never go (We never go) out of style, we never go out of style
-[02:53.58]Take me home
-[02:56.94]Just take me home
-[02:59.90]Yeah just take me home, oh
-[03:10.12](Out of style) You got that James Dean daydream look in your eye
-[03:22.30]And I got that red lip, classic thing that you like
-[03:27.06]And when we go crashing down, we come back every time
-[03:31.78]'Cause we never go out of style, we never go out of style`
+      lyric: `[00:20.470]Midnight, you come and pick me up
+[00:25.150] no headlight
+[00:30.080]Long drive, could end in burning flames or paradise
+[00:40.190]Fade into view, it's been a while since I have been heard from you
+[00:51.550]I should just tell you to leave cause I
+[00:53.980]Know exactly where it leads but I
+[00:56.290]Watch us go round and round each time
+[00:59.420]You got that James Dean day dream look in your eye
+[01:04.950]And I got that red lip classic thing that you like
+[01:09.940]And when we go crashing down, we come back in every time.
+[01:14.830]Cause we never go out of style
+[01:17.540]We never go out of style
+[01:20.070]You got that long hair, slicked back, white t-shirt.
+[01:25.160]And I got that good girl faith and a tight little skirt
+[01:29.990]And when we go crashing down, we come back in every time.
+[01:35.000]Cause we never go out of style
+[01:37.660]We never go out of style.
+[01:40.660]So it goes
+[01:42.570]He can't keep his wild eyes on the road
+[01:51.030]Takes me home
+[01:53.630]Lights are off, he's taking off his coat
+[02:00.840]I say I heard that you been out and about with some other girl
+[02:08.310]Some other girl
+[02:11.670]He says, what you've heard it's true but I
+[02:14.630]Can't stop thinking about you and I
+[02:17.180]I said I've been there too a few times
+[02:20.360]Cause You got that James Dean day dream look in your eye
+[02:25.600]And I got that red lip classic thing that you like
+[02:30.530]And when we go crashing down, we come back in every time.
+[02:35.580]Cause we never go out of style
+[02:38.360]We never go out of style
+[02:40.990]You got that long hair, slicked back, white t-shirt.
+[02:45.710]And I got that good girl faith and a tight little skirt
+[02:50.700]And when we go crashing down, we come back in every time.
+[02:55.790]Cause we never go out of style
+[02:58.450]We never go out of style.
+[03:01.150]Take me home
+[03:06.190]Just take me home
+[03:11.260]Just take me home
+[03:21.530]You got that James Dean day dream look in your eye
+[03:26.110]And I got that red lip classic thing that you like
+[03:31.110]And when we go crashing down, we come back in every time.
+[03:36.190]Cause we never go out of style
+[03:38.950]We never go out of style`
     },
     {
       title: "Blank Space",
@@ -387,88 +435,89 @@
       album: "1989 (Taylor's Version)",
       file: "blank-space.mp3",
       cover: "cover-1989.jpg",
-      lyric: `[00:01.40]Nice to meet you, where you been?
-[00:07.56]I could show you incredible things
-[00:09.86]Magic, madness, heaven, sin
-[00:13.62]Saw you there and I thought
-[00:15.32]Oh my God, look at that face
-[00:17.06]You look like my next mistake
-[00:19.26]Love's a game, wanna play?
-[00:27.60]New money, suit and tie
-[00:29.64]I can read you like a magazine
-[00:32.60]Ain't it funny, rumors fly
-[00:34.78]And I know you heard about me
-[00:37.02]So hey, let's be friends
-[00:39.02]I'm dying to see how this one ends
-[00:41.10]Grab your passport and my hand
-[00:43.22]I can make the bad guys good for a weekend
-[00:44.70]So it's gonna be forever
-[00:46.88]Or it's gonna go down in flames
-[00:49.54]You can tell me when it's over
-[00:51.38]If the high was worth the pain
-[00:53.96]Got a long list of ex-lovers
-[00:56.44]They'll tell you I'm insane
-[00:59.38]'Cause you know I love the players
-[01:01.82]And you love the game
-[01:05.02]'Cause we're young and we're reckless
-[01:06.78]We'll take this way too far
-[01:09.50]It'll leave you breathless
-[01:12.38]Or with a nasty scar
-[01:15.76]Got a long list of ex-lovers
-[01:17.72]They'll tell you I'm insane
-[01:20.92]But I've got a blank space, baby
-[01:23.80]And I'll write your name
-[01:31.62]Cherry lips, crystal skies
-[01:34.12]I could show you incredible things
-[01:37.42]Stolen kisses, pretty lies
-[01:39.96]You're the King, baby, I'm your Queen
-[01:42.04]Find out what you want
-[01:44.58]Be that girl for a month
-[01:46.74]Wait, the worst is yet to come, oh no
-[01:52.00]Screaming, crying, perfect storms
-[01:54.44]I can make all the tables turn
-[01:57.34]Rose garden filled with thorns
-[01:59.78]Keep you second guessing like
-[02:02.02]"Oh my God, who is she?"
-[02:04.62]I get drunk on jealousy
-[02:06.78]But you'll come back each time you leave
-[02:08.36]'Cause, darling, I'm a nightmare dressed like a daydream
-[02:10.72]So it's gonna be forever
-[02:13.42]Or it's gonna go down in flames
-[02:15.72]You can tell me when it's over
-[02:17.10]If the high was worth the pain
-[02:19.56]Got a long list of ex-lovers
-[02:22.66]They'll tell you I'm insane
-[02:25.70]'Cause you know I love the players
-[02:27.68]And you love the game
-[02:30.74]'Cause we're young and we're reckless
-[02:33.34]We'll take this way too far
-[02:35.92]It'll leave you breathless
-[02:38.66]Or with a nasty scar
-[02:41.40]Got a long list of ex-lovers
-[02:44.40]They'll tell you I'm insane
-[02:46.82]But I've got a blank space, baby
-[02:50.10]And I'll write your name
-[02:53.60]Boys only want love if it's torture
-[02:57.62]Don't say I didn't say, I didn't warn ya
-[03:01.24]Boys only want love if it's torture
-[03:04.86]Don't say I didn't say, I didn't warn ya
-[03:08.30]So it's gonna be forever
-[03:11.10]Or it's gonna go down in flames
-[03:13.86]You can tell me when it's over
-[03:16.04]If the high was worth the pain
-[03:18.24]Got a long list of ex-lovers
-[03:20.82]They'll tell you I'm insane
-[03:23.60]'Cause you know I love the players
-[03:26.16]And you love the game
-[03:28.66]'Cause we're young and we're reckless
-[03:31.18]We'll take this way too far
-[03:33.92]It'll leave you breathless
-[03:36.40]Or with a nasty scar
-[03:39.40]Got a long list of ex-lovers
-[03:41.84]They'll tell you I'm insane
-[03:44.42]But I've got a blank space, baby
-[03:46.80]And I'll write your name`
+      lyric: `[00:05.58]Nice to meet you where you been
+[00:08.04]I could show you incredible things
+[00:10.66]Magic madness heaven sin
+[00:13.08]Saw you there and I thought
+[00:15.08]Oh my God look at that face
+[00:17.50]You look like my next mistake
+[00:20.02]Love's a game wanna play
+[00:25.65]New money suit and tie
+[00:28.19]I can read you like a magazine
+[00:30.68]Ain't it funny rumors fly
+[00:33.15]And I know you heard about me
+[00:35.36]So hey let's be friends
+[00:37.41]I'm dying to see how this one ends
+[00:40.00]Grab your passport and my hand
+[00:42.49]I can make the bad guys good for a weekend
+[00:45.40]So it's gonna be forever
+[00:47.81]Or it's gonna go down in flames
+[00:50.35]You can tell me when it's over
+[00:52.79]If the high was worth the pain
+[00:55.37]Got a long list of ex-lovers
+[00:57.85]They'll tell you I'm insane
+[01:00.35]'Cause you know I love the players
+[01:02.90]And you love the game
+[01:05.35]'Cause we're young and we're reckless
+[01:07.80]We'll take this way too far
+[01:10.33]It'll leave you breathless
+[01:12.83]Or with a nasty scar
+[01:15.35]Got a long list of ex-lovers
+[01:17.78]They'll tell you I'm insane
+[01:20.33]But I've got a blank space baby
+[01:24.00]And I'll write your name
+[01:30.63]Cherry lips crystal skies
+[01:33.13]I could show you incredible things
+[01:35.59]Stolen kisses pretty lies
+[01:38.15]You're the King baby I'm your Queen
+[01:40.35]Find out what you want
+[01:42.55]Be that girl for a month
+[01:45.04]Wait the worst is yet to come oh no
+[01:50.60]Screaming crying perfect storms
+[01:53.11]I can make all the tables turn
+[01:55.61]Rose garden filled with thorns
+[01:58.14]Keep you second guessing like
+[02:00.10]Oh my God who is she
+[02:02.50]I get drunk on jealousy
+[02:04.92]But you'll come back each time you leave
+[02:07.40]'Cause darling
+[02:07.89]I'm a nightmare dressed like a daydream
+[02:10.34]So it's gonna be forever
+[02:12.87]Or it's gonna go down in flames
+[02:15.38]You can tell me when it's over
+[02:17.84]If the high was worth the pain
+[02:20.31]Got a long list of ex-lovers
+[02:22.77]They'll tell you I'm insane
+[02:25.33]'Cause you know I love the players
+[02:27.83]And you love the game
+[02:30.41]'Cause we're young and we're reckless
+[02:32.84]We'll take this way too far
+[02:35.37]It'll leave you breathless
+[02:37.83]Or with a nasty scar
+[02:40.34]Got a long list of ex-lovers
+[02:42.84]They'll tell you I'm insane
+[02:45.56]But I've got a blank space baby
+[02:48.88]And I'll write your name
+[02:50.35]Boys only want love if it's torture
+[02:55.19]Don't say I didn't say I didn't warn ya
+[03:00.42]Boys only want love if it's torture
+[03:05.26]Don't say I didn't say I didn't warn ya
+[03:10.33]So it's gonna be forever
+[03:12.80]Or it's gonna go down in flames
+[03:15.36]You can tell me when it's over
+[03:17.78]If the high was worth the pain
+[03:20.28]Got a long list of ex-lovers
+[03:22.80]They'll tell you I'm insane
+[03:25.30]'Cause you know I love the players
+[03:27.83]And you love the game
+[03:30.34]'Cause we're young and we're reckless
+[03:32.83]We'll take this way too far
+[03:35.37]It'll leave you breathless
+[03:37.83]Or with a nasty scar
+[03:40.34]Got a long list of ex-lovers
+[03:42.82]They'll tell you I'm insane
+[03:45.54]But I've got a blank space baby
+[03:49.02]And I'll write your name`
     },
     {
       title: "太聪明",
@@ -476,51 +525,45 @@
       album: "Groupies 吉他手",
       file: "taicongming.mp3",
       cover: "cover-groupies.jpg",
-      lyric: `[00:07.00]总以为谜一般难懂的我
-[00:12.56]在你了解了以后
-[00:16.46]其实也没什么
-[00:19.20]我总是忽冷又忽热
-[00:23.56]隐藏我的感受
-[00:26.52]只是怕爱你的心被你看透
-[00:39.36]猜的没错想得太多
-[00:43.30]不会有结果
-[00:47.12]被你看穿了以后
-[00:50.98]我更无处可躲
-[00:53.00]我开始后悔不应该太聪明的卖弄
-[01:00.18]只是怕亲手将我的真心葬送
-[01:12.64]我猜着你的心
-[01:16.44]要再一次确定
-[01:20.08]遥远的距离都是因为太过聪明
-[01:27.58]要猜着你的心
-[01:31.32]要再一次确定
-[01:34.94]混乱的思绪都是因为
-[01:39.24]太想靠近你
-[01:43.84]猜的没错想得太多
-[01:46.62]不会有结果
-[01:50.26]被你看穿了以后
-[01:53.46]我更无处可躲
-[01:56.20]我开始后悔不应该
-[02:00.78]太聪明的卖弄
-[02:03.24]只是怕亲手将我的真心葬送
-[02:47.74]我猜着你的心
-[02:51.36]要再一次确定
-[02:54.92]遥远的距离
-[02:57.92]都是因为太过聪明
-[03:02.50]要猜着你的心
-[03:06.46]要再一次确定
-[03:09.86]混乱的思绪
-[03:13.04]都是因为太想靠近你
-[03:18.04]猜的没错想得太多
-[03:21.18]不会有结果
-[03:24.64]被你看穿了以后
-[03:27.98]我更无处可躲
-[03:30.82]我开始后悔不应该
-[03:34.92]太聪明的卖弄
+      lyric: `[00:07.67]总以为谜一般难懂的我
+[00:14.45]在你了解了以后
+[00:18.39]其实也没什么
+[00:21.54]我总是忽冷又忽热
+[00:25.35]隐藏我的感受
+[00:28.71]只是怕爱你的心被你看透
+[00:40.34]猜的没错想得太多
+[00:43.79]不会有结果
+[00:47.14]被你看穿了以后
+[00:51.12]我更无处可躲
+[00:54.41]我开始后悔不应该 太聪明的卖弄
+[01:01.49]只是怕亲手将我的真心葬送
+[01:12.69]我猜着你的心
+[01:16.51]要再一次确定
+[01:20.04]遥远的距离都是因为太过聪明
+[01:27.25]要猜着你的心
+[01:31.01]要再一次确定
+[01:34.68]混乱的思绪都是因为太想靠近你
+[01:42.60]猜的没错想得太多
+[01:45.07]不会有结果
+[01:49.08]被你看穿了以后
+[01:52.85]我更无处可躲
+[01:56.32]我开始后悔不应该 太聪明的卖弄
+[02:03.16]只是怕亲手将我的真心葬送
+[02:47.48]我猜着你的心
+[02:51.03]要再一次确定
+[02:54.63]遥远的距离都是因为太过聪明
+[03:01.84]要猜着你的心
+[03:05.49]要再一次确定
+[03:09.09]混乱的思绪都是因为太想靠近你
+[03:17.07]猜的没错想得太多
+[03:20.35]不会有结果
+[03:23.52]被你看穿了以后
+[03:27.37]我更无处可躲
+[03:30.70]我开始后悔不应该 太聪明的卖弄
 [03:37.84]只是怕亲手将我的真心葬送
-[03:43.52]只是怕亲手将我的真心葬送
-[03:50.94]我开始后悔不应该
-[03:56.42]太聪明的卖弄
-[03:57.92]只是怕亲手将我的真心葬送`
+[03:45.23]只是怕亲手将我的真心葬送
+[03:52.90]我开始后悔不应该 太聪明的卖弄
+[03:59.65]只是怕亲手将我的真心葬送`
     }
   ];
 
