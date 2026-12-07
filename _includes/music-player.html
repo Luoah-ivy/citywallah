@@ -200,14 +200,21 @@
     align-items: center;
   }
 
-  /* 黑胶唱片 */
-  .mp-disc-wrap { flex: 0 0 auto; }
+  /* 黑胶唱片：外投影放在不旋转的外层，避免旋转合成层按矩形渲染出方形阴影轮廓 */
+  .mp-disc-wrap {
+    flex: 0 0 auto;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
   .mp-disc {
     width: 74px;
     height: 74px;
     border-radius: 50%;
     background: repeating-radial-gradient(circle, #161616 0 2px, #262626 2px 4px);
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
