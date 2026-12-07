@@ -343,8 +343,19 @@
   .mp-lyrics::-webkit-scrollbar { width: 5px; }
   .mp-lyrics::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.4); border-radius: 4px; }
   .mp-lyrics::-webkit-scrollbar-track { background: transparent; }
-  .mp-lyrics .mp-lyric-line { padding: 2px 0; }
-  .mp-lyrics .mp-lyric-line.active { color: var(--mp-accent-deep); font-weight: 700; }
+  .mp-lyrics.plain .mp-lyric-line { opacity: 0.85; }
+  .mp-lyrics.has-lrc .mp-lyric-line {
+    padding: 2px 0;
+    opacity: 0.32;
+    transition: opacity 0.25s ease, color 0.25s ease, font-size 0.25s ease;
+  }
+  .mp-lyrics.has-lrc .mp-lyric-line.neighbor { opacity: 0.55; }
+  .mp-lyrics.has-lrc .mp-lyric-line.active {
+    color: var(--mp-accent-deep);
+    font-weight: 700;
+    opacity: 1;
+    font-size: 13.5px;
+  }
   .mp-lyrics .mp-lyric-empty { opacity: 0.5; }
 
   /* 曲目清单 */
@@ -458,11 +469,18 @@
     opacity: 0.5;
   }
 
-  /* 简略模式：隐藏歌词与清单，面板收紧 */
-  .mp-panel.compact .mp-lyrics,
+  /* 简略模式：隐藏清单/搜索/专辑栏；歌词区只显示当前一句 */
   .mp-panel.compact .mp-list,
   .mp-panel.compact .mp-toolbar,
   .mp-panel.compact .mp-albums { display: none; }
+  .mp-panel.compact .mp-lyrics {
+    height: auto;
+    max-height: 1.7em;
+    overflow: hidden;
+    margin: 6px 0 0;
+  }
+  .mp-panel.compact .mp-lyric-line { display: none; }
+  .mp-panel.compact .mp-lyric-line.active { display: block; opacity: 1; }
   .mp-panel.compact { width: 272px; }
 
   @media (max-width: 480px) {
