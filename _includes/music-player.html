@@ -488,12 +488,13 @@
   .mp-panel.compact .mp-volume-row { order: 4; }
   .mp-panel.compact .mp-lyrics {
     height: auto;
-    max-height: 1.7em;
+    max-height: 5.4em;
     overflow: hidden;
     margin: 6px 0 0;
   }
   .mp-panel.compact .mp-lyric-line { display: none; }
-  .mp-panel.compact .mp-lyric-line.active { display: block; opacity: 1; }
+  .mp-panel.compact .mp-lyric-line.active,
+  .mp-panel.compact .mp-lyric-line.neighbor { display: block; }
   .mp-panel.compact { width: 272px; }
 
   @media (max-width: 480px) {
