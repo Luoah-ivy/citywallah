@@ -657,10 +657,14 @@ And I'll write your name`
       var text = TRACKS[current].lyric || "";
       if (!text.trim()) {
         lyricsEl.innerHTML = '<div class="mp-lyric-empty">暂无歌词</div>';
+        lyricsEl.classList.remove("has-lrc", "plain");
         return;
       }
+      var hasTag = hasLrcTag(text);
+      lyricsEl.classList.toggle("has-lrc", hasTag);
+      lyricsEl.classList.toggle("plain", !hasTag);
       lyricsEl.innerHTML = "";
-      var lines = hasLrcTag(text) ? parseLrc(text) : text.split(/\r?\n/).filter(function (l) { return l.trim(); });
+      var lines = hasTag ? parseLrc(text) : text.split(/\r?\n/).filter(function (l) { return l.trim(); });
       lines.forEach(function (ln) {
         var div = document.createElement("div");
         div.className = "mp-lyric-line";
@@ -680,7 +684,10 @@ And I'll write your name`
         if (time >= lines[i].t) idx = i; else break;
       }
       var nodes = lyricsEl.querySelectorAll(".mp-lyric-line");
-      nodes.forEach(function (n, i) { n.classList.toggle("active", i === idx); });
+      nodes.forEach(function (n, i) {
+        n.classList.toggle("active", i === idx);
+        n.classList.toggle("neighbor", i === idx - 1 || i === idx + 1);
+      });
       var activeNode = nodes[idx];
       if (activeNode) activeNode.scrollIntoView({ block: "center", behavior: "smooth" });
     }
@@ -779,6 +786,9 @@ And I'll write your name`
       progressFill.style.width = "0%";
       curEl.textContent = "0:00";
       durEl.textContent = "0:00";
+      // 切歌时唱片角度归零，新歌从正常封面角度开始旋转
+      discAngle = 0;
+      if (disc) disc.style.transform = "rotate(0deg)";
       renderList();
       renderLyrics();
       saveState();
