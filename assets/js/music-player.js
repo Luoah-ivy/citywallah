@@ -287,7 +287,7 @@
       album: "1989 (Taylor's Version)",
       file: "welcome-new-york.mp3",
       cover: "cover-1989.jpg",
-      lyric: `[00:38.16]Searching for a sound we haven't heard before.
+      lyric: `[00:40.44]Searching for a sound we haven't heard before.
 [00:28.35]Walking through a crowd, the village is a globe.
 [00:32.16]Kaleidoscopes of loud heartbeats under coats.
 [00:36.27]Everybody here wanted something more,
