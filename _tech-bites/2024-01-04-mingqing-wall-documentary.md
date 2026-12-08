@@ -13,6 +13,11 @@ reading_time: 2
 
 ### 第一集《源远流长》
 
+<video controls preload="metadata" poster="https://vodpub6.v.news.cn/yqfbzx-original/20240104/image/6852c8c4-97e9-49d3-81ca-88ffcf8dde97.jpg" style="width:100%;max-width:640px;display:block;margin:12px auto;border-radius:10px;">
+  <source src="https://vodpub6.v.news.cn/yqfbzx-original/20240104/202401041d3a7db1874046e382bdb0485dce7cbc_5a5f3abd7f7542448717a550dc165982.mp4" type="video/mp4">
+  您的浏览器不支持视频播放。
+</video>
+
 它与时光作伴，激起世纪回响。
 
 作为宝贵的文化遗产，中国明清城墙向世界生动展示了悠久灿烂的中华文明。
@@ -20,6 +25,11 @@ reading_time: 2
 在影像画面、人物语言中，了解城墙历史，打破空间界限，传承历史精神，感受其卓越且不可替代的存在意义。
 
 ### 第二集《史海沧桑》
+
+<video controls preload="metadata" poster="https://vodpub6.v.news.cn/yqfbzx-original/20240104/image/4848d958-3757-4497-89ef-77419ed6c401.jpg" style="width:100%;max-width:640px;display:block;margin:12px auto;border-radius:10px;">
+  <source src="https://vodpub6.v.news.cn/yqfbzx-original/20240104/202401041d3a7db1874046e382bdb0485dce7cbc_860c293ca7f84966a93d20baf4b9587c.mp4" type="video/mp4">
+  您的浏览器不支持视频播放。
+</video>
 
 历史、史实、史诗，它是时间的化身。
 
@@ -29,6 +39,11 @@ reading_time: 2
 
 ### 第三集《知古鉴今》
 
+<video controls preload="metadata" poster="https://vodpub6.v.news.cn/yqfbzx-original/20240104/image/39fba4c5-6ace-43f1-ad6b-c28ff93d8f9a.jpg" style="width:100%;max-width:640px;display:block;margin:12px auto;border-radius:10px;">
+  <source src="https://vodpub6.v.news.cn/yqfbzx-original/20240104/202401041d3a7db1874046e382bdb0485dce7cbc_716e3d28d82e4792be9e87b0f7c2d8dd.mp4" type="video/mp4">
+  您的浏览器不支持视频播放。
+</video>
+
 知识、知微、致知，它把中华智慧娓娓道来。
 
 聚焦知识科普，筑城思想、修城技术、防御体系……打造通俗易懂的“城墙百科”。
@@ -37,6 +52,11 @@ reading_time: 2
 
 ### 第四集《和谐共生》
 
+<video controls preload="metadata" poster="https://vodpub6.v.news.cn/yqfbzx-original/20240104/image/1f344f2e-0db8-42c4-a6de-9768ee9d66e2.jpg" style="width:100%;max-width:640px;display:block;margin:12px auto;border-radius:10px;">
+  <source src="https://vodpub6.v.news.cn/yqfbzx-original/20240104/202401041d3a7db1874046e382bdb0485dce7cbc_72eb1e3a46b74c8ba9d94f0a5d1c208c.mp4" type="video/mp4">
+  您的浏览器不支持视频播放。
+</video>
+
 和平、和睦、和美，它陪世世代代的人们根生叶落。
 
 古城墙见证悲欢离合，四季美景令人向往。无论是城中人、异乡人，还是中国人、外国人，都在这里收获微笑，拥抱彼此。
@@ -44,6 +64,11 @@ reading_time: 2
 平凡大众讲述城墙故事，展现明清城墙的内在生命力，在华夏儿女的血脉中历久弥新。
 
 ### 第五集《生生不息》
+
+<video controls preload="metadata" poster="https://vodpub6.v.news.cn/yqfbzx-original/20240104/image/d07ae098-e526-4e78-8453-0a14228daf49.jpg" style="width:100%;max-width:640px;display:block;margin:12px auto;border-radius:10px;">
+  <source src="https://vodpub6.v.news.cn/yqfbzx-original/20240104/202401041d3a7db1874046e382bdb0485dce7cbc_93478bcb2a7343cabff17c10048ea2a3.mp4" type="video/mp4">
+  您的浏览器不支持视频播放。
+</video>
 
 生动、生长、生机，它在城市脉络中生生不息。
 
@@ -60,5 +85,3 @@ reading_time: 2
 ---
 
 **来源**：新华网江苏频道《中国明清城墙联合申遗国际文化交流专题片正式发布》（2024-01-04）
-
-原文链接：http://www.js.xinhuanet.com/20240104/1d3a7db1874046e382bdb0485dce7cbc/c.html
