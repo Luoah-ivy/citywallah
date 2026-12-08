@@ -9,6 +9,14 @@ reading_time: 1
 
 在“身边的文化遗产”专题学习活动中，本组推荐的候选项目为南京城墙。下表参照课本“资料二”的资料卡片格式，整理了它的基本信息与遗产概述。
 
+<style>
+.tech-bite-content table { table-layout: fixed; width: 100%; }
+.tech-bite-content th:first-child,
+.tech-bite-content td:first-child { width: 6em; min-width: 6em; }
+.tech-bite-content th,
+.tech-bite-content td { word-break: break-word; }
+</style>
+
 | 项目 | 内容 |
 | --- | --- |
 | 遗产名称 | 南京城墙（南京明城墙） |
