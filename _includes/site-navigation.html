@@ -61,8 +61,11 @@
     <div class="nav-social nav-social-desktop">
       {% for platform in site.social.platforms %}
         {% if platform[1].enabled and platform[1].url %}
-        <a href="{{ platform[1].url }}" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="{{ platform[1].label }}">
+        {% assign link_url = platform[1].url | relative_url %}
+        {% assign is_external = platform[1].url | contains: "://" %}
+        <a href="{{ link_url }}" {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %} class="nav-social-link{% if platform[1].label == "联系我们" %} nav-contact-link{% endif %}" title="{{ platform[1].label }}">
           <i class="{{ platform[1].icon }}"></i>
+          {% if platform[1].label == "联系我们" %}<span class="social-label">{{ platform[1].label }}</span>{% endif %}
         </a>
         {% endif %}
       {% endfor %}
@@ -81,7 +84,9 @@
           <div class="nav-social nav-social-mobile">
             {% for platform in site.social.platforms %}
               {% if platform[1].enabled and platform[1].url %}
-              <a href="{{ platform[1].url }}" target="_blank" rel="noopener noreferrer" class="nav-social-link" title="{{ platform[1].label }}">
+              {% assign link_url = platform[1].url | relative_url %}
+              {% assign is_external = platform[1].url | contains: "://" %}
+              <a href="{{ link_url }}" {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %} class="nav-social-link" title="{{ platform[1].label }}">
                 <i class="{{ platform[1].icon }}"></i>
                 <span class="social-label">{{ platform[1].label }}</span>
               </a>
@@ -114,3 +119,8 @@
     </div>
   </div>
 </nav>
+
+<style>
+  .nav-contact-link { display: inline-flex; align-items: center; gap: 6px; }
+  .nav-contact-link .social-label { font-size: 13px; line-height: 1; }
+</style>
