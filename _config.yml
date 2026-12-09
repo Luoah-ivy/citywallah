@@ -60,11 +60,13 @@ social:
       url: "/contact/"
       label: "联系我们"
       icon: "fa-solid fa-address-book"
+      external: false
     github:
       enabled: true
       url: "https://github.com/Luoah-ivy"
       label: "GitHub"
       icon: "fa-brands fa-github"
+      external: true
     linkedin:
       enabled: false
       url: "https://www.linkedin.com/in/duhyeon-kim-6623082b1/"
