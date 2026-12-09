@@ -62,9 +62,7 @@
       {% for platform in site.social.platforms %}
         {% if platform[1].enabled and platform[1].url %}
         {% assign link_url = platform[1].url | relative_url %}
-        {% assign is_external = false %}
-        {% if platform[1].url starts_with "http" %}{% assign is_external = true %}{% endif %}
-        <a href="{{ link_url }}" {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %} class="nav-social-link{% if platform[1].label == "联系我们" %} nav-contact-link{% endif %}" title="{{ platform[1].label }}">
+        <a href="{{ link_url }}" {% if platform[1].external %}target="_blank" rel="noopener noreferrer"{% endif %} class="nav-social-link{% if platform[1].label == "联系我们" %} nav-contact-link{% endif %}" title="{{ platform[1].label }}">
           <i class="{{ platform[1].icon }}"></i>
           {% if platform[1].label == "联系我们" %}<span class="social-label">{{ platform[1].label }}</span>{% endif %}
         </a>
@@ -86,9 +84,7 @@
             {% for platform in site.social.platforms %}
               {% if platform[1].enabled and platform[1].url %}
               {% assign link_url = platform[1].url | relative_url %}
-              {% assign is_external = false %}
-              {% if platform[1].url starts_with "http" %}{% assign is_external = true %}{% endif %}
-              <a href="{{ link_url }}" {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %} class="nav-social-link" title="{{ platform[1].label }}">
+              <a href="{{ link_url }}" {% if platform[1].external %}target="_blank" rel="noopener noreferrer"{% endif %} class="nav-social-link" title="{{ platform[1].label }}">
                 <i class="{{ platform[1].icon }}"></i>
                 <span class="social-label">{{ platform[1].label }}</span>
               </a>
