@@ -57,9 +57,9 @@ social:
   platforms:
     email:
       enabled: true
-      url: "mailto:3385531450@qq.com"
-      label: "Email"
-      icon: "fa-solid fa-envelope"
+      url: "/contact/"
+      label: "联系我们"
+      icon: "fa-solid fa-address-book"
     github:
       enabled: true
       url: "https://github.com/Luoah-ivy"
