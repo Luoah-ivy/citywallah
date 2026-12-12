@@ -1016,7 +1016,9 @@
           volume: parseFloat(volumeEl.value) || audio.volume,
           mode: mode,
           time: audio.currentTime || 0,
-          playing: !audio.paused
+          playing: !audio.paused,
+          compact: compact,
+          open: panel.classList.contains("open")
         }));
       } catch (e) { /* 隐私模式等场景下忽略 */ }
     }
@@ -1283,6 +1285,7 @@
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           panel.classList.add("open");
+          saveState();
         });
       });
     }
@@ -1290,6 +1293,7 @@
     function closePanel() {
       panel.classList.remove("open");
       fab.setAttribute("aria-expanded", "false");
+      saveState();
       // 等收起过渡结束后再隐藏，避免下一帧直接消失
       setTimeout(function () {
         if (!panel.classList.contains("open")) panel.setAttribute("hidden", "");
@@ -1387,6 +1391,7 @@
         compact = !compact;
         panel.classList.toggle("compact", compact);
         modeBtn.textContent = compact ? "展开" : "收起";
+        saveState();
       });
     }
 
@@ -1432,11 +1437,14 @@
     }
     if (saved && MODES.indexOf(saved.mode) !== -1) mode = saved.mode;
 
+    // 恢复简略 / 完整视图（首次访问默认简略）
+    compact = !(saved && saved.compact === false);
+    panel.classList.toggle("compact", compact);
+    if (modeBtn) modeBtn.textContent = compact ? "展开" : "收起";
+
     loadTrack(startIndex);
     renderAlbumsView();
     updateModeIcon();
-    panel.classList.add("compact");
-    if (modeBtn) modeBtn.textContent = "展开";
 
     if (saved && isFinite(saved.volume)) {
       audio.volume = saved.volume;
@@ -1445,15 +1453,23 @@
       audio.volume = parseFloat(volumeEl.value);
     }
 
-    // 恢复上次播放进度；若上次正在播放，尝试继续播放（可能被浏览器自动播放策略拦截）
-    if (saved && isFinite(saved.time) && saved.time > 0) {
-      var seekOnce = function () {
-        audio.removeEventListener("loadedmetadata", seekOnce);
-        if (isFinite(saved.time)) audio.currentTime = saved.time;
-      };
-      audio.addEventListener("loadedmetadata", seekOnce);
+    // 恢复进度；上次正在播放则续播，上次暂停则不自动播（不替用户自作主张）
+    var resumeTime = (saved && isFinite(saved.time)) ? saved.time : 0;
+    var resumePlay = !!(saved && saved.playing);
+    var readyOnce = function () {
+      audio.removeEventListener("loadedmetadata", readyOnce);
+      if (resumeTime > 0 && isFinite(resumeTime)) audio.currentTime = resumeTime;
+      if (resumePlay) audio.play().catch(function () {});
+    };
+    if (audio.readyState >= 1) {
+      if (resumeTime > 0 && isFinite(resumeTime)) audio.currentTime = resumeTime;
+      if (resumePlay) audio.play().catch(function () {});
+    } else {
+      audio.addEventListener("loadedmetadata", readyOnce);
     }
-    // 展开面板不自动播放：仅恢复曲目/进度/音量，需用户手动点播放键
+
+    // 恢复面板开合状态
+    if (saved && saved.open) openPanel();
   }
 
   if (document.readyState === "loading") {
