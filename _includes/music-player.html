@@ -65,7 +65,9 @@
           <input type="text" id="mp-search" placeholder="搜索歌曲 / 歌手 / 专辑" autocomplete="off">
         </div>
       </div>
-      <div class="mp-albums" id="mp-albums"></div>
+      <div class="mp-back" id="mp-back" hidden>
+        <button type="button" id="mp-back-btn"><i class="fa-solid fa-arrow-left"></i> 全部专辑</button>
+      </div>
 
       <ul class="mp-list" id="mp-list"></ul>
 
@@ -440,35 +442,60 @@
   }
   .mp-search input::placeholder { opacity: 0.5; }
 
-  /* 专辑筛选栏 */
-  .mp-albums {
-    display: flex;
-    flex-wrap: wrap;
+  /* 返回按钮（进入专辑后显示） */
+  .mp-back { margin: 8px 0 0; }
+  .mp-back button {
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
-    margin: 8px 0 0;
-  }
-  .mp-chip {
-    border: 1px solid rgba(120, 155, 180, 0.35);
-    background: transparent;
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 11px;
+    background: rgba(120, 155, 180, 0.16);
+    border: none;
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 12px;
     cursor: pointer;
     color: inherit;
-    opacity: 0.75;
-    transition: background 0.15s ease, opacity 0.15s ease;
-    max-width: 100%;
+  }
+  .mp-back button:hover { background: rgba(120, 155, 180, 0.28); }
+
+  /* 专辑卡片 */
+  .mp-album-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .mp-album-card:hover { background: rgba(120, 155, 180, 0.12); }
+  .mp-album-cover {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+  .mp-album-meta { flex: 1 1 auto; min-width: 0; }
+  .mp-album-name {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 600;
   }
-  .mp-chip:hover { background: rgba(120, 155, 180, 0.14); }
-  .mp-chip.active {
-    background: var(--mp-accent);
-    border-color: var(--mp-accent);
-    color: #33475a;
-    opacity: 1;
-    font-weight: 700;
+  .mp-album-sub {
+    font-size: 11px;
+    opacity: 0.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+  .mp-album-arrow {
+    flex: 0 0 auto;
+    font-size: 13px;
+    opacity: 0.4;
   }
 
   .mp-empty {
@@ -481,7 +508,7 @@
   /* 简略模式：隐藏清单/搜索/专辑栏；歌词区只显示当前一句 */
   .mp-panel.compact .mp-list,
   .mp-panel.compact .mp-toolbar,
-  .mp-panel.compact .mp-albums { display: none; }
+  .mp-panel.compact .mp-back { display: none; }
   /* 简略模式：纵向排列，歌词放在播放控制栏上方 */
   .mp-panel.compact .mp-body { display: flex; flex-direction: column; }
   .mp-panel.compact .mp-main { order: 1; }
