@@ -1085,6 +1085,21 @@
       if (activeNode) activeNode.scrollIntoView({ block: "center", behavior: "smooth" });
     }
 
+    // 繁简归一 + 去空格标点，便于简体“未来”命中繁体“未來”
+    var TRAD_MAP = {
+      "來": "来", "愛": "爱", "樂": "乐", "麼": "么", "風": "风", "夢": "梦",
+      "爾": "尔", "與": "与", "華": "华", "東": "东", "後": "后", "個": "个",
+      "們": "们", "這": "这", "國": "国", "會": "会", "說": "说", "對": "对",
+      "開": "开", "無": "无", "現": "现", "過": "过", "還": "还", "進": "进",
+      "遠": "远", "頭": "头", "為": "为", "圖": "图", "業": "业", "從": "从",
+      "裡": "里", "術": "术", "動": "动", "藝": "艺", "觀": "观", "親": "亲"
+    };
+    function norm(s) {
+      return (s || "").toLowerCase().split("").map(function (ch) {
+        return TRAD_MAP[ch] || ch;
+      }).join("").replace(/[\s.,!?;:'"\/()\[\]\-_]/g, "");
+    }
+
     // 按专辑分组：[{ album, cover, artist, count, items: [{ t, index }] }]
     function albumGroups() {
       var map = {};
@@ -1106,19 +1121,83 @@
       });
     }
 
-    function albumMatches(group, q) {
+    // 歌曲命中只看歌名 / 歌手；专辑命中只看专辑名 / 歌手（搜歌时不把所属专辑顶上来）
+    function matchTrack(t, q) {
       if (!q) return true;
-      var hay = group.album + " " + group.artist + " " +
-        group.items.map(function (x) { return x.t.title; }).join(" ");
-      return hay.toLowerCase().indexOf(q) !== -1;
+      return norm(t.title + " " + t.artist).indexOf(q) !== -1;
+    }
+    function matchAlbum(g, q) {
+      if (!q) return true;
+      return norm(g.album + " " + g.artist).indexOf(q) !== -1;
+    }
+
+    function buildTrackRow(t, i) {
+      var li = document.createElement("li");
+      li.className = "mp-item" + (i === current ? " active" : "");
+      var coverImg = document.createElement("img");
+      coverImg.className = "mp-item-cover";
+      coverImg.src = coverBase + t.cover;
+      coverImg.alt = t.title;
+      coverImg.loading = "lazy";
+      var titleSpan = document.createElement("span");
+      titleSpan.className = "mp-item-title";
+      titleSpan.textContent = t.title;
+      var metaSpan = document.createElement("span");
+      metaSpan.className = "mp-item-meta";
+      metaSpan.textContent = t.artist;
+      li.appendChild(coverImg);
+      li.appendChild(titleSpan);
+      li.appendChild(metaSpan);
+      li.addEventListener("click", function () {
+        loadTrack(i);
+        audio.play().catch(function () {});
+      });
+      return li;
+    }
+
+    function buildAlbumCard(g) {
+      var li = document.createElement("li");
+      li.className = "mp-album-card";
+      var cover = document.createElement("img");
+      cover.className = "mp-album-cover";
+      cover.src = coverBase + g.cover;
+      cover.alt = g.album;
+      cover.loading = "lazy";
+      var meta = document.createElement("div");
+      meta.className = "mp-album-meta";
+      var name = document.createElement("div");
+      name.className = "mp-album-name";
+      name.textContent = g.album;
+      var sub = document.createElement("div");
+      sub.className = "mp-album-sub";
+      sub.textContent = g.artist + " · " + g.count + " 首";
+      var arrow = document.createElement("i");
+      arrow.className = "fa-solid fa-chevron-right mp-album-arrow";
+      meta.appendChild(name);
+      meta.appendChild(sub);
+      li.appendChild(cover);
+      li.appendChild(meta);
+      li.appendChild(arrow);
+      li.addEventListener("click", function () {
+        view = "album";
+        currentAlbum = g.album;
+        renderTracksView();
+      });
+      return li;
+    }
+
+    function sectionTitle(text) {
+      var li = document.createElement("li");
+      li.className = "mp-section-title";
+      li.textContent = text;
+      return li;
     }
 
     function renderAlbumsView() {
       if (!listEl) return;
       listEl.innerHTML = "";
       if (backRow) backRow.hidden = true;
-      var q = query.trim().toLowerCase();
-      var groups = albumGroups().filter(function (g) { return albumMatches(g, q); });
+      var groups = albumGroups();
       if (!groups.length) {
         var empty = document.createElement("li");
         empty.className = "mp-empty";
@@ -1126,36 +1205,7 @@
         listEl.appendChild(empty);
         return;
       }
-      groups.forEach(function (g) {
-        var li = document.createElement("li");
-        li.className = "mp-album-card";
-        var cover = document.createElement("img");
-        cover.className = "mp-album-cover";
-        cover.src = coverBase + g.cover;
-        cover.alt = g.album;
-        cover.loading = "lazy";
-        var meta = document.createElement("div");
-        meta.className = "mp-album-meta";
-        var name = document.createElement("div");
-        name.className = "mp-album-name";
-        name.textContent = g.album;
-        var sub = document.createElement("div");
-        sub.className = "mp-album-sub";
-        sub.textContent = g.artist + " · " + g.count + " 首";
-        var arrow = document.createElement("i");
-        arrow.className = "fa-solid fa-chevron-right mp-album-arrow";
-        meta.appendChild(name);
-        meta.appendChild(sub);
-        li.appendChild(cover);
-        li.appendChild(meta);
-        li.appendChild(arrow);
-        li.addEventListener("click", function () {
-          view = "album";
-          currentAlbum = g.album;
-          renderTracksView();
-        });
-        listEl.appendChild(li);
-      });
+      groups.forEach(function (g) { listEl.appendChild(buildAlbumCard(g)); });
     }
 
     function renderTracksView() {
@@ -1171,35 +1221,39 @@
         listEl.appendChild(empty);
         return;
       }
-      items.forEach(function (item) {
-        var t = item.t;
-        var i = item.index;
-        var li = document.createElement("li");
-        li.className = "mp-item" + (i === current ? " active" : "");
-        var coverImg = document.createElement("img");
-        coverImg.className = "mp-item-cover";
-        coverImg.src = coverBase + t.cover;
-        coverImg.alt = t.title;
-        coverImg.loading = "lazy";
-        var titleSpan = document.createElement("span");
-        titleSpan.className = "mp-item-title";
-        titleSpan.textContent = t.title;
-        var metaSpan = document.createElement("span");
-        metaSpan.className = "mp-item-meta";
-        metaSpan.textContent = t.artist;
-        li.appendChild(coverImg);
-        li.appendChild(titleSpan);
-        li.appendChild(metaSpan);
-        li.addEventListener("click", function () {
-          loadTrack(i);
-          audio.play().catch(function () {});
-        });
-        listEl.appendChild(li);
-      });
+      items.forEach(function (item) { listEl.appendChild(buildTrackRow(item.t, item.index)); });
+    }
+
+    // 搜索结果：先列命中歌曲，再列命中专辑；两者可同时出现
+    function renderSearchView() {
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      if (backRow) backRow.hidden = true;
+      var q = norm(query.trim());
+      var tracks = TRACKS.map(function (t, i) { return { t: t, index: i }; })
+        .filter(function (x) { return matchTrack(x.t, q); });
+      var groups = albumGroups().filter(function (g) { return matchAlbum(g, q); });
+
+      if (!tracks.length && !groups.length) {
+        var empty = document.createElement("li");
+        empty.className = "mp-empty";
+        empty.textContent = "没有匹配的歌曲或专辑";
+        listEl.appendChild(empty);
+        return;
+      }
+      if (tracks.length) {
+        listEl.appendChild(sectionTitle("歌曲"));
+        tracks.forEach(function (x) { listEl.appendChild(buildTrackRow(x.t, x.index)); });
+      }
+      if (groups.length) {
+        listEl.appendChild(sectionTitle("专辑"));
+        groups.forEach(function (g) { listEl.appendChild(buildAlbumCard(g)); });
+      }
     }
 
     function renderList() {
       if (view === "album") renderTracksView();
+      else if (query.trim()) renderSearchView();
       else renderAlbumsView();
     }
 
@@ -1318,7 +1372,7 @@
         query = searchEl.value;
         view = "albums";
         currentAlbum = null;
-        renderAlbumsView();
+        renderList();
       });
     }
 
