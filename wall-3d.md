@@ -1,20 +1,21 @@
 ---
 layout: default
 title: "云端逛城墙"
-description: "南京明清城墙 · 中华门实景图文游览：以实拍影像与形制资料，走读天下第一瓮城的城门、拱券门洞、三道内瓮城、藏兵洞与马道。"
+description: "南京明清城墙 · 中华门实景图文与 3D 示意游览：走读天下第一瓮城的城门、拱券门洞、三道内瓮城、藏兵洞与马道，并以三维模型还原城台形制。"
 permalink: /wall-3d/
 ---
 
 <div class="walltour-page container">
   <header class="page-header">
     <h1 class="page-title">云端逛城墙</h1>
-    <p class="page-subtitle">南京明清城墙 · 中华门实景图文游览</p>
+    <p class="page-subtitle">南京明清城墙 · 中华门实景图文与 3D 示意游览</p>
   </header>
 
   <p class="wt-intro">
     参照故宫“云上逛故宫”的在线游览形式，本页以南京城墙最具代表性的
-    <strong>中华门（明聚宝门）瓮城</strong>为核心，用实拍影像与形制资料，带你走读这座
-    “天下第一瓮城”。图集点击可放大查看；全景航拍图上的标注点，对应主城台、内瓮城与马道等防御节点。
+    <strong>中华门（明聚宝门）瓮城</strong>为核心：先用实拍影像与形制资料走读城门、拱券门洞、
+    三道内瓮城、藏兵洞与马道，再配合一个可交互的三维城台示意模型。图集点击可放大；
+    全景航拍图与 3D 场景中的标注点，对应主城台、内瓮城与马道等防御节点。
   </p>
 
   <figure class="wt-hero">
@@ -24,28 +25,56 @@ permalink: /wall-3d/
   </figure>
 
   <nav class="wt-nav" aria-label="游览导览">
+    <a href="#overview">城墙概览</a>
     <a href="#gate">正南门</a>
     <a href="#arch">拱券门洞</a>
     <a href="#wengcheng">三道内瓮城</a>
     <a href="#holes">藏兵洞与马道</a>
+    <a href="#model3d">3D 城台示意</a>
     <a href="#map">明清舆图</a>
   </nav>
 
-  <!-- 一、正南门 -->
-  <section class="wt-section" id="gate">
+  <!-- 一、城墙概览 -->
+  <section class="wt-section" id="overview">
+    <div class="wt-media">
+      <img src="{{ '/assets/images/wall/W020230228597908555974.jpg' | relative_url }}"
+           alt="明代南京都城城坊舆图：城墙环抱城坊，正南门位于城南" loading="lazy" decoding="async" />
+    </div>
+    <div class="wt-text">
+      <h2>一、城墙概览</h2>
+      <p>
+        南京明城墙始建于元至正二十六年（1366 年），至洪武年间完工，是世界现存规模最大、
+        保存原真性最好的古代都城砖石城墙之一。它由内向外由<strong>宫城、皇城、京城、外郭</strong>
+        四重城垣层层护卫；今天通常所称的“南京城墙”，指保存至今的京城城墙。
+      </p>
+      <p>
+        京城城墙原长约 <strong>35.267 公里</strong>，高 14—21 米，现存约 <strong>25.091 公里</strong>，
+        沿城原有垛口（雉堞）约 <strong>13616 个</strong>、窝铺约 200 座。筑城用砖约 3.5 亿块，
+        来自长江中下游 30 多个府、170 多个县；城砖上铭刻烧造责任人，即“物勒工名”的质量责任制。
+      </p>
+      <p>
+        城墙不循古代都城方形、矩形旧制，而是随山水地形蜿蜒围合，呈不规则的宝葫芦形。
+        京城原有十三座城门，其中聚宝门（今中华门）规模最大、结构最复杂，是中国现存最完整的古代瓮城之一。
+      </p>
+    </div>
+  </section>
+
+  <!-- 二、正南门 -->
+  <section class="wt-section alt" id="gate">
     <div class="wt-media">
       <img src="{{ '/assets/images/wall/zhonghua-gate-jaksha.jpg' | relative_url }}"
            alt="中华门城楼与城门正面：两层城楼雄踞城台之上，拱券门洞居中" loading="lazy" decoding="async" />
     </div>
     <div class="wt-text">
-      <h2>正南门 · 中华门</h2>
+      <h2>二、正南门 · 中华门</h2>
       <p>
         中华门原名<strong>聚宝门</strong>，是明代南京都城十三座城门之一，坐北朝南，位于老城南的交通咽喉，
         也是明代都城地理上的正南门。城门前后有内、外秦淮河横贯东西，南通长干桥，北连镇淮桥。
       </p>
       <p>
-        聚宝门正对城南聚宝山（今雨花台）而得名。民国十七年（1928），国民政府认为“聚宝门”名称带有封建意味，
-        遂更名为<strong>中华门</strong>，一直沿用至今。
+        聚宝门正对城南聚宝山（今雨花台）而得名。民国十七年（1928），国民政府以“聚宝门”名称带有封建意味，
+        遂更名为<strong>中华门</strong>，沿用至今。它在南唐都城南门故址上重建，也是明代“内瓮城”形制的代表——
+        明代首创将瓮城建在城门内侧，改变了此前瓮城多设于城外的传统。
       </p>
       <p class="wt-note">
         说明：现存城楼为后世复建；原三重檐歇山顶城楼在 1937 年南京保卫战中毁于炮火，此后未再复建。
@@ -53,27 +82,27 @@ permalink: /wall-3d/
     </div>
   </section>
 
-  <!-- 二、拱券门洞 -->
-  <section class="wt-section alt" id="arch">
+  <!-- 三、拱券门洞 -->
+  <section class="wt-section" id="arch">
     <div class="wt-media">
       <img src="{{ '/assets/images/wall/zhonghua-gate-ryu.jpg' | relative_url }}"
            alt="中华门拱券门洞正面：条石砌叠的半圆形拱券，石额题“中華門”" loading="lazy" decoding="async" />
     </div>
     <div class="wt-text">
-      <h2>拱券门洞</h2>
+      <h2>三、拱券门洞</h2>
       <p>
         主城门为<strong>单孔拱券式门洞</strong>，深约 52.6 米、宽 6.5 米、高 11.05 米，以条石砌叠三层，
         拱券弯曲如虹。门洞贯通南北，连接主城台与三道内瓮城。
       </p>
       <p>
         每一道城门原设双扉包铁门与可上下启动的<strong>千斤闸</strong>；平时千斤闸吊在上方绞闸楼中，
-        一旦敌军攻入，闸门可在数秒内落下，封锁通道。
+        一旦敌军攻入，闸门可在数秒内落下，封锁通道。今门洞间仅存闸槽与门位遗迹。
       </p>
     </div>
   </section>
 
-  <!-- 三、三道内瓮城（热点全景） -->
-  <section class="wt-section" id="wengcheng">
+  <!-- 四、三道内瓮城（热点全景） -->
+  <section class="wt-section alt" id="wengcheng">
     <div class="wt-media wt-hotspot-map">
       <img id="wt-weng-img" src="{{ '/assets/images/wall/W020230228597908584669.jpg' | relative_url }}"
            alt="中华门瓮城全景航拍：三道内瓮城围合呈目字形，马道斜贯城台，护城河绕城而过" loading="lazy" decoding="async" />
@@ -88,7 +117,7 @@ permalink: /wall-3d/
       </aside>
     </div>
     <div class="wt-text">
-      <h2>三道内瓮城</h2>
+      <h2>四、三道内瓮城</h2>
       <p>
         中华门瓮城在城门内侧设置<strong>三道内瓮城</strong>，俯视呈“目”字形，四道城门南北贯通，
         是国内现存保存最完好、结构最复杂的古代城门之一，素有“天下第一瓮城”之称。
@@ -101,17 +130,18 @@ permalink: /wall-3d/
     </div>
   </section>
 
-  <!-- 四、藏兵洞与马道 -->
-  <section class="wt-section alt" id="holes">
+  <!-- 五、藏兵洞与马道 -->
+  <section class="wt-section" id="holes">
     <div class="wt-media">
       <img src="{{ '/assets/images/wall/W020230228597908561056.jpg' | relative_url }}"
            alt="中华门城墙与城台航拍：马道沿城墙斜坡通向城头" loading="lazy" decoding="async" />
     </div>
     <div class="wt-text">
-      <h2>藏兵洞与马道</h2>
+      <h2>五、藏兵洞与马道</h2>
       <p>
         整座瓮城由主城台、三道内瓮城、<strong>27 个藏兵洞</strong>、东西马道及登城曲道组成。
-        藏兵洞对称分布于城台两侧与马道之下，据估算可藏兵约三千、藏粮万担，伏兵可自洞内分路出击。
+        藏兵洞上下共 13 个、左右马道下共 14 个，对称分布于城台两侧与马道之下，
+        据估算可藏兵约三千、藏粮万担，伏兵可自洞内分路出击。
       </p>
       <p>
         东西马道（礓䃰）为城砖砌筑的斜坡登城通道，路面斜置城砖，便于运送军需物资，
@@ -120,14 +150,36 @@ permalink: /wall-3d/
     </div>
   </section>
 
-  <!-- 五、明清舆图 -->
-  <section class="wt-section" id="map">
+  <!-- 六、3D 城台示意 -->
+  <section class="wt-section" id="model3d">
+    <div class="wt-media wt-3d-stage-wrap">
+      <div id="wall3d-stage" class="wt-3d-stage"></div>
+      <aside class="wt-3d-card" aria-live="polite">
+        <h3 id="w3d-spot-title">3D 城台示意</h3>
+        <p id="w3d-spot-desc">拖拽旋转、滚轮缩放；点击场景中的蓝色标注点，查看主城台、内瓮城与马道说明。</p>
+      </aside>
+    </div>
+    <div class="wt-text">
+      <h2>六、3D 城台示意</h2>
+      <p>
+        配合上方实拍影像，这里以三维模型还原城台、拱券门洞、三道内瓮城、城楼、城墙垛口与藏兵洞的
+        相对位置关系。场景可自由拖拽旋转、滚轮缩放；点击场景里的蓝色标注点，即可查看对应防御节点。
+      </p>
+      <p class="wt-note">
+        说明：本场景是依据公开形制数据搭建的比例示意模型，用于课堂研究展示，并非测绘级的文物复原；
+        建筑细部、比例与真实遗存存在差异。
+      </p>
+    </div>
+  </section>
+
+  <!-- 七、明清舆图 -->
+  <section class="wt-section alt" id="map">
     <div class="wt-media">
       <img src="{{ '/assets/images/wall/W020230228597908555974.jpg' | relative_url }}"
            alt="明代南京都城城坊舆图：城墙环抱城坊，正南门位于城南" loading="lazy" decoding="async" />
     </div>
     <div class="wt-text">
-      <h2>明清都城舆图</h2>
+      <h2>七、明清都城舆图</h2>
       <p>
         这是明代南京都城的城坊舆图，中华门（时称聚宝门）位于城南正南门位置，
         控扼秦淮河渡口与老城南要道。
@@ -159,11 +211,19 @@ permalink: /wall-3d/
     </div>
     <div class="wt-stat-card">
       <span class="wt-stat-num">27 个</span>
-      <span class="wt-stat-label">藏兵洞</span>
+      <span class="wt-stat-label">藏兵洞（可藏兵约三千）</span>
     </div>
     <div class="wt-stat-card">
       <span class="wt-stat-num">约 25.091 km</span>
       <span class="wt-stat-label">现存城墙（原长约 35.267 km）</span>
+    </div>
+    <div class="wt-stat-card">
+      <span class="wt-stat-num">约 13616 个</span>
+      <span class="wt-stat-label">原有垛口（雉堞）</span>
+    </div>
+    <div class="wt-stat-card">
+      <span class="wt-stat-num">约 3.5 亿块</span>
+      <span class="wt-stat-label">筑城用砖（物勒工名）</span>
     </div>
   </section>
 
@@ -200,7 +260,7 @@ permalink: /wall-3d/
       <li>明代都城舆图 · 明·陈沂《金陵古今图考》，南京市文化和旅游局。</li>
     </ul>
     <p class="wt-credit-src">
-      形制资料来源：南京市文化和旅游局《小课堂｜天下第一瓮城——南京城墙中华门》。
+      形制与历史资料来源：南京市文化和旅游局《小课堂｜天下第一瓮城——南京城墙中华门》、南京市地方志工作办公室、南京市地方志资料。
       本站为初中研究性学习项目，图片仅用于非商业的学习展示。
     </p>
   </section>
@@ -295,6 +355,30 @@ permalink: /wall-3d/
   .wt-spot-card h3 { margin: 0 0 4px; font-size: 14px; }
   .wt-spot-card p { margin: 0; font-size: 12.5px; line-height: 1.7; opacity: 0.85; }
 
+  /* 3D 场景 */
+  .wt-3d-stage-wrap { position: relative; }
+  .wt-3d-stage {
+    width: 100%;
+    height: 420px;
+    background: linear-gradient(160deg, #dfe9ec, #c3d6dc);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .wt-3d-stage canvas { display: block; }
+  .wt-3d-card {
+    position: absolute;
+    left: 14px; bottom: 14px;
+    width: min(280px, calc(100% - 28px));
+    background: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(120, 155, 180, 0.3);
+    border-radius: 14px; padding: 12px 14px;
+    box-shadow: 0 10px 26px rgba(60, 84, 102, 0.2);
+    z-index: 4;
+  }
+  .wt-3d-card h3 { margin: 0 0 4px; font-size: 14px; }
+  .wt-3d-card p { margin: 0; font-size: 12.5px; line-height: 1.7; opacity: 0.85; }
+
   /* 数据卡片 */
   .wt-stats {
     display: grid;
@@ -354,15 +438,18 @@ permalink: /wall-3d/
 
   html[data-theme="dark"] .wt-nav a,
   html[data-theme="dark"] .wt-spot-card,
+  html[data-theme="dark"] .wt-3d-card,
   html[data-theme="dark"] .wt-stat-card { background: rgba(26, 33, 42, 0.82); color: #eee; border-color: rgba(255,255,255,0.14); }
   html[data-theme="dark"] .wt-nav a:hover { background: rgba(40, 50, 60, 0.95); }
   html[data-theme="dark"] .wt-hero, html[data-theme="dark"] .wt-media { border-color: rgba(255,255,255,0.12); }
+  html[data-theme="dark"] .wt-3d-stage { background: linear-gradient(160deg, #26313a, #1d272e); }
 
   @media (max-width: 820px) {
     .wt-section { grid-template-columns: 1fr; gap: 1.2rem; }
     .wt-section.alt .wt-media { order: 0; }
     .wt-stats { grid-template-columns: repeat(2, 1fr); }
     .wt-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .wt-3d-stage { height: 340px; }
   }
   @media (max-width: 520px) {
     .wt-stats { grid-template-columns: 1fr; }
@@ -435,3 +522,13 @@ permalink: /wall-3d/
   });
 })();
 </script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://fastly.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://fastly.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=1"></script>
