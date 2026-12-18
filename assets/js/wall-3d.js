@@ -50,9 +50,9 @@
   var scene, camera, renderer, group, labelsLayer;
   var state = {
     theta: 0.55,
-    phi: 0.62,
-    radius: 130,
-    target: new THREE.Vector3(0, 6, -12),
+    phi: 0.6,
+    radius: 150,
+    target: new THREE.Vector3(0, 5, -10),
     autoRotate: false,
     dragging: false,
     lastX: 0,
@@ -65,94 +65,250 @@
   var infoDesc = document.getElementById("w3d-info-desc");
   var infoClose = document.getElementById("w3d-info-close");
 
-  // ===== 材质 =====
-  var matBrick = new THREE.MeshStandardMaterial({ color: 0x8d877c, roughness: 0.95 });
-  var matBrickTop = new THREE.MeshStandardMaterial({ color: 0x9c9589, roughness: 0.95 });
-  var matStone = new THREE.MeshStandardMaterial({ color: 0x767064, roughness: 0.95 });
-  var matRoof = new THREE.MeshStandardMaterial({ color: 0x5b4a3a, roughness: 0.9 });
-  var matWood = new THREE.MeshStandardMaterial({ color: 0x6e5640, roughness: 0.9 });
-  var matGround = new THREE.MeshStandardMaterial({ color: 0xb7c0ab, roughness: 1 });
-  var matMoat = new THREE.MeshStandardMaterial({ color: 0x7fa6b5, roughness: 0.6 });
+  // ===== 程序化纹理 =====
+  function canvasTexture(draw, repeatX, repeatY) {
+    var c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    var ctx = c.getContext("2d");
+    draw(ctx, 256, 256);
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(repeatX || 2, repeatY || 2);
+    t.anisotropy = 4;
+    return t;
+  }
 
-  function box(w, h, d, mat, x, y, z) {
-    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  function drawBrick(ctx, w, h, base) {
+    ctx.fillStyle = "#6f6a60";
+    ctx.fillRect(0, 0, w, h);
+    var bw = 64, bh = 30;
+    for (var row = 0; row < Math.ceil(h / bh); row++) {
+      var off = (row % 2) * bw / 2;
+      for (var col = -1; col < Math.ceil(w / bw) + 1; col++) {
+        var v = base + Math.floor(Math.random() * 22) - 11;
+        ctx.fillStyle = "rgb(" + v + "," + (v - 5) + "," + (v - 14) + ")";
+        ctx.fillRect(col * bw + off + 2, row * bh + 2, bw - 4, bh - 4);
+      }
+    }
+  }
+
+  function drawStone(ctx, w, h) {
+    ctx.fillStyle = "#7c766b";
+    ctx.fillRect(0, 0, w, h);
+    var sw = 64, sh = 42;
+    for (var row = 0; row < Math.ceil(h / sh); row++) {
+      var off = (row % 2) * sw / 2;
+      for (var col = -1; col < Math.ceil(w / sw) + 1; col++) {
+        var v = 118 + Math.floor(Math.random() * 18);
+        ctx.fillStyle = "rgb(" + v + "," + (v - 4) + "," + (v - 12) + ")";
+        ctx.fillRect(col * sw + off + 2, row * sh + 2, sw - 4, sh - 4);
+      }
+    }
+  }
+
+  function drawGround(ctx, w, h) {
+    ctx.fillStyle = "#a9b39b";
+    ctx.fillRect(0, 0, w, h);
+    for (var i = 0; i < 900; i++) {
+      var v = 150 + Math.floor(Math.random() * 30);
+      ctx.fillStyle = "rgba(" + v + "," + (v + 6) + "," + (v - 18) + ",0.5)";
+      ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+    }
+  }
+
+  var brickTex = canvasTexture(function (c, w, h) { drawBrick(c, w, h, 128); }, 4, 3);
+  var stoneTex = canvasTexture(function (c, w, h) { drawStone(c, w, h); }, 3, 3);
+  var groundTex = canvasTexture(drawGround, 12, 12);
+
+  // ===== 材质 =====
+  var matBrick = new THREE.MeshStandardMaterial({ map: brickTex, color: 0xb9b2a4, roughness: 0.92 });
+  var matStone = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xb3aca0, roughness: 0.95 });
+  var matWood = new THREE.MeshStandardMaterial({ color: 0x7a5a3e, roughness: 0.8 });
+  var matWoodDark = new THREE.MeshStandardMaterial({ color: 0x5c422c, roughness: 0.85 });
+  var matRoof = new THREE.MeshStandardMaterial({ color: 0x4a4a48, roughness: 0.85 });
+  var matRoofEdge = new THREE.MeshStandardMaterial({ color: 0x373735, roughness: 0.85 });
+  var matGround = new THREE.MeshStandardMaterial({ map: groundTex, color: 0xcfd6c2, roughness: 1 });
+  var matMoat = new THREE.MeshStandardMaterial({ color: 0x6f9fb2, roughness: 0.35, metalness: 0.05, transparent: true, opacity: 0.92 });
+  var matDoor = new THREE.MeshStandardMaterial({ color: 0x2c2620, roughness: 1 });
+  var matPaving = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xa8a296, roughness: 0.95 });
+
+  // 共享几何体
+  var geoBox = new THREE.BoxGeometry(1, 1, 1);
+
+  function addMesh(geo, mat, x, y, z, opts) {
+    opts = opts || {};
+    var m = new THREE.Mesh(geo, mat);
     m.position.set(x, y, z);
+    if (opts.rotation) m.rotation.set(opts.rotation[0] || 0, opts.rotation[1] || 0, opts.rotation[2] || 0);
+    m.castShadow = opts.cast !== false;
+    m.receiveShadow = opts.receive !== false;
     group.add(m);
     return m;
   }
 
+  function box(w, h, d, mat, x, y, z, opts) {
+    var m = addMesh(geoBox, mat, x, y, z, opts);
+    m.scale.set(w, h, d);
+    return m;
+  }
+
+  // 沿一条线生成连续雉堞（共享几何体与材质）
+  function battlementLine(x1, z1, x2, z2, yTop, mat, count) {
+    var dx = x2 - x1, dz = z2 - z1;
+    var len = Math.sqrt(dx * dx + dz * dz);
+    for (var i = 0; i < count; i++) {
+      var t = count === 1 ? 0.5 : i / (count - 1);
+      var x = x1 + dx * t, z = z1 + dz * t;
+      var b = box(1.5, 1.15, 0.8, mat, x, yTop + 0.58, z, { cast: true });
+      var ang = Math.atan2(dz, dx);
+      b.rotation.y = -ang;
+    }
+  }
+
   function buildGround() {
-    var g = new THREE.Mesh(new THREE.PlaneGeometry(320, 320), matGround);
+    var g = new THREE.Mesh(new THREE.PlaneGeometry(360, 360), matGround);
     g.rotation.x = -Math.PI / 2;
     g.position.y = -0.02;
+    g.receiveShadow = true;
     group.add(g);
 
-    // 护城河（城南，Z 正方向）
-    var moat = new THREE.Mesh(new THREE.PlaneGeometry(120, 26), matMoat);
+    // 城内铺装院落（主台与瓮城之间）
+    var court = new THREE.Mesh(new THREE.PlaneGeometry(34, 44), matPaving);
+    court.rotation.x = -Math.PI / 2;
+    court.position.set(0, 0.01, -22);
+    court.receiveShadow = true;
+    group.add(court);
+
+    // 护城河（城南 Z 正方向）
+    var moat = new THREE.Mesh(new THREE.PlaneGeometry(170, 24), matMoat);
     moat.rotation.x = -Math.PI / 2;
-    moat.position.set(0, 0.0, 34);
+    moat.position.set(0, 0.0, 35);
+    moat.receiveShadow = false;
     group.add(moat);
+
+    // 跨河石桥
+    box(8, 1.2, 12, matStone, 0, 0.6, 23, { cast: true, receive: true });
+    box(0.5, 1.4, 12, matStone, -4.1, 1.6, 23, { cast: true });
+    box(0.5, 1.4, 12, matStone, 4.1, 1.6, 23, { cast: true });
   }
 
-  // 两侧延伸城墙 + 垛口
+  // 两侧延伸城墙（下宽上窄，顶道 + 女墙 + 连续雉堞）
   function buildWallRuns() {
-    var wallH = 14, wallTop = 8, wallBase = 12;
+    var wallH = 13, topW = 7, baseW = 11;
     [-1, 1].forEach(function (side) {
-      var cx = side * 38;
-      // 墙身（梯形观感用上下两个箱形近似）
-      box(wallBase, wallH, 26, matBrick, cx, wallH / 2, 0);
-      box(wallTop, 1.2, 26, matBrickTop, cx, wallH + 0.6, 0);
-      // 顶沿垛口（南北两排）
-      for (var i = 0; i < 9; i++) {
-        var dz = -11 + i * 2.75;
-        box(1.4, 1.1, 0.9, matStone, cx - 3.2, wallH + 1.6, dz);
-        box(1.4, 1.1, 0.9, matStone, cx + 3.2, wallH + 1.6, dz);
-      }
+      var xIn = side * 22, xOut = side * 64;
+      var cx = (xIn + xOut) / 2, len = Math.abs(xOut - xIn);
+      // 下宽段
+      box(baseW, 8, 24, matBrick, cx, 4, 0, { cast: true, receive: true });
+      // 上收段
+      box(topW, 5, 24, matBrick, cx, 10.5, 0, { cast: true, receive: true });
+      // 顶道压顶石
+      box(topW + 0.6, 0.8, 24, matStone, cx, wallH + 0.4, 0, { cast: true, receive: true });
+      // 顶沿两侧女墙
+      box(0.8, 1.2, 24, matBrick, cx - topW / 2, wallH + 1.2, 0, { cast: true });
+      box(0.8, 1.2, 24, matBrick, cx + topW / 2, wallH + 1.2, 0, { cast: true });
+      // 雉堞（内外两排）
+      battlementLine(xIn, -11, xOut, -11, wallH + 1.8, matStone, 12);
+      battlementLine(xIn, 11, xOut, 11, wallH + 1.8, matStone, 12);
     });
   }
 
-  // 主城门台：左右墙段 + 门楣，留出中央门洞
+  // 藏兵洞拱龛（深色半圆拱，贴在墙面上）
+  function cavern(x, y, z, side) {
+    box(0.4, 3.0, 2.2, matDoor, x, y, z, { cast: false, receive: false });
+    var arch = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.4, 12, 1, false, 0, Math.PI), matDoor);
+    arch.position.set(x, y + 1.5, z);
+    arch.rotation.z = Math.PI / 2;
+    arch.rotation.y = Math.PI / 2;
+    group.add(arch);
+  }
+
+  // 主城门台
   function buildGateTower() {
-    var H = 20, depth = 30, halfW = 22, doorHalf = 3.25, doorH = 11;
-    // 左右墙段
-    box(halfW - doorHalf, H, depth, matBrick, -(halfW + doorHalf) / 2, H / 2, 0);
-    box(halfW - doorHalf, H, depth, matBrick, (halfW + doorHalf) / 2, H / 2, 0);
+    var H = 18, depth = 30, halfW = 22, doorHalf = 3.5, doorH = 10.5;
+    // 左右墙段（下宽上窄两段）
+    var segW = halfW - doorHalf;
+    var segX = (halfW + doorHalf) / 2;
+    [-1, 1].forEach(function (s) {
+      box(segW, 9, depth, matBrick, s * segX, 4.5, 0, { cast: true, receive: true });
+      box(segW - 1.5, H - 9, depth, matBrick, s * segX, 9 + (H - 9) / 2, 0, { cast: true, receive: true });
+      // 台顶压石
+      box(segW, 0.8, depth, matStone, s * segX, H + 0.4, 0, { cast: true, receive: true });
+      // 台顶女墙 + 雉堞
+      box(0.8, 1.2, depth, matBrick, s * (halfW - 0.4), H + 1.2, 0, { cast: true });
+      battlementLine(s * halfW, -depth / 2, s * halfW, depth / 2, H + 1.8, matStone, 8);
+    });
     // 门楣（门洞上方）
-    box(doorHalf * 2, H - doorH, depth, matBrickTop, 0, doorH + (H - doorH) / 2, 0);
-    // 门洞内侧拱券（深色内衬）
-    box(doorHalf * 2 - 0.6, doorH, depth - 2, matStone, 0, doorH / 2, 0);
+    box(doorHalf * 2, H - doorH, depth, matBrick, 0, doorH + (H - doorH) / 2, 0, { cast: true, receive: true });
+    // 门洞通道（深色内衬）
+    box(doorHalf * 2 - 0.6, doorH, depth - 2, matDoor, 0, doorH / 2, 0, { cast: false, receive: false });
+    // 门洞拱券（南立面半圆环）
+    var arch = new THREE.Mesh(new THREE.TorusGeometry(doorHalf + 0.3, 0.65, 10, 20, Math.PI), matStone);
+    arch.position.set(0, doorH, depth / 2 + 0.1);
+    arch.castShadow = true;
+    group.add(arch);
+    // 门洞两侧门柱
+    box(0.8, doorH, 0.8, matStone, -doorHalf - 0.3, doorH / 2, depth / 2 + 0.1, { cast: true });
+    box(0.8, doorH, 0.8, matStone, doorHalf + 0.3, doorH / 2, depth / 2 + 0.1, { cast: true });
 
-    // 城楼：台顶中央两层 + 屋顶
-    box(16, 3.2, 12, matWood, 0, H + 1.6, 0);
-    box(12, 2.6, 9, matWood, 0, H + 4.5, 0);
-    // 四坡屋顶示意（四棱锥）
-    var roof = new THREE.Mesh(new THREE.ConeGeometry(10.5, 4, 4), matRoof);
-    roof.position.set(0, H + 7.8, 0);
-    roof.rotation.y = Math.PI / 4;
-    group.add(roof);
-
-    // 藏兵洞：左右墙段内侧壁拱洞（深色小拱，示意）
-    [-1, 1].forEach(function (side) {
-      var x = side * 10;
+    // 藏兵洞：主台左右内墙各一排
+    [-1, 1].forEach(function (s) {
       for (var k = 0; k < 3; k++) {
-        var z = -7 + k * 7;
-        box(0.5, 3.2, 2.4, matStone, x, 2.2, z);
+        cavern(s * 9.5, 2.4, -7 + k * 7, s);
       }
     });
+
+    // ===== 城楼（重檐木构） =====
+    var ty = H;
+    // 石基座
+    box(17, 1.6, 13, matStone, 0, ty + 0.8, 0, { cast: true, receive: true });
+    // 一层木构
+    box(15, 4, 11, matWood, 0, ty + 3.6, 0, { cast: true, receive: true });
+    // 一层立柱（前后面）
+    [-1, 1].forEach(function (s) {
+      for (var i = 0; i < 4; i++) {
+        var px = -6 + i * 4;
+        box(0.7, 4, 0.7, matWoodDark, px, ty + 3.6, s * 5.4, { cast: true });
+      }
+    });
+    // 下檐板
+    box(18, 0.8, 14, matRoofEdge, 0, ty + 5.9, 0, { cast: true });
+    // 二层木构
+    box(11, 3.2, 8, matWood, 0, ty + 8.0, 0, { cast: true, receive: true });
+    // 上屋顶（四坡）
+    var roof = new THREE.Mesh(new THREE.ConeGeometry(9.5, 4.2, 4), matRoof);
+    roof.position.set(0, ty + 11.6, 0);
+    roof.rotation.y = Math.PI / 4;
+    roof.castShadow = true;
+    group.add(roof);
+    // 宝顶
+    box(0.6, 1.4, 0.6, matRoofEdge, 0, ty + 14.2, 0, { cast: true });
   }
 
-  // 三道内瓮城（目字形，位于城北 Z 负方向）
+  // 三道内瓮城（目字形）+ 马道
   function buildInnerWengcheng() {
-    var halfX = 16;
-    var zLines = [-4, -31, -58];
+    var halfX = 15;
+    var zBack = -16, zMid = -36, zFar = -56;
+    var wallH = 8;
     // 两道纵墙
-    box(3, 9, 56, matBrick, -halfX, 4.5, -31);
-    box(3, 9, 56, matBrick, halfX, 4.5, -31);
-    // 三道横墙（中间一道留门洞）
-    zLines.forEach(function (z, idx) {
-      var segW = halfX - 2.4;
-      box(segW, 9, 2.6, matBrick, -(halfX + 2.4) / 2, 4.5, z);
-      box(segW, 9, 2.6, matBrick, (halfX + 2.4) / 2, 4.5, z);
+    [-1, 1].forEach(function (s) {
+      box(2.6, wallH, 42, matBrick, s * halfX, wallH / 2, -36, { cast: true, receive: true });
+      box(2.6, 0.7, 42, matStone, s * halfX, wallH + 0.35, -36, { cast: true });
+      battlementLine(s * halfX, zBack, s * halfX, zFar, wallH + 0.7, matStone, 10);
+    });
+    // 三道横墙（中留门洞）
+    [zBack, zMid, zFar].forEach(function (z) {
+      var segW = halfX - 2.2;
+      box(segW, wallH, 2.4, matBrick, -(halfX + 2.2) / 2, wallH / 2, z, { cast: true, receive: true });
+      box(segW, wallH, 2.4, matBrick, (halfX + 2.2) / 2, wallH / 2, z, { cast: true, receive: true });
+      // 横墙雉堞
+      battlementLine(-halfX, z, -2.2, z, wallH + 0.7, matStone, 4);
+      battlementLine(2.2, z, halfX, z, wallH + 0.7, matStone, 4);
+    });
+    // 东西马道（斜坡示意）
+    [-1, 1].forEach(function (s) {
+      var ramp = box(3, 0.6, 30, matPaving, s * 11, 4, -36, { cast: true, receive: true });
+      ramp.rotation.x = 0.16;
     });
   }
 
@@ -182,12 +338,12 @@
   }
 
   function placeHotspots() {
-    addHotspot("gate", 0, 15, 16);
-    addHotspot("wengcheng", 0, 8, -31);
-    addHotspot("cangbing", -10, 3.5, -7);
-    addHotspot("duokou", -38, 16.5, -11);
-    addHotspot("wall", -38, 8, 8);
-    addHotspot("moat", 0, 1.5, 34);
+    addHotspot("gate", 0, 15, 17);
+    addHotspot("wengcheng", 0, 8, -36);
+    addHotspot("cangbing", -11, 3.5, -7);
+    addHotspot("duokou", -43, 15, -11);
+    addHotspot("wall", -43, 7, 6);
+    addHotspot("moat", 0, 1.5, 35);
   }
 
   function showInfo(data) {
@@ -203,7 +359,7 @@
   // ===== 相机控制 =====
   function applyCamera() {
     var phi = Math.max(0.15, Math.min(1.45, state.phi));
-    var radius = Math.max(40, Math.min(190, state.radius));
+    var radius = Math.max(40, Math.min(220, state.radius));
     var x = state.target.x + radius * Math.sin(phi) * Math.sin(state.theta);
     var y = state.target.y + radius * Math.cos(phi);
     var z = state.target.z + radius * Math.sin(phi) * Math.cos(state.theta);
@@ -212,9 +368,9 @@
   }
 
   var VIEWS = {
-    overview: { theta: 0.55, phi: 0.62, radius: 130, target: new THREE.Vector3(0, 6, -12) },
-    gate: { theta: 0, phi: 1.12, radius: 72, target: new THREE.Vector3(0, 8, 0) },
-    wengcheng: { theta: Math.PI, phi: 1.0, radius: 92, target: new THREE.Vector3(0, 6, -30) }
+    overview: { theta: 0.55, phi: 0.6, radius: 150, target: new THREE.Vector3(0, 5, -10) },
+    gate: { theta: 0, phi: 1.1, radius: 78, target: new THREE.Vector3(0, 7, 2) },
+    wengcheng: { theta: Math.PI, phi: 1.0, radius: 96, target: new THREE.Vector3(0, 5, -32) }
   };
 
   function flyTo(id) {
@@ -249,7 +405,6 @@
       applyCamera();
     }, { passive: false });
 
-    // 视角预设按钮
     document.querySelectorAll("[data-w3d-view]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-w3d-view");
@@ -295,12 +450,16 @@
 
   function init() {
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xdfe7e2);
-    scene.fog = new THREE.Fog(0xdfe7e2, 120, 260);
+    scene.background = new THREE.Color(0xdfe9ec);
+    scene.fog = new THREE.Fog(0xdfe9ec, 130, 280);
 
     camera = new THREE.PerspectiveCamera(50, 1, 0.1, 600);
     renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
     canvasHost.appendChild(renderer.domElement);
 
     group = new THREE.Group();
@@ -310,11 +469,23 @@
     labelsLayer.className = "w3d-labels";
     canvasHost.appendChild(labelsLayer);
 
-    // 灯光
-    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-    var sun = new THREE.DirectionalLight(0xfff4e0, 0.95);
-    sun.position.set(60, 90, 40);
+    // 光照：半球环境 + 暖色主光（投影）+ 冷色补光
+    var hemi = new THREE.HemisphereLight(0xe8f1f4, 0x8a8072, 0.65);
+    scene.add(hemi);
+
+    var sun = new THREE.DirectionalLight(0xfff1dd, 1.05);
+    sun.position.set(55, 85, 35);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.left = -85;
+    sun.shadow.camera.right = 85;
+    sun.shadow.camera.top = 85;
+    sun.shadow.camera.bottom = -85;
+    sun.shadow.camera.near = 10;
+    sun.shadow.camera.far = 240;
+    sun.shadow.bias = -0.0005;
     scene.add(sun);
+
     var fill = new THREE.DirectionalLight(0xcfe0ff, 0.35);
     fill.position.set(-50, 40, -60);
     scene.add(fill);
