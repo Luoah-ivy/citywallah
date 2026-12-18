@@ -166,5 +166,5 @@ permalink: /wall-3d/
   }
 </style>
 
-<script src="https://fastly.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="{{ '/assets/js/wall-3d.js' | relative_url }}?v=1"></script>
