@@ -7,7 +7,11 @@
   "use strict";
 
   var canvasHost = document.getElementById("wall-3d-canvas");
-  if (!canvasHost || typeof THREE === "undefined") return;
+  if (!canvasHost) return;
+  if (typeof THREE === "undefined") {
+    canvasHost.innerHTML = '<p class="w3d-fallback">当前浏览器未能加载 3D 引擎，无法查看 3D 城墙场景。</p>';
+    return;
+  }
 
   // ===== 热点说明（依据公开资料整理） =====
   var HOTSPOTS = [
