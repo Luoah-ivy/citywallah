@@ -24,6 +24,15 @@
       {% endunless %}
     </div>
 
+    <!-- Desktop Page Menu -->
+    <div class="nav-menu nav-menu-desktop">
+      {% for item in site.navigation.primary %}
+        {% unless item.enabled == false or item.url == "/" %}
+        <a href="{{ item.url | relative_url }}" class="nav-link{% if page.url == item.url %} nav-active{% endif %}">{{ item.title }}</a>
+        {% endunless %}
+      {% endfor %}
+    </div>
+
     <!-- Mobile Menu Button -->
     <button 
       class="mobile-menu-toggle" 
@@ -76,6 +85,18 @@
   <div class="mobile-menu-overlay" id="mobile-menu-overlay">
     <div class="mobile-menu" id="mobile-menu">
       <div class="mobile-menu-content">
+        <!-- Mobile Page Navigation -->
+        <div class="mobile-menu-section">
+          <div class="mobile-menu-title">导航</div>
+          <div class="nav-menu-mobile">
+            {% for item in site.navigation.primary %}
+              {% unless item.enabled == false %}
+              <a href="{{ item.url | relative_url }}" class="nav-link mobile-nav-link{% if page.url == item.url %} nav-active{% endif %}">{{ item.title }}</a>
+              {% endunless %}
+            {% endfor %}
+          </div>
+        </div>
+
         <!-- Mobile Social Links -->
         {% if site.navigation.show_social and site.social.enabled %}
         <div class="mobile-menu-section">
@@ -121,4 +142,12 @@
 <style>
   .nav-contact-link { display: inline-flex; align-items: center; gap: 6px; }
   .nav-contact-link .social-label { display: inline; visibility: visible; font-size: 13px; line-height: 1; }
+
+  .nav-menu-desktop { display: flex; align-items: center; gap: 1rem; }
+  .nav-active { color: var(--primary-color, #5e8fae) !important; font-weight: 700; }
+  .nav-menu-mobile { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+  .mobile-nav-link { padding: 0.375rem 0; }
+  @media (max-width: 767px) {
+    .nav-menu-desktop { display: none; }
+  }
 </style>
