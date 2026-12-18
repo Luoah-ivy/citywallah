@@ -102,8 +102,8 @@ layout: default
     background: linear-gradient(160deg, #dfe9ec, #c3d6dc);
   }
   .wall3d-entry-visual i { font-size: 3rem; color: var(--primary-color, #5e8fae); }
-  body.dark-mode .wall3d-entry { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); }
-  body.dark-mode .wall3d-entry-visual { background: linear-gradient(160deg, #26313a, #1d272e); }
+  html[data-theme="dark"] .wall3d-entry { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); }
+  html[data-theme="dark"] .wall3d-entry-visual { background: linear-gradient(160deg, #26313a, #1d272e); }
   @media (max-width: 600px) {
     .wall3d-entry { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.25rem; }
     .wall3d-entry-visual { flex: 0 0 auto; height: 120px; }
