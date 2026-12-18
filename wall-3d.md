@@ -338,6 +338,7 @@ permalink: /wall-3d/
     display: flex; align-items: center; justify-content: center;
     padding: 24px;
   }
+  .wt-lightbox[hidden] { display: none !important; }
   .wt-lb-figure { max-width: min(920px, 90%); margin: 0; text-align: center; }
   .wt-lb-figure img { max-width: 100%; max-height: 76vh; border-radius: 14px; }
   .wt-lb-figure figcaption { margin-top: 10px; font-size: 13px; color: #e8eef1; opacity: 0.8; }
