@@ -352,11 +352,11 @@ permalink: /wall-3d/
   .wt-lb-nav.prev { left: 18px; }
   .wt-lb-nav.next { right: 18px; }
 
-  body.dark-mode .wt-nav a,
-  body.dark-mode .wt-spot-card,
-  body.dark-mode .wt-stat-card { background: rgba(26, 33, 42, 0.82); color: #eee; border-color: rgba(255,255,255,0.14); }
-  body.dark-mode .wt-nav a:hover { background: rgba(40, 50, 60, 0.95); }
-  body.dark-mode .wt-hero, body.dark-mode .wt-media { border-color: rgba(255,255,255,0.12); }
+  html[data-theme="dark"] .wt-nav a,
+  html[data-theme="dark"] .wt-spot-card,
+  html[data-theme="dark"] .wt-stat-card { background: rgba(26, 33, 42, 0.82); color: #eee; border-color: rgba(255,255,255,0.14); }
+  html[data-theme="dark"] .wt-nav a:hover { background: rgba(40, 50, 60, 0.95); }
+  html[data-theme="dark"] .wt-hero, html[data-theme="dark"] .wt-media { border-color: rgba(255,255,255,0.12); }
 
   @media (max-width: 820px) {
     .wt-section { grid-template-columns: 1fr; gap: 1.2rem; }
