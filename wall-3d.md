@@ -263,6 +263,7 @@ permalink: /wall-3d/
 
   /* 热点 */
   .wt-hotspot-map { position: relative; }
+  .wt-hotspot-map img { height: auto; object-fit: contain; }
   .wt-spot {
     position: absolute;
     width: 22px; height: 22px;
