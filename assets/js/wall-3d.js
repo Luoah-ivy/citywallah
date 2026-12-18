@@ -121,15 +121,17 @@
   var groundTex = canvasTexture(drawGround, 12, 12);
 
   // ===== 材质 =====
-  var matBrick = new THREE.MeshStandardMaterial({ map: brickTex, color: 0xb9b2a4, roughness: 0.92 });
-  var matStone = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xb3aca0, roughness: 0.95 });
-  var matWood = new THREE.MeshStandardMaterial({ color: 0x7a5a3e, roughness: 0.8 });
-  var matWoodDark = new THREE.MeshStandardMaterial({ color: 0x5c422c, roughness: 0.85 });
-  var matRoof = new THREE.MeshStandardMaterial({ color: 0x4a4a48, roughness: 0.85 });
-  var matRoofEdge = new THREE.MeshStandardMaterial({ color: 0x373735, roughness: 0.85 });
-  var matGround = new THREE.MeshStandardMaterial({ map: groundTex, color: 0xcfd6c2, roughness: 1 });
-  var matMoat = new THREE.MeshStandardMaterial({ color: 0x6f9fb2, roughness: 0.35, metalness: 0.05, transparent: true, opacity: 0.92 });
-  var matDoor = new THREE.MeshStandardMaterial({ color: 0x2c2620, roughness: 1 });
+  var matBrick = new THREE.MeshStandardMaterial({ map: brickTex, color: 0xc2b8a6, roughness: 0.92 });
+  var matStone = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xbcb4a6, roughness: 0.95 });
+  var matWood = new THREE.MeshStandardMaterial({ color: 0x82613f, roughness: 0.8 });
+  var matWoodDark = new THREE.MeshStandardMaterial({ color: 0x5a3f28, roughness: 0.85 });
+  var matRoof = new THREE.MeshStandardMaterial({ color: 0x46484a, roughness: 0.8 });
+  var matRoofEdge = new THREE.MeshStandardMaterial({ color: 0x333537, roughness: 0.8 });
+  var matGround = new THREE.MeshStandardMaterial({ map: groundTex, color: 0xd3d9c4, roughness: 1 });
+  var matMoat = new THREE.MeshStandardMaterial({ color: 0x6fa6ba, roughness: 0.25, metalness: 0.18, transparent: true, opacity: 0.92 });
+  var matDoor = new THREE.MeshStandardMaterial({ color: 0x3a2f24, roughness: 1 });
+  var matLeaf = new THREE.MeshStandardMaterial({ color: 0x6f8a5a, roughness: 0.95 });
+  var matTrunk = new THREE.MeshStandardMaterial({ color: 0x5c4630, roughness: 1 });
   var matPaving = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xa8a296, roughness: 0.95 });
 
   // 共享几何体
@@ -208,8 +210,8 @@
       box(0.8, 1.2, 24, matBrick, cx - topW / 2, wallH + 1.2, 0, { cast: true });
       box(0.8, 1.2, 24, matBrick, cx + topW / 2, wallH + 1.2, 0, { cast: true });
       // 雉堞（内外两排）
-      battlementLine(xIn, -11, xOut, -11, wallH + 1.8, matStone, 12);
-      battlementLine(xIn, 11, xOut, 11, wallH + 1.8, matStone, 12);
+      battlementLine(xIn, -11, xOut, -11, wallH + 1.8, matStone, 16);
+      battlementLine(xIn, 11, xOut, 11, wallH + 1.8, matStone, 16);
     });
   }
 
@@ -236,20 +238,23 @@
       box(segW, 0.8, depth, matStone, s * segX, H + 0.4, 0, { cast: true, receive: true });
       // 台顶女墙 + 雉堞
       box(0.8, 1.2, depth, matBrick, s * (halfW - 0.4), H + 1.2, 0, { cast: true });
-      battlementLine(s * halfW, -depth / 2, s * halfW, depth / 2, H + 1.8, matStone, 8);
+      battlementLine(s * halfW, -depth / 2, s * halfW, depth / 2, H + 1.8, matStone, 10);
     });
     // 门楣（门洞上方）
     box(doorHalf * 2, H - doorH, depth, matBrick, 0, doorH + (H - doorH) / 2, 0, { cast: true, receive: true });
     // 门洞通道（深色内衬）
     box(doorHalf * 2 - 0.6, doorH, depth - 2, matDoor, 0, doorH / 2, 0, { cast: false, receive: false });
     // 门洞拱券（南立面半圆环）
-    var arch = new THREE.Mesh(new THREE.TorusGeometry(doorHalf + 0.3, 0.65, 10, 20, Math.PI), matStone);
+    var arch = new THREE.Mesh(new THREE.TorusGeometry(doorHalf + 0.4, 0.95, 10, 20, Math.PI), matStone);
     arch.position.set(0, doorH, depth / 2 + 0.1);
     arch.castShadow = true;
     group.add(arch);
     // 门洞两侧门柱
-    box(0.8, doorH, 0.8, matStone, -doorHalf - 0.3, doorH / 2, depth / 2 + 0.1, { cast: true });
-    box(0.8, doorH, 0.8, matStone, doorHalf + 0.3, doorH / 2, depth / 2 + 0.1, { cast: true });
+    box(1.0, doorH, 1.0, matStone, -doorHalf - 0.4, doorH / 2, depth / 2 + 0.1, { cast: true });
+    box(1.0, doorH, 1.0, matStone, doorHalf + 0.4, doorH / 2, depth / 2 + 0.1, { cast: true });
+    // 门枕石
+    box(1.4, 0.8, 1.4, matStone, -doorHalf - 0.4, 0.4, depth / 2 + 0.4, { cast: true });
+    box(1.4, 0.8, 1.4, matStone, doorHalf + 0.4, 0.4, depth / 2 + 0.4, { cast: true });
 
     // 藏兵洞：主台左右内墙各一排
     [-1, 1].forEach(function (s) {
@@ -268,21 +273,35 @@
     [-1, 1].forEach(function (s) {
       for (var i = 0; i < 4; i++) {
         var px = -6 + i * 4;
-        box(0.7, 4, 0.7, matWoodDark, px, ty + 3.6, s * 5.4, { cast: true });
+        box(0.95, 4.2, 0.95, matWoodDark, px, ty + 3.6, s * 5.5, { cast: true });
       }
     });
-    // 下檐板
-    box(18, 0.8, 14, matRoofEdge, 0, ty + 5.9, 0, { cast: true });
+    // 一层窗龛（深色小方）
+    [-1, 1].forEach(function (s) {
+      [-4, 0, 4].forEach(function (px) {
+        box(1.6, 1.8, 0.3, matDoor, px, ty + 3.8, s * 5.56, { cast: false, receive: false });
+      });
+    });
+    // 下檐板（外挑）
+    box(19, 0.8, 15, matRoofEdge, 0, ty + 5.9, 0, { cast: true });
     // 二层木构
     box(11, 3.2, 8, matWood, 0, ty + 8.0, 0, { cast: true, receive: true });
-    // 上屋顶（四坡）
-    var roof = new THREE.Mesh(new THREE.ConeGeometry(9.5, 4.2, 4), matRoof);
-    roof.position.set(0, ty + 11.6, 0);
+    // 二层回廊栏杆
+    [-1, 1].forEach(function (s) {
+      box(11.6, 0.35, 0.35, matWoodDark, 0, ty + 10.0, s * 4.4, { cast: true });
+      for (var i = 0; i < 5; i++) {
+        var px = -5 + i * 2.5;
+        box(0.3, 1.0, 0.3, matWoodDark, px, ty + 9.6, s * 4.4, { cast: true });
+      }
+    });
+    // 上屋顶（四坡，坡度更陡）
+    var roof = new THREE.Mesh(new THREE.ConeGeometry(8.8, 5.2, 4), matRoof);
+    roof.position.set(0, ty + 12.6, 0);
     roof.rotation.y = Math.PI / 4;
     roof.castShadow = true;
     group.add(roof);
     // 宝顶
-    box(0.6, 1.4, 0.6, matRoofEdge, 0, ty + 14.2, 0, { cast: true });
+    box(0.6, 1.4, 0.6, matRoofEdge, 0, ty + 15.6, 0, { cast: true });
   }
 
   // 三道内瓮城（目字形）+ 马道
@@ -294,7 +313,7 @@
     [-1, 1].forEach(function (s) {
       box(2.6, wallH, 42, matBrick, s * halfX, wallH / 2, -36, { cast: true, receive: true });
       box(2.6, 0.7, 42, matStone, s * halfX, wallH + 0.35, -36, { cast: true });
-      battlementLine(s * halfX, zBack, s * halfX, zFar, wallH + 0.7, matStone, 10);
+      battlementLine(s * halfX, zBack, s * halfX, zFar, wallH + 0.7, matStone, 13);
     });
     // 三道横墙（中留门洞）
     [zBack, zMid, zFar].forEach(function (z) {
@@ -302,8 +321,8 @@
       box(segW, wallH, 2.4, matBrick, -(halfX + 2.2) / 2, wallH / 2, z, { cast: true, receive: true });
       box(segW, wallH, 2.4, matBrick, (halfX + 2.2) / 2, wallH / 2, z, { cast: true, receive: true });
       // 横墙雉堞
-      battlementLine(-halfX, z, -2.2, z, wallH + 0.7, matStone, 4);
-      battlementLine(2.2, z, halfX, z, wallH + 0.7, matStone, 4);
+      battlementLine(-halfX, z, -2.2, z, wallH + 0.7, matStone, 5);
+      battlementLine(2.2, z, halfX, z, wallH + 0.7, matStone, 5);
     });
     // 东西马道（斜坡示意）
     [-1, 1].forEach(function (s) {
@@ -312,11 +331,35 @@
     });
   }
 
+  function tree(x, z, s) {
+    var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.4 * s, 0.55 * s, 3 * s, 6), matTrunk);
+    trunk.position.set(x, 1.5 * s, z);
+    trunk.castShadow = true;
+    group.add(trunk);
+    var crown1 = new THREE.Mesh(new THREE.ConeGeometry(2.7 * s, 4.2 * s, 7), matLeaf);
+    crown1.position.set(x, 4.4 * s, z);
+    crown1.castShadow = true;
+    group.add(crown1);
+    var crown2 = new THREE.Mesh(new THREE.ConeGeometry(1.9 * s, 3 * s, 7), matLeaf);
+    crown2.position.set(x, 6.6 * s, z);
+    crown2.castShadow = true;
+    group.add(crown2);
+  }
+
+  function buildTrees() {
+    var spots = [
+      [-78, -22, 1.1], [-90, 8, 1.3], [76, -14, 1.0], [90, 16, 1.2],
+      [22, -74, 1.1], [-26, -72, 1.0], [0, -80, 1.2], [-72, 32, 1.0], [72, 34, 1.1]
+    ];
+    spots.forEach(function (s) { tree(s[0], s[1], s[2]); });
+  }
+
   function buildScene() {
     buildGround();
     buildWallRuns();
     buildGateTower();
     buildInnerWengcheng();
+    buildTrees();
   }
 
   // ===== 热点锚点（3D 坐标） =====
