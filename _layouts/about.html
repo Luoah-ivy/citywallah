@@ -32,6 +32,21 @@ layout: default
             {% endif %}
         </div>
 
+        <!-- 3D Wall Entry -->
+        <section class="wall3d-entry">
+            <div class="wall3d-entry-body">
+                <h2 class="section-title">云端逛城墙 · 3D 在线浏览</h2>
+                <p class="section-description">以中华门瓮城为原型的三维示意场景，可拖拽旋转、滚轮缩放，查看城门、瓮城、藏兵洞与垛口等防御形制。</p>
+                <a href="{{ '/wall-3d/' | relative_url }}" class="section-button">
+                    进入 3D 浏览
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+            <div class="wall3d-entry-visual" aria-hidden="true">
+                <i class="fa-solid fa-cube"></i>
+            </div>
+        </section>
+
         <!-- Tech Bites Preview -->
         {% if site.sections.tech_bite.enabled %}
             <section class="tech-bites-preview">
@@ -61,3 +76,36 @@ layout: default
 
     </div>
 </div>
+
+<style>
+  .wall3d-entry {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(94, 143, 174, 0.12), rgba(94, 143, 174, 0.04));
+    border: 1px solid rgba(120, 155, 180, 0.25);
+    box-shadow: 0 12px 30px rgba(60, 84, 102, 0.12);
+  }
+  .wall3d-entry-body { flex: 1; }
+  .wall3d-entry-body .section-title { margin-bottom: 8px; }
+  .wall3d-entry-body .section-description { margin-bottom: 14px; }
+  .wall3d-entry-visual {
+    flex: 0 0 200px;
+    height: 150px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #dfe9ec, #c3d6dc);
+  }
+  .wall3d-entry-visual i { font-size: 3rem; color: var(--primary-color, #5e8fae); }
+  body.dark-mode .wall3d-entry { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); }
+  body.dark-mode .wall3d-entry-visual { background: linear-gradient(160deg, #26313a, #1d272e); }
+  @media (max-width: 600px) {
+    .wall3d-entry { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.25rem; }
+    .wall3d-entry-visual { flex: 0 0 auto; height: 120px; }
+  }
+</style>
