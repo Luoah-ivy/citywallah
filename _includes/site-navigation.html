@@ -26,10 +26,10 @@
 
     <!-- Desktop Page Menu -->
     <div class="nav-menu nav-menu-desktop">
-      {% for item in site.navigation.primary %}
-        {% unless item.enabled == false or item.url == "/" %}
+      {% for item in site.data.navigation.primary %}
+        {% if item.enabled != false and item.url != "/" %}
         <a href="{{ item.url | relative_url }}" class="nav-link{% if page.url == item.url %} nav-active{% endif %}">{{ item.title }}</a>
-        {% endunless %}
+        {% endif %}
       {% endfor %}
     </div>
 
@@ -89,10 +89,10 @@
         <div class="mobile-menu-section">
           <div class="mobile-menu-title">导航</div>
           <div class="nav-menu-mobile">
-            {% for item in site.navigation.primary %}
-              {% unless item.enabled == false %}
+            {% for item in site.data.navigation.primary %}
+              {% if item.enabled != false %}
               <a href="{{ item.url | relative_url }}" class="nav-link mobile-nav-link{% if page.url == item.url %} nav-active{% endif %}">{{ item.title }}</a>
-              {% endunless %}
+              {% endif %}
             {% endfor %}
           </div>
         </div>
