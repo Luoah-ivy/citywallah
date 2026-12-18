@@ -116,9 +116,27 @@
     }
   }
 
+  function drawWater(ctx, w, h) {
+    ctx.fillStyle = "#5e92a8";
+    ctx.fillRect(0, 0, w, h);
+    for (var i = 0; i < 48; i++) {
+      var y = Math.random() * h;
+      var alpha = 0.10 + Math.random() * 0.16;
+      ctx.strokeStyle = "rgba(214,236,242," + alpha + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (var x = 0; x <= w; x += 12) {
+        var yy = y + Math.sin(x * 0.06 + i * 1.3) * 2.5;
+        if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
+    }
+  }
+
   var brickTex = canvasTexture(function (c, w, h) { drawBrick(c, w, h, 128); }, 4, 3);
   var stoneTex = canvasTexture(function (c, w, h) { drawStone(c, w, h); }, 3, 3);
   var groundTex = canvasTexture(drawGround, 12, 12);
+  var waterTex = canvasTexture(drawWater, 10, 2);
 
   // ===== 材质 =====
   var matBrick = new THREE.MeshStandardMaterial({ map: brickTex, color: 0xc2b8a6, roughness: 0.92 });
@@ -128,7 +146,7 @@
   var matRoof = new THREE.MeshStandardMaterial({ color: 0x46484a, roughness: 0.8 });
   var matRoofEdge = new THREE.MeshStandardMaterial({ color: 0x333537, roughness: 0.8 });
   var matGround = new THREE.MeshStandardMaterial({ map: groundTex, color: 0xd3d9c4, roughness: 1 });
-  var matMoat = new THREE.MeshStandardMaterial({ color: 0x6fa6ba, roughness: 0.25, metalness: 0.18, transparent: true, opacity: 0.92 });
+  var matMoat = new THREE.MeshStandardMaterial({ map: waterTex, color: 0xc3d9de, roughness: 0.3, metalness: 0.12, transparent: true, opacity: 0.95 });
   var matDoor = new THREE.MeshStandardMaterial({ color: 0x3a2f24, roughness: 1 });
   var matLeaf = new THREE.MeshStandardMaterial({ color: 0x6f8a5a, roughness: 0.95 });
   var matTrunk = new THREE.MeshStandardMaterial({ color: 0x5c4630, roughness: 1 });
@@ -188,10 +206,14 @@
     moat.receiveShadow = false;
     group.add(moat);
 
+    // 河道两侧驳岸条石墙
+    box(170, 0.7, 2.5, matStone, 0, 0.35, 23, { cast: true, receive: true });
+    box(170, 0.7, 2.5, matStone, 0, 0.35, 47, { cast: true, receive: true });
+
     // 跨河石桥
-    box(8, 1.2, 12, matStone, 0, 0.6, 23, { cast: true, receive: true });
-    box(0.5, 1.4, 12, matStone, -4.1, 1.6, 23, { cast: true });
-    box(0.5, 1.4, 12, matStone, 4.1, 1.6, 23, { cast: true });
+    box(8, 1.2, 16, matStone, 0, 0.6, 25, { cast: true, receive: true });
+    box(0.5, 1.4, 16, matStone, -4.1, 1.6, 25, { cast: true });
+    box(0.5, 1.4, 16, matStone, 4.1, 1.6, 25, { cast: true });
   }
 
   // 两侧延伸城墙（下宽上窄，顶道 + 女墙 + 连续雉堞）
@@ -538,6 +560,7 @@
     bindControls();
     onResize();
     applyCamera();
+    window.__wallGroup = group;
     animate();
 
     window.addEventListener("resize", onResize);
