@@ -226,7 +226,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const hallLoader = new GLTFLoader();
   hallLoader.load(HALL_URL, function (gltf) {
     const hall = gltf.scene;
-    hall.scale.setScalar(0.62);
+    hall.scale.setScalar(0.56);
     hall.rotation.y = Math.PI; // 模型正面朝 +Z，翻转为朝城台正面 -Z
     hall.position.set(0, 6.75, 0);
     hall.traverse(function (o) {
@@ -269,12 +269,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       mer.rotation.y = -ang;
     }
   }
-  // 右侧：先向东直出，再折向蜿蜒
-  makeWallRun(6, 0, 12.5, 0);
-  makeWallRun(12.5, 0, 18.5, 2.6);
+  // 右侧：北段向东直出，再折向蜿蜒（南侧留给马道坡道）
+  makeWallRun(6, -1.8, 12.5, -1.8);
+  makeWallRun(12.5, -1.8, 18.5, 0.8);
   // 左侧：对称折向
-  makeWallRun(-6, 0, -12.5, 0);
-  makeWallRun(-12.5, 0, -18.5, 2.6);
+  makeWallRun(-6, -1.8, -12.5, -1.8);
+  makeWallRun(-12.5, -1.8, -18.5, 0.8);
 
   // ---------- 三道内瓮城（目字形） ----------
   function makeWallZ(x, z0, z1) {
@@ -305,14 +305,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   rampL.rotation.x = rampAng;
   const rampR = box(0.18, 0.8, rampLen, matBrick, 1.2, 0.4, 0, ramp);
   rampR.rotation.x = rampAng;
-  ramp.position.set(7.6, 3.45, 0.5);
+  ramp.position.set(7.0, 3.45, 0.5);
   group.add(ramp);
 
   // ---------- 热点标注 ----------
   const spots = [
     { key: 'tai', pos: [0, 7.0, 0], title: '主城台', desc: '分层收分的条石基座上承砖身城台，正中为主城门道，两侧壁设上下两层藏兵洞；台面为城楼基座，居高临下控制城门通道。' },
     { key: 'weng', pos: [0, 1.6, 6.5], title: '内瓮城院落', desc: '三道内瓮城围合出的纵深空间，俯视呈“目”字形；敌军一旦深入，闸门落下便被困于瓮城之中，是明代首创的内瓮城形制。' },
-    { key: 'madao', pos: [7.6, 3.6, 0.5], title: '登城马道', desc: '城砖砌筑的斜坡登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
+    { key: 'madao', pos: [7.0, 3.6, 0.5], title: '登城马道', desc: '城砖砌筑的斜坡登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
   ];
 
   const spotTitle = document.getElementById('w3d-spot-title');
