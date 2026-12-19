@@ -6,7 +6,6 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 (function () {
   const stage = document.getElementById('wall3d-stage');
@@ -17,7 +16,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   // ---------- 基础场景 ----------
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 200);
-  camera.position.set(13, 10.5, -25);
+  camera.position.set(15, 12, -30);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -29,7 +28,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   stage.appendChild(renderer.domElement);
 
-  scene.fog = new THREE.Fog(isDark ? 0x222b31 : 0xdfe9ec, 26, 62);
+  scene.fog = new THREE.Fog(isDark ? 0x222b31 : 0xdfe9ec, 30, 80);
 
   // ---------- 程序化纹理 ----------
   function shade(hex, amt) {
@@ -221,60 +220,76 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     }
   }
 
-  // ---------- 城楼（接入 CC0 重檐殿宇 GLB，落于城台台面 6.75 之上） ----------
-  const HALL_URL = new URL('../models/congress-hall.glb', import.meta.url).href;
-  const hallLoader = new GLTFLoader();
-  hallLoader.load(HALL_URL, function (gltf) {
-    const hall = gltf.scene;
-    hall.scale.setScalar(0.56);
-    hall.rotation.y = Math.PI; // 模型正面朝 +Z，翻转为朝城台正面 -Z
-    hall.position.set(0, 6.75, 0);
-    hall.traverse(function (o) {
-      if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
-    });
-    group.add(hall);
-  }, undefined, function () {
-    // GLB 加载失败兜底：简化重檐殿顶
-    box(6.6, 2.0, 4.4, matWood, 0, 7.75, 0);
-    const r1 = new THREE.Mesh(new THREE.ConeGeometry(4.6, 1.5, 4), matRoof);
-    r1.rotation.y = Math.PI / 4; r1.position.set(0, 9.5, 0); r1.castShadow = true; group.add(r1);
-    box(4.2, 1.4, 3.0, matWood, 0, 10.6, 0);
-    const r2 = new THREE.Mesh(new THREE.ConeGeometry(3.0, 1.3, 4), matRoof);
-    r2.rotation.y = Math.PI / 4; r2.position.set(0, 11.9, 0); r2.castShadow = true; group.add(r2);
+  // ---------- 城楼（单层重檐砖身城楼，依中华门实景形制） ----------
+  // 楼身石台基
+  box(7.4, 0.4, 5.0, matStone, 0, 6.95, 0);
+  // 砖楼身
+  box(6.6, 2.8, 4.2, matBrick, 0, 8.55, 0);
+  // 楼身小方窗
+  [-2.1, 0, 2.1].forEach(wx => box(0.7, 0.9, 0.1, matDark, wx, 8.6, -2.12));
+  [-2.1, 0, 2.1].forEach(wx => box(0.7, 0.9, 0.1, matDark, wx, 8.6, 2.12));
+  [-1.2, 1.2].forEach(wz => {
+    box(0.1, 0.9, 0.7, matDark, -3.32, 8.6, wz);
+    box(0.1, 0.9, 0.7, matDark, 3.32, 8.6, wz);
   });
+  // 檐柱一圈
+  const eaveColGeo = new THREE.CylinderGeometry(0.15, 0.15, 2.6, 10);
+  [-2.6, -0.9, 0.9, 2.6].forEach(cx => {
+    [-1.95, 1.95].forEach(cz => {
+      const col = new THREE.Mesh(eaveColGeo, matTrim);
+      col.position.set(cx, 8.7, cz);
+      col.castShadow = true;
+      group.add(col);
+    });
+  });
+  // 额枋
+  box(7.0, 0.28, 0.3, matTrim, 0, 9.85, -1.95);
+  box(7.0, 0.28, 0.3, matTrim, 0, 9.85, 1.95);
+  // 挑檐板
+  box(8.2, 0.22, 5.6, matTrim, 0, 10.05, 0);
+  // 青灰瓦四坡顶
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(4.7, 1.9, 4), matRoof);
+  roof.rotation.y = Math.PI / 4;
+  roof.position.set(0, 11.15, 0);
+  roof.castShadow = true;
+  group.add(roof);
+  // 正脊
+  box(3.2, 0.18, 0.26, matRoof, 0, 12.1, 0);
 
-  // ---------- 两侧城墙（加高加厚、折线蜿蜒）+ 规整垛口 ----------
+  // ---------- 两侧城墙（加高加厚、多段折线蜿蜒）+ 规整垛口 ----------
   function makeWallRun(x0, z0, x1, z1) {
     const dx = x1 - x0, dz = z1 - z0;
     const len = Math.hypot(dx, dz);
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
     const ang = Math.atan2(dz, dx);
-    // 墙身（高 5.2、厚 2.2）
-    const wall = box(len, 5.2, 2.2, matBrick, cx, 2.6, cz);
+    // 墙身（高 5.8、厚 2.5）
+    const wall = box(len, 5.8, 2.5, matBrick, cx, 2.9, cz);
     wall.rotation.y = -ang;
     // 墙顶步道
-    const walk = box(len, 0.3, 1.8, matPave, cx, 5.35, cz);
+    const walk = box(len, 0.3, 2.0, matPave, cx, 5.95, cz);
     walk.rotation.y = -ang;
     // 女墙（步道两侧薄墙）
-    const parap1 = box(len, 0.5, 0.18, matBrick, cx, 5.55, cz - 0.72);
+    const parap1 = box(len, 0.55, 0.18, matBrick, cx, 6.18, cz - 0.82);
     parap1.rotation.y = -ang;
-    const parap2 = box(len, 0.5, 0.18, matBrick, cx, 5.55, cz + 0.72);
+    const parap2 = box(len, 0.55, 0.18, matBrick, cx, 6.18, cz + 0.82);
     parap2.rotation.y = -ang;
     // 垛口沿段等距排列
-    const n = Math.max(1, Math.floor(len / 1.25));
+    const n = Math.max(1, Math.floor(len / 1.15));
     for (let i = 0; i <= n; i++) {
       const t = i / n;
       const px = x0 + dx * t, pz = z0 + dz * t;
-      const mer = box(0.7, 0.9, 2.2, matBrick, px, 5.8, pz);
+      const mer = box(0.7, 0.95, 2.5, matBrick, px, 6.45, pz);
       mer.rotation.y = -ang;
     }
   }
-  // 右侧：北段向东直出，再折向蜿蜒（南侧留给马道坡道）
-  makeWallRun(6, -1.8, 12.5, -1.8);
-  makeWallRun(12.5, -1.8, 18.5, 0.8);
-  // 左侧：对称折向
-  makeWallRun(-6, -1.8, -12.5, -1.8);
-  makeWallRun(-12.5, -1.8, -18.5, 0.8);
+  // 右侧：三段折线蜿蜒向东（南侧留给马道坡道）
+  makeWallRun(6, -1.5, 14, -1.5);
+  makeWallRun(14, -1.5, 21, 1.8);
+  makeWallRun(21, 1.8, 27, -0.5);
+  // 左侧：对称三段
+  makeWallRun(-6, -1.5, -14, -1.5);
+  makeWallRun(-14, -1.5, -21, 1.8);
+  makeWallRun(-21, 1.8, -27, -0.5);
 
   // ---------- 三道内瓮城（目字形） ----------
   function makeWallZ(x, z0, z1) {
@@ -295,24 +310,22 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   // 瓮城院落铺砖
   box(11.0, 0.12, 11.0, matPave, 0, 0.06, 6.5);
 
-  // ---------- 登城马道（右侧斜坡道 + 两侧女墙） ----------
+  // ---------- 登城马道（贴城台东侧外壁的斜坡道 + 外侧女墙，不穿入砖身） ----------
   const ramp = new THREE.Group();
-  const rampRun = 6.0, rampRise = 6.6, rampLen = Math.hypot(rampRun, rampRise);
+  const rampRun = 7.0, rampRise = 6.6, rampLen = Math.hypot(rampRun, rampRise);
   const rampAng = Math.atan2(rampRise, rampRun);
-  const rampBoard = box(2.4, 0.3, rampLen, matPave, 0, 0, 0, ramp);
-  rampBoard.rotation.x = rampAng;
-  const rampL = box(0.18, 0.8, rampLen, matBrick, -1.2, 0.4, 0, ramp);
-  rampL.rotation.x = rampAng;
-  const rampR = box(0.18, 0.8, rampLen, matBrick, 1.2, 0.4, 0, ramp);
-  rampR.rotation.x = rampAng;
-  ramp.position.set(7.0, 3.45, 0.5);
+  const rampBoard = box(2.2, 0.3, rampLen, matPave, 0, 0, 0, ramp);
+  rampBoard.rotation.x = -rampAng;
+  const rampOuter = box(0.18, 0.8, rampLen, matBrick, 1.1, 0.4, 0, ramp);
+  rampOuter.rotation.x = -rampAng;
+  ramp.position.set(7.1, 3.45, 1.7);
   group.add(ramp);
 
   // ---------- 热点标注 ----------
   const spots = [
     { key: 'tai', pos: [0, 7.0, 0], title: '主城台', desc: '分层收分的条石基座上承砖身城台，正中为主城门道，两侧壁设上下两层藏兵洞；台面为城楼基座，居高临下控制城门通道。' },
     { key: 'weng', pos: [0, 1.6, 6.5], title: '内瓮城院落', desc: '三道内瓮城围合出的纵深空间，俯视呈“目”字形；敌军一旦深入，闸门落下便被困于瓮城之中，是明代首创的内瓮城形制。' },
-    { key: 'madao', pos: [7.0, 3.6, 0.5], title: '登城马道', desc: '城砖砌筑的斜坡登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
+    { key: 'madao', pos: [7.1, 3.6, 1.7], title: '登城马道', desc: '城砖砌筑的斜坡登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
   ];
 
   const spotTitle = document.getElementById('w3d-spot-title');
