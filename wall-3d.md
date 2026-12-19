@@ -531,4 +531,4 @@ permalink: /wall-3d/
   }
 }
 </script>
-<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=11"></script>
+<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=12"></script>
