@@ -16,7 +16,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   // ---------- 基础场景 ----------
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 200);
-  camera.position.set(0, 6.5, -22);
+  camera.position.set(0, 8, -23);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -220,17 +220,17 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     }
   }
 
-  // ---------- 城楼（两层柱廊） ----------
-  // 一层台基
+  // ---------- 城楼（两层重檐，层级留隙避免穿模） ----------
+  // 一层台基（落在城台台面 6.75 之上）
   box(6.6, 0.5, 4.8, matStone, 0, 7.0, 0);
   // 一层房身墙
-  box(5.4, 1.7, 3.4, matWood, 0, 8.1, 0);
+  box(5.4, 1.8, 3.4, matWood, 0, 8.15, 0);
   // 一层立柱（前后两排各 4）
   const colGeo = new THREE.CylinderGeometry(0.16, 0.16, 1.8, 12);
   [-2.4, -0.8, 0.8, 2.4].forEach(function (cx) {
     [-1.9, 1.9].forEach(function (cz) {
       const col = new THREE.Mesh(colGeo, matTrim);
-      col.position.set(cx, 8.1, cz);
+      col.position.set(cx, 8.15, cz);
       col.castShadow = true;
       group.add(col);
     });
@@ -238,61 +238,81 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   // 一层额枋（横梁）
   box(6.4, 0.28, 0.3, matTrim, 0, 8.95, -1.9);
   box(6.4, 0.28, 0.3, matTrim, 0, 8.95, 1.9);
-  // 一层挑檐 + 四坡瓦顶
+  // 一层挑檐板（檐口挑出房身之外）
   box(7.4, 0.22, 5.6, matTrim, 0, 9.15, 0);
-  const roof1 = new THREE.Mesh(new THREE.ConeGeometry(4.5, 1.7, 4), matRoof);
+  // 一层四坡瓦顶：锥底 9.26，锥顶 10.66（二层台基底面 10.725，留隙不压锥尖）
+  const roof1 = new THREE.Mesh(new THREE.ConeGeometry(5.23, 1.4, 4), matRoof);
   roof1.rotation.y = Math.PI / 4;
-  roof1.position.set(0, 10.1, 0);
+  roof1.position.set(0, 9.96, 0);
   roof1.castShadow = true;
   group.add(roof1);
-  box(3.4, 0.18, 0.28, matRoof, 0, 10.95, 0); // 正脊
 
-  // 二层台基 + 房身
-  box(4.2, 0.4, 3.2, matStone, 0, 11.15, 0);
-  box(3.4, 1.4, 2.6, matWood, 0, 12.05, 0);
-  const col2Geo = new THREE.CylinderGeometry(0.13, 0.13, 1.45, 12);
+  // 二层平座台基（落在一层屋面最高处之上，底面高于一层锥顶）
+  box(4.4, 0.45, 3.4, matStone, 0, 10.95, 0);
+  // 二层房身
+  box(3.6, 1.5, 2.8, matWood, 0, 11.925, 0);
+  const col2Geo = new THREE.CylinderGeometry(0.13, 0.13, 1.5, 12);
   [-1.4, 1.4].forEach(function (cx) {
     [-1.45, 1.45].forEach(function (cz) {
       const col = new THREE.Mesh(col2Geo, matTrim);
-      col.position.set(cx, 12.05, cz);
+      col.position.set(cx, 11.925, cz);
       col.castShadow = true;
       group.add(col);
     });
   });
-  box(4.4, 0.2, 3.6, matTrim, 0, 12.8, 0);
-  const roof2 = new THREE.Mesh(new THREE.ConeGeometry(2.9, 1.4, 4), matRoof);
+  // 二层挑檐板
+  box(4.8, 0.2, 3.8, matTrim, 0, 12.75, 0);
+  // 二层四坡瓦顶：锥底 12.85，锥顶 14.15
+  const roof2 = new THREE.Mesh(new THREE.ConeGeometry(3.39, 1.3, 4), matRoof);
   roof2.rotation.y = Math.PI / 4;
-  roof2.position.set(0, 13.6, 0);
+  roof2.position.set(0, 13.5, 0);
   roof2.castShadow = true;
   group.add(roof2);
-  box(2.0, 0.16, 0.24, matRoof, 0, 14.3, 0);
+  box(2.0, 0.16, 0.24, matRoof, 0, 14.2, 0); // 正脊
 
-  // ---------- 两侧城墙 + 规整垛口 ----------
-  function makeWallX(x0, x1, z) {
-    const len = x1 - x0, cx = (x0 + x1) / 2;
-    box(len, 4.0, 1.6, matBrick, cx, 2.0, z);          // 墙身
-    box(len, 0.3, 1.2, matPave, cx, 4.15, z);          // 墙顶步道
-    // 女墙（前后薄墙）
-    box(len, 0.5, 0.18, matBrick, cx, 4.4, z - 0.6);
-    box(len, 0.5, 0.18, matBrick, cx, 4.4, z + 0.6);
-    // 垛口
-    for (let x = x0 + 0.6; x < x1 - 0.4; x += 1.3) {
-      box(0.7, 0.8, 1.6, matBrick, x, 4.6, z);
+  // ---------- 两侧城墙（加高加厚、折线蜿蜒）+ 规整垛口 ----------
+  function makeWallRun(x0, z0, x1, z1) {
+    const dx = x1 - x0, dz = z1 - z0;
+    const len = Math.hypot(dx, dz);
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const ang = Math.atan2(dz, dx);
+    // 墙身（高 5.2、厚 2.2）
+    const wall = box(len, 5.2, 2.2, matBrick, cx, 2.6, cz);
+    wall.rotation.y = -ang;
+    // 墙顶步道
+    const walk = box(len, 0.3, 1.8, matPave, cx, 5.35, cz);
+    walk.rotation.y = -ang;
+    // 女墙（步道两侧薄墙）
+    const parap1 = box(len, 0.5, 0.18, matBrick, cx, 5.55, cz - 0.72);
+    parap1.rotation.y = -ang;
+    const parap2 = box(len, 0.5, 0.18, matBrick, cx, 5.55, cz + 0.72);
+    parap2.rotation.y = -ang;
+    // 垛口沿段等距排列
+    const n = Math.max(1, Math.floor(len / 1.25));
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      const px = x0 + dx * t, pz = z0 + dz * t;
+      const mer = box(0.7, 0.9, 2.2, matBrick, px, 5.8, pz);
+      mer.rotation.y = -ang;
     }
   }
-  makeWallX(6, 19, 0);
-  makeWallX(-19, -6, 0);
+  // 右侧：先向东直出，再折向蜿蜒
+  makeWallRun(6, 0, 12.5, 0);
+  makeWallRun(12.5, 0, 18.5, 2.6);
+  // 左侧：对称折向
+  makeWallRun(-6, 0, -12.5, 0);
+  makeWallRun(-12.5, 0, -18.5, 2.6);
 
   // ---------- 三道内瓮城（目字形） ----------
   function makeWallZ(x, z0, z1) {
     const len = z1 - z0, cz = (z0 + z1) / 2;
-    box(1.0, 3.0, len, matBrick, x, 1.5, cz);
-    box(0.8, 0.25, len, matPave, x, 3.1, cz);
+    box(1.0, 3.6, len, matBrick, x, 1.8, cz);
+    box(0.8, 0.25, len, matPave, x, 3.7, cz);
   }
   function makeWallCross(z, x0, x1) {
     const len = x1 - x0, cx = (x0 + x1) / 2;
-    box(len, 3.0, 1.0, matBrick, cx, 1.5, z);
-    box(len, 0.25, 0.8, matPave, cx, 3.1, z);
+    box(len, 3.6, 1.0, matBrick, cx, 1.8, z);
+    box(len, 0.25, 0.8, matPave, cx, 3.7, z);
   }
   makeWallZ(-5.5, 1, 12);
   makeWallZ(5.5, 1, 12);
@@ -332,7 +352,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
   // ---------- 控制器 ----------
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 3.5, 0);
+  controls.target.set(0, 4, 0);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 9;
