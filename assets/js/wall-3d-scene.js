@@ -16,7 +16,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   // ---------- 基础场景 ----------
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 200);
-  camera.position.set(15, 11, -19);
+  camera.position.set(12, 9, -20);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -66,7 +66,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     const c = document.createElement('canvas');
     c.width = c.height = 256;
     const x = c.getContext('2d');
-    x.fillStyle = '#6e4630';
+    x.fillStyle = '#8a5c40';
     x.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 60; i++) {
       const xx = Math.random() * 256;
@@ -177,6 +177,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   box(13.2, 1.2, 13.2, matStone, 0, 0.6, 0);          // 下基座
   box(12.6, 1.6, 12.6, matStone, 0, 2.0, 0);          // 上基座
   box(12.0, 3.6, 12.0, matBrick, 0, 4.6, 0);          // 砖身
+  box(12.15, 0.32, 12.15, matStone, 0, 3.0, 0);        // 腰线石条
   box(11.6, 0.35, 11.6, matPave, 0, 6.575, 0);        // 台面铺砖
   // 台面压顶石沿
   box(12.0, 0.28, 0.5, matStone, 0, 6.6, -5.75);
