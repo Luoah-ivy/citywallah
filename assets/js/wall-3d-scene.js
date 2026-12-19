@@ -16,7 +16,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   // ---------- 基础场景 ----------
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 200);
-  camera.position.set(0, 8, -23);
+  camera.position.set(0, 8.5, -26);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -352,7 +352,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
   // ---------- 控制器 ----------
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 4, 0);
+  controls.target.set(0, 4.2, 0);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 9;
