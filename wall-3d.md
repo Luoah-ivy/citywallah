@@ -156,14 +156,14 @@ permalink: /wall-3d/
       <div id="wall3d-stage" class="wt-3d-stage"></div>
       <aside class="wt-3d-card" aria-live="polite">
         <h3 id="w3d-spot-title">3D 城台示意</h3>
-        <p id="w3d-spot-desc">拖拽旋转、滚轮缩放；点击场景中的蓝色标注点，查看主城台、内瓮城与马道说明。</p>
+        <p id="w3d-spot-desc">拖拽旋转、滚轮缩放；点击场景中的标注点，查看主城台、内瓮城与马道说明。</p>
       </aside>
     </div>
     <div class="wt-text">
       <h2>六、3D 城台示意</h2>
       <p>
         配合上方实拍影像，这里以三维模型还原城台、拱券门洞、三道内瓮城、城楼、城墙垛口与藏兵洞的
-        相对位置关系。场景可自由拖拽旋转、滚轮缩放；点击场景里的蓝色标注点，即可查看对应防御节点。
+        相对位置关系。场景可自由拖拽旋转、滚轮缩放；点击场景里的标注点，即可查看对应防御节点。
       </p>
       <p class="wt-note">
         说明：本场景是依据公开形制数据搭建的比例示意模型，用于课堂研究展示，并非测绘级的文物复原；
@@ -531,4 +531,4 @@ permalink: /wall-3d/
   }
 }
 </script>
-<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=13"></script>
+<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=14"></script>
