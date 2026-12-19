@@ -346,7 +346,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     const mat = new THREE.SpriteMaterial({ map: pinTexBlue, depthTest: false });
     const sp = new THREE.Sprite(mat);
     sp.position.set(s.pos[0], s.pos[1], s.pos[2]);
-    sp.scale.set(0.55, 0.55, 1);
+    sp.scale.set(0.68, 0.68, 1);
     sp.userData = s;
     group.add(sp);
     spotSprites.push(sp);
