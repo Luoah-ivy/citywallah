@@ -151,34 +151,20 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   }
 
   // 模块尺寸（米，来自模型包围盒）：
-  // terrace   4.14 × 1.15 × 4.14  石台基
   // paving    4.00 × 0.16 × 4.00  石板铺地
   // wallStra  4.10 × 2.78 × 0.66  宫墙直段（沿 X）
   // balustrade4.26 × 1.04 × 0.26  石栏杆（沿 X）
   // steps     4.20 × 1.15 × 2.20  台阶（沿 Z 抬升）
   // gateTower 11.2 × 10.0 × 7.20  门楼
 
-  // ---------- 城台基座：terrace 模块 3×3 两层 ----------
-  const T = 4.14;
-  const T_H = 1.15;
-  [-2, 0, 2].forEach(function (gx) {
-    [-2, 0, 2].forEach(function (gz) {
-      acquire('terrace.glb', function (m) {
-        m.position.set(gx * T, 0, gz * T);
-        group.add(m);
-      });
-      acquire('terrace.glb', function (m) {
-        m.position.set(gx * T, T_H, gz * T);
-        group.add(m);
-      });
-    });
-  });
-  // 台基台面铺砖
-  box(12.4, 0.18, 12.4, matPave, 0, T_H * 2 + 0.09, 0);
+  // ---------- 城台石平台（规整分层收分，承托门楼） ----------
+  box(13.4, 0.9, 10.2, matStone, 0, 0.45, 0);          // 下基座
+  box(12.6, 0.7, 9.4, matStone, 0, 1.25, 0);          // 上基座（收分）
+  box(12.0, 0.18, 8.8, matPave, 0, 1.69, 0);         // 台面铺砖
 
-  // ---------- 门楼：Gate Tower 立于台基中央，正面朝南(-Z) ----------
+  // ---------- 门楼：Gate Tower 立于平台中央，正面朝南(-Z) ----------
   acquire('gate-tower.glb', function (gate) {
-    gate.position.set(0, T_H * 2, 0);
+    gate.position.set(0, 1.78, 0);
     group.add(gate);
   });
 
@@ -192,46 +178,46 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   }
   // 右侧四段（沿 X 向东）
   for (let i = 0; i < 4; i++) {
-    addWall(6.21 + 4.1 * (i + 0.5), 0, 0);
-    addWall(-(6.21 + 4.1 * (i + 0.5)), 0, 0);
+    addWall(6.7 + 4.1 * (i + 0.5), 0, 0);
+    addWall(-(6.7 + 4.1 * (i + 0.5)), 0, 0);
   }
 
   // ---------- 后侧内瓮城院落：宫墙围合 + 石板铺地 ----------
   // 左右纵墙（沿 Z）
   for (let i = 0; i < 2; i++) {
-    addWall(6.21, 3.1 + 4.1 * (i + 0.5), Math.PI / 2);
-    addWall(-6.21, 3.1 + 4.1 * (i + 0.5), Math.PI / 2);
+    addWall(6.7, 3.0 + 4.1 * (i + 0.5), Math.PI / 2);
+    addWall(-6.7, 3.0 + 4.1 * (i + 0.5), Math.PI / 2);
   }
   // 后横墙（沿 X）
   for (let i = 0; i < 3; i++) {
-    addWall(-4.1 + 4.1 * i, 11.3, 0);
+    addWall(-4.1 + 4.1 * i, 11.2, 0);
   }
   // 院落铺地 paving 3×3
   [-2, 0, 2].forEach(function (gx) {
     [-2, 0, 2].forEach(function (gz) {
       acquire('paving.glb', function (p) {
-        p.position.set(gx * 4, 0.08, 3.1 + gz * 4);
+        p.position.set(gx * 4, 0.08, 3.0 + gz * 4);
         group.add(p);
       });
     });
   });
 
-  // ---------- 登城马道：steps 两段 + 外侧栏杆（贴台基东侧外壁） ----------
+  // ---------- 登城马道：steps 两段 + 外侧栏杆（贴平台东侧外壁） ----------
   acquire('steps.glb', function (s1) {
-    s1.position.set(8.0, 0, -1.0);
+    s1.position.set(8.4, 0, -1.0);
     group.add(s1);
   });
   acquire('steps.glb', function (s2) {
-    s2.position.set(8.0, T_H, -1.0);
+    s2.position.set(8.4, 1.15, -1.0);
     group.add(s2);
   });
   acquire('balustrade.glb', function (b1) {
-    b1.position.set(10.2, 0.5, -1.0);
+    b1.position.set(10.6, 0.5, -1.0);
     b1.rotation.y = Math.PI / 2;
     group.add(b1);
   });
   acquire('balustrade.glb', function (b2) {
-    b2.position.set(10.2, T_H + 0.5, -1.0);
+    b2.position.set(10.6, 1.65, -1.0);
     b2.rotation.y = Math.PI / 2;
     group.add(b2);
   });
@@ -240,7 +226,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const spots = [
     { key: 'tai', pos: [0, 5.6, 0], title: '主城台', desc: '分层收分的石砌基座上承门楼，正中为主城门道，两侧壁设藏兵洞；台面居高临下控制城门通道。' },
     { key: 'weng', pos: [0, 1.6, 7.5], title: '内瓮城院落', desc: '三道内瓮城围合出的纵深空间，俯视呈“目”字形；敌军一旦深入，闸门落下便被困于瓮城之中，是明代首创的内瓮城形制。' },
-    { key: 'madao', pos: [8.0, 1.6, -1.0], title: '登城马道', desc: '城砖砌筑的台阶登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
+    { key: 'madao', pos: [8.4, 1.6, -1.0], title: '登城马道', desc: '城砖砌筑的台阶登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
   ];
 
   const spotTitle = document.getElementById('w3d-spot-title');
