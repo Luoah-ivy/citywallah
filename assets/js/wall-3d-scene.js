@@ -318,6 +318,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   const spotTitle = document.getElementById('w3d-spot-title');
   const spotDesc = document.getElementById('w3d-spot-desc');
   const spotSprites = [];
+  const spotHits = [];
+  const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
 
   // 圆形定位标贴图：白边圆点 + 外圈光圈
   function makePinTexture(center) {
@@ -350,13 +352,23 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     sp.userData = s;
     group.add(sp);
     spotSprites.push(sp);
+
+    // 不可见 Mesh 命中盒，射线检测比 Sprite 更稳
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 2.6), hitMat);
+    hit.position.set(s.pos[0], s.pos[1], s.pos[2]);
+    hit.userData = s;
+    group.add(hit);
+    spotHits.push(hit);
   });
 
-  function selectSpot(sp) {
-    spotSprites.forEach(function (x) { x.material.map = pinTexBlue; x.material.needsUpdate = true; });
-    sp.material.map = pinTexOrange; sp.material.needsUpdate = true;
-    if (spotTitle) spotTitle.textContent = sp.userData.title;
-    if (spotDesc) spotDesc.textContent = sp.userData.desc;
+  function selectSpot(obj) {
+    const key = obj.userData.key;
+    spotSprites.forEach(function (x, i) {
+      x.material.map = (spotHits[i].userData.key === key) ? pinTexOrange : pinTexBlue;
+      x.material.needsUpdate = true;
+    });
+    if (spotTitle) spotTitle.textContent = obj.userData.title;
+    if (spotDesc) spotDesc.textContent = obj.userData.desc;
   }
 
   // ---------- 控制器 ----------
@@ -385,7 +397,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(spotSprites);
+    const hits = raycaster.intersectObjects(spotHits);
     if (hits.length) selectSpot(hits[0].object);
   });
 
