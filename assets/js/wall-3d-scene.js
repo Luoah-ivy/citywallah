@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 (function () {
   const stage = document.getElementById('wall3d-stage');
@@ -16,7 +17,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   // ---------- 基础场景 ----------
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 200);
-  camera.position.set(13, 9.5, -21);
+  camera.position.set(13, 10.5, -25);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -220,55 +221,27 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     }
   }
 
-  // ---------- 城楼（两层重檐，层级留隙避免穿模） ----------
-  // 一层台基（落在城台台面 6.75 之上）
-  box(6.6, 0.5, 4.8, matStone, 0, 7.0, 0);
-  // 一层房身墙
-  box(5.4, 1.8, 3.4, matWood, 0, 8.15, 0);
-  // 一层立柱（前后两排各 4）
-  const colGeo = new THREE.CylinderGeometry(0.16, 0.16, 1.8, 12);
-  [-2.4, -0.8, 0.8, 2.4].forEach(function (cx) {
-    [-1.9, 1.9].forEach(function (cz) {
-      const col = new THREE.Mesh(colGeo, matTrim);
-      col.position.set(cx, 8.15, cz);
-      col.castShadow = true;
-      group.add(col);
+  // ---------- 城楼（接入 CC0 重檐殿宇 GLB，落于城台台面 6.75 之上） ----------
+  const HALL_URL = new URL('../models/congress-hall.glb', import.meta.url).href;
+  const hallLoader = new GLTFLoader();
+  hallLoader.load(HALL_URL, function (gltf) {
+    const hall = gltf.scene;
+    hall.scale.setScalar(0.62);
+    hall.rotation.y = Math.PI; // 模型正面朝 +Z，翻转为朝城台正面 -Z
+    hall.position.set(0, 6.75, 0);
+    hall.traverse(function (o) {
+      if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
     });
+    group.add(hall);
+  }, undefined, function () {
+    // GLB 加载失败兜底：简化重檐殿顶
+    box(6.6, 2.0, 4.4, matWood, 0, 7.75, 0);
+    const r1 = new THREE.Mesh(new THREE.ConeGeometry(4.6, 1.5, 4), matRoof);
+    r1.rotation.y = Math.PI / 4; r1.position.set(0, 9.5, 0); r1.castShadow = true; group.add(r1);
+    box(4.2, 1.4, 3.0, matWood, 0, 10.6, 0);
+    const r2 = new THREE.Mesh(new THREE.ConeGeometry(3.0, 1.3, 4), matRoof);
+    r2.rotation.y = Math.PI / 4; r2.position.set(0, 11.9, 0); r2.castShadow = true; group.add(r2);
   });
-  // 一层额枋（横梁）
-  box(6.4, 0.28, 0.3, matTrim, 0, 8.95, -1.9);
-  box(6.4, 0.28, 0.3, matTrim, 0, 8.95, 1.9);
-  // 一层挑檐板（檐口挑出房身之外）
-  box(7.4, 0.22, 5.6, matTrim, 0, 9.15, 0);
-  // 一层四坡瓦顶：锥底 9.26，锥顶 10.66（二层台基底面 10.725，留隙不压锥尖）
-  const roof1 = new THREE.Mesh(new THREE.ConeGeometry(5.23, 1.4, 4), matRoof);
-  roof1.rotation.y = Math.PI / 4;
-  roof1.position.set(0, 9.96, 0);
-  roof1.castShadow = true;
-  group.add(roof1);
-
-  // 二层平座台基（落在一层屋面最高处之上，底面高于一层锥顶）
-  box(4.4, 0.45, 3.4, matStone, 0, 10.95, 0);
-  // 二层房身
-  box(3.6, 1.5, 2.8, matWood, 0, 11.925, 0);
-  const col2Geo = new THREE.CylinderGeometry(0.13, 0.13, 1.5, 12);
-  [-1.4, 1.4].forEach(function (cx) {
-    [-1.45, 1.45].forEach(function (cz) {
-      const col = new THREE.Mesh(col2Geo, matTrim);
-      col.position.set(cx, 11.925, cz);
-      col.castShadow = true;
-      group.add(col);
-    });
-  });
-  // 二层挑檐板
-  box(4.8, 0.2, 3.8, matTrim, 0, 12.75, 0);
-  // 二层四坡瓦顶：锥底 12.85，锥顶 14.15
-  const roof2 = new THREE.Mesh(new THREE.ConeGeometry(3.39, 1.3, 4), matRoof);
-  roof2.rotation.y = Math.PI / 4;
-  roof2.position.set(0, 13.5, 0);
-  roof2.castShadow = true;
-  group.add(roof2);
-  box(2.0, 0.16, 0.24, matRoof, 0, 14.2, 0); // 正脊
 
   // ---------- 两侧城墙（加高加厚、折线蜿蜒）+ 规整垛口 ----------
   function makeWallRun(x0, z0, x1, z1) {
@@ -322,37 +295,73 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   // 瓮城院落铺砖
   box(11.0, 0.12, 11.0, matPave, 0, 0.06, 6.5);
 
+  // ---------- 登城马道（右侧斜坡道 + 两侧女墙） ----------
+  const ramp = new THREE.Group();
+  const rampRun = 6.0, rampRise = 6.6, rampLen = Math.hypot(rampRun, rampRise);
+  const rampAng = Math.atan2(rampRise, rampRun);
+  const rampBoard = box(2.4, 0.3, rampLen, matPave, 0, 0, 0, ramp);
+  rampBoard.rotation.x = rampAng;
+  const rampL = box(0.18, 0.8, rampLen, matBrick, -1.2, 0.4, 0, ramp);
+  rampL.rotation.x = rampAng;
+  const rampR = box(0.18, 0.8, rampLen, matBrick, 1.2, 0.4, 0, ramp);
+  rampR.rotation.x = rampAng;
+  ramp.position.set(7.6, 3.45, 0.5);
+  group.add(ramp);
+
   // ---------- 热点标注 ----------
   const spots = [
     { key: 'tai', pos: [0, 7.0, 0], title: '主城台', desc: '分层收分的条石基座上承砖身城台，正中为主城门道，两侧壁设上下两层藏兵洞；台面为城楼基座，居高临下控制城门通道。' },
     { key: 'weng', pos: [0, 1.6, 6.5], title: '内瓮城院落', desc: '三道内瓮城围合出的纵深空间，俯视呈“目”字形；敌军一旦深入，闸门落下便被困于瓮城之中，是明代首创的内瓮城形制。' },
-    { key: 'madao', pos: [5.8, 2.6, 2], title: '登城马道', desc: '城砖砌筑的斜坡登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
+    { key: 'madao', pos: [7.6, 3.6, 0.5], title: '登城马道', desc: '城砖砌筑的斜坡登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
   ];
 
   const spotTitle = document.getElementById('w3d-spot-title');
   const spotDesc = document.getElementById('w3d-spot-desc');
   const spotSprites = [];
 
+  // 圆形定位标贴图：白边圆点 + 外圈光圈
+  function makePinTexture(center) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const x = c.getContext('2d');
+    const g = x.createRadialGradient(64, 64, 12, 64, 64, 58);
+    g.addColorStop(0, 'rgba(255,255,255,0.28)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g;
+    x.beginPath(); x.arc(64, 64, 58, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(64, 64, 31, 0, Math.PI * 2);
+    x.fillStyle = '#ffffff'; x.fill();
+    x.beginPath(); x.arc(64, 64, 22, 0, Math.PI * 2);
+    x.fillStyle = center; x.fill();
+    x.beginPath(); x.arc(58, 58, 7, 0, Math.PI * 2);
+    x.fillStyle = 'rgba(255,255,255,0.85)'; x.fill();
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  const pinTexBlue = makePinTexture('#4f7fa6');
+  const pinTexOrange = makePinTexture('#e08a3c');
+
   spots.forEach(function (s) {
-    const mat = new THREE.SpriteMaterial({ color: 0x5e8fae, depthTest: false });
+    const mat = new THREE.SpriteMaterial({ map: pinTexBlue, depthTest: false });
     const sp = new THREE.Sprite(mat);
     sp.position.set(s.pos[0], s.pos[1], s.pos[2]);
-    sp.scale.set(0.7, 0.7, 1);
+    sp.scale.set(0.55, 0.55, 1);
     sp.userData = s;
     group.add(sp);
     spotSprites.push(sp);
   });
 
   function selectSpot(sp) {
-    spotSprites.forEach(function (x) { x.material.color.set(0x5e8fae); });
-    sp.material.color.set(0xe08a3c);
+    spotSprites.forEach(function (x) { x.material.map = pinTexBlue; x.material.needsUpdate = true; });
+    sp.material.map = pinTexOrange; sp.material.needsUpdate = true;
     if (spotTitle) spotTitle.textContent = sp.userData.title;
     if (spotDesc) spotDesc.textContent = sp.userData.desc;
   }
 
   // ---------- 控制器 ----------
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 4.2, 0);
+  controls.target.set(0, 4.5, 0);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 9;
