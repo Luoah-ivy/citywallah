@@ -338,7 +338,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   controls.minDistance = 9;
   controls.maxDistance = 48;
   controls.maxPolarAngle = Math.PI * 0.48;
-  window.__w3d = { scene, camera, controls };
 
   // ---------- 点击热点 ----------
   const raycaster = new THREE.Raycaster();
