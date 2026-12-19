@@ -84,7 +84,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     const c = document.createElement('canvas');
     c.width = c.height = 256;
     const x = c.getContext('2d');
-    x.fillStyle = '#3c4248';
+    x.fillStyle = '#50575e';
     x.fillRect(0, 0, 256, 256);
     for (let y = 0; y < 256; y += 18) {
       x.fillStyle = 'rgba(20,24,28,0.55)';
@@ -225,12 +225,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   box(7.4, 0.4, 5.0, matStone, 0, 6.95, 0);
   // 砖楼身
   box(6.6, 2.8, 4.2, matBrick, 0, 8.55, 0);
-  // 楼身小方窗
-  [-2.1, 0, 2.1].forEach(wx => box(0.7, 0.9, 0.1, matDark, wx, 8.6, -2.12));
-  [-2.1, 0, 2.1].forEach(wx => box(0.7, 0.9, 0.1, matDark, wx, 8.6, 2.12));
-  [-1.2, 1.2].forEach(wz => {
-    box(0.1, 0.9, 0.7, matDark, -3.32, 8.6, wz);
-    box(0.1, 0.9, 0.7, matDark, 3.32, 8.6, wz);
+  // 楼身小方窗（上下两排）
+  [8.1, 9.2].forEach(wy => {
+    [-2.1, 0, 2.1].forEach(wx => box(0.7, 0.8, 0.1, matDark, wx, wy, -2.12));
+    [-2.1, 0, 2.1].forEach(wx => box(0.7, 0.8, 0.1, matDark, wx, wy, 2.12));
+    [-1.2, 1.2].forEach(wz => {
+      box(0.1, 0.8, 0.7, matDark, -3.32, wy, wz);
+      box(0.1, 0.8, 0.7, matDark, 3.32, wy, wz);
+    });
   });
   // 檐柱一圈
   const eaveColGeo = new THREE.CylinderGeometry(0.15, 0.15, 2.6, 10);
@@ -248,13 +250,13 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   // 挑檐板
   box(8.2, 0.22, 5.6, matTrim, 0, 10.05, 0);
   // 青灰瓦四坡顶
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(4.7, 1.9, 4), matRoof);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(5.2, 2.1, 4), matRoof);
   roof.rotation.y = Math.PI / 4;
-  roof.position.set(0, 11.15, 0);
+  roof.position.set(0, 11.25, 0);
   roof.castShadow = true;
   group.add(roof);
   // 正脊
-  box(3.2, 0.18, 0.26, matRoof, 0, 12.1, 0);
+  box(3.4, 0.18, 0.26, matRoof, 0, 12.3, 0);
 
   // ---------- 两侧城墙（加高加厚、多段折线蜿蜒）+ 规整垛口 ----------
   function makeWallRun(x0, z0, x1, z1) {
