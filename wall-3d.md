@@ -166,8 +166,8 @@ permalink: /wall-3d/
         相对位置关系。场景可自由拖拽旋转、滚轮缩放；点击场景里的标注点，即可查看对应防御节点。
       </p>
       <p class="wt-note">
-        说明：本场景是依据公开形制数据搭建的比例示意模型，用于课堂研究展示，并非测绘级的文物复原；
-        建筑模型采用公有领域（CC0 1.0）中式建筑模块组装，建筑细部、比例与真实遗存存在差异。
+        说明：本场景是依据公开形制数据与中华门实景照片生成的比例示意模型，用于课堂研究展示，并非测绘级的文物复原；
+        模型由 AI 图生 3D 生成后经减面压缩，建筑细部、比例与真实遗存存在差异。
       </p>
     </div>
   </section>
@@ -531,4 +531,4 @@ permalink: /wall-3d/
   }
 }
 </script>
-<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=20"></script>
+<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=21"></script>
