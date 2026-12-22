@@ -78,7 +78,12 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     function (gltf) {
       const obj = gltf.scene;
       obj.traverse(function (o) {
-        if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+        if (o.isMesh) {
+          o.castShadow = true;
+          o.receiveShadow = true;
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach(function (m) { m.side = THREE.DoubleSide; });
+        }
       });
       // 自动居中并落地，缩放到高度约 10
       const box = new THREE.Box3().setFromObject(obj);
@@ -90,6 +95,8 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
       obj.position.z = -center.z * scale;
       obj.position.y = -box.min.y * scale;
       modelHolder.add(obj);
+      // 兜底：部分内置浏览器会节流渲染帧，模型异步加载完成后补绘一次
+      renderer.render(scene, camera);
     },
     undefined,
     function (err) { console.error('模型加载失败', err); }
