@@ -1,6 +1,6 @@
 /**
- * 中华门瓮城 · 3D 示意场景（AI 依据实景照片生成版）
- * 整体城台 / 城楼 / 台面由混元 3D 依据中华门实景照片图生 3D 生成，
+ * 中华门瓮城 · 3D 示意场景（AI 多视图生成版）
+ * 整体城台 / 城楼 / 院落由混元 3D 依据中华门正面实景照与瓮城航拍图多视图生成，
  * 经减面与压缩后加载；配合程序化地面、灯光与热点标注。
  * 非测绘级文物复原，用于课堂研究展示。
  * 拖拽旋转 / 滚轮缩放 / 点击热点查看说明。
@@ -19,7 +19,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   // ---------- 基础场景 ----------
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 200);
-  camera.position.set(18, 13, -30);
+  camera.position.set(20, 15, -34);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -97,9 +97,9 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
   // ---------- 热点标注 ----------
   const spots = [
-    { key: 'tai', pos: [0, 6.2, 0], title: '主城台', desc: '高大砖石城台上承城楼，正中为主城门道；两侧壁设藏兵洞，台面居高临下控制城门通道。' },
-    { key: 'weng', pos: [0, 1.8, 6], title: '内瓮城院落', desc: '三道内瓮城围合出的纵深空间，俯视呈“目”字形；敌军一旦深入，闸门落下便被困于瓮城之中，是明代首创的内瓮城形制。' },
-    { key: 'madao', pos: [9, 1.8, -1], title: '登城马道', desc: '城砖砌筑的台阶登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
+    { key: 'tai', pos: [0, 6.5, 0], title: '主城台', desc: '高大砖石城台上承城楼，正中为主城门道；两侧壁设藏兵洞，台面居高临下控制城门通道。' },
+    { key: 'weng', pos: [0, 2.5, 7], title: '内瓮城院落', desc: '三道内瓮城围合出的纵深空间，俯视呈“目”字形；敌军一旦深入，闸门落下便被困于瓮城之中，是明代首创的内瓮城形制。' },
+    { key: 'madao', pos: [11, 2.5, 2], title: '登城马道', desc: '城砖砌筑的斜坡登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
   ];
 
   const spotTitle = document.getElementById('w3d-spot-title');
@@ -134,7 +134,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     const mat = new THREE.SpriteMaterial({ map: pinTexBlue, depthTest: false });
     const sp = new THREE.Sprite(mat);
     sp.position.set(s.pos[0], s.pos[1], s.pos[2]);
-    sp.scale.set(0.68, 0.68, 1);
+    sp.scale.set(0.92, 0.92, 1);
     sp.userData = s;
     group.add(sp);
     spotSprites.push(sp);
@@ -158,7 +158,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
   // ---------- 控制器 ----------
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 4.2, 0);
+  controls.target.set(0, 4.5, 0);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 9;
