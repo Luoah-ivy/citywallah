@@ -1,12 +1,14 @@
 /**
- * 中华门瓮城 · 3D 示意场景（CC0 建筑模块组装版）
- * 台基 / 门楼 / 宫墙 / 栏杆 / 铺地 / 台阶均使用 3dassets.dev 公有领域(CC0 1.0)模块，
- * 配合程序化地面、护城河、灯光与热点标注。非测绘级文物复原，用于课堂研究展示。
+ * 中华门瓮城 · 3D 示意场景（AI 依据实景照片生成版）
+ * 整体城台 / 城楼 / 台面由混元 3D 依据中华门实景照片图生 3D 生成，
+ * 经减面与压缩后加载；配合程序化地面、灯光与热点标注。
+ * 非测绘级文物复原，用于课堂研究展示。
  * 拖拽旋转 / 滚轮缩放 / 点击热点查看说明。
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 (function () {
   const stage = document.getElementById('wall3d-stage');
@@ -17,7 +19,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   // ---------- 基础场景 ----------
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 200);
-  camera.position.set(16, 13, -30);
+  camera.position.set(18, 13, -30);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -29,63 +31,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   stage.appendChild(renderer.domElement);
 
-  scene.fog = new THREE.Fog(isDark ? 0x222b31 : 0xdfe9ec, 32, 85);
-
-  // ---------- 程序化纹理（地面 / 驳岸 / 铺地） ----------
-  function shade(hex, amt) {
-    const n = parseInt(hex.toString(16).padStart(6, '0'), 16);
-    let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-    r = Math.max(0, Math.min(255, r + amt * 44));
-    g = Math.max(0, Math.min(255, g + amt * 44));
-    b = Math.max(0, Math.min(255, b + amt * 44));
-    return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
-  }
-  function brickCanvas(base, mortar, bw, bh, jitter) {
-    const c = document.createElement('canvas');
-    c.width = c.height = 256;
-    const x = c.getContext('2d');
-    x.fillStyle = mortar;
-    x.fillRect(0, 0, 256, 256);
-    const rows = Math.ceil(256 / bh);
-    for (let r = 0; r < rows; r++) {
-      const off = (r % 2) ? bw / 2 : 0;
-      for (let col = -1; col * bw < 256 + bw; col++) {
-        const bx = col * bw + off, by = r * bh;
-        x.fillStyle = shade(base, (Math.random() - 0.5) * jitter);
-        x.fillRect(bx + 1.5, by + 1.5, bw - 3, bh - 3);
-      }
-    }
-    for (let i = 0; i < 1400; i++) {
-      x.fillStyle = 'rgba(0,0,0,' + (Math.random() * 0.07) + ')';
-      x.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 1.5);
-    }
-    return c;
-  }
-  function toTex(canvas, rx, ry) {
-    const t = new THREE.CanvasTexture(canvas);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(rx, ry);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
-    return t;
-  }
-  const stoneTex = toTex(brickCanvas(0x9a948a, '#6b655c', 62, 30, 0.45), 2, 2);
-  const paveTex = toTex(brickCanvas(0x837b6c, '#514c42', 26, 26, 0.55), 4, 4);
-  const matStone = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.95 });
-  const matPave = new THREE.MeshStandardMaterial({ map: paveTex, roughness: 0.95 });
-  const matWater = new THREE.MeshStandardMaterial({ color: 0x4d7e97, roughness: 0.32, metalness: 0.12 });
-
-  const group = new THREE.Group();
-  scene.add(group);
-
-  function box(w, h, d, mat, x, y, z, parent) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-    m.position.set(x, y, z);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    (parent || group).add(m);
-    return m;
-  }
+  scene.fog = new THREE.Fog(isDark ? 0x222b31 : 0xdfe9ec, 34, 90);
 
   // ---------- 灯光 ----------
   scene.add(new THREE.HemisphereLight(0xcfe0ee, 0x6b6258, 0.72));
@@ -94,10 +40,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   sun.position.set(14, 22, 10);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.camera.left = -28;
-  sun.shadow.camera.right = 28;
-  sun.shadow.camera.top = 28;
-  sun.shadow.camera.bottom = -28;
+  sun.shadow.camera.left = -30;
+  sun.shadow.camera.right = 30;
+  sun.shadow.camera.top = 30;
+  sun.shadow.camera.bottom = -30;
   sun.shadow.bias = -0.0006;
   scene.add(sun);
   const fill = new THREE.DirectionalLight(0xbcd4e8, 0.35);
@@ -106,127 +52,54 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   // ---------- 地面 ----------
   const ground = new THREE.Mesh(
-    new THREE.CircleGeometry(34, 56),
+    new THREE.CircleGeometry(36, 56),
     new THREE.MeshStandardMaterial({ color: isDark ? 0x2b2f31 : 0xb9c4ac, roughness: 1 })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // ---------- 护城河 ----------
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(36, 9), matWater);
-  water.rotation.x = -Math.PI / 2;
-  water.position.set(0, 0.03, -14.5);
-  water.receiveShadow = true;
-  group.add(water);
-  box(36, 0.5, 0.8, matStone, 0, 0.25, -10.0);
+  const group = new THREE.Group();
+  scene.add(group);
 
-  // ---------- 模型加载 ----------
+  // ---------- 模型加载（AI 生成整体模型） ----------
   const MODEL_BASE = '/citywallah/assets/models/';
-  const gltfCache = {};
+  const draco = new DRACOLoader().setDecoderPath(
+    'https://fastly.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/'
+  );
   const loader = new GLTFLoader();
+  loader.setDRACOLoader(draco);
 
-  function prep(obj) {
-    obj.traverse(function (o) {
-      if (o.isMesh) {
-        o.castShadow = true;
-        o.receiveShadow = true;
-      }
-    });
-    return obj;
-  }
+  const modelHolder = new THREE.Group();
+  group.add(modelHolder);
 
-  // 复用已加载的 GLTF 场景（无骨骼动画，直接克隆）
-  function acquire(name, cb) {
-    if (gltfCache[name]) {
-      cb(prep(gltfCache[name].clone()));
-      return;
-    }
-    loader.load(MODEL_BASE + name, function (gltf) {
-      gltfCache[name] = gltf.scene;
-      cb(prep(gltf.scene.clone()));
-    }, undefined, function (err) {
-      console.error('模型加载失败: ' + name, err);
-    });
-  }
-
-  // 模块尺寸（米，来自模型包围盒）：
-  // paving    4.00 × 0.16 × 4.00  石板铺地
-  // wallStra  4.10 × 2.78 × 0.66  宫墙直段（沿 X）
-  // balustrade4.26 × 1.04 × 0.26  石栏杆（沿 X）
-  // steps     4.20 × 1.15 × 2.20  台阶（沿 Z 抬升）
-  // gateTower 11.2 × 10.0 × 7.20  门楼
-
-  // ---------- 城台石平台（规整分层收分，承托门楼） ----------
-  box(13.4, 0.9, 10.2, matStone, 0, 0.45, 0);          // 下基座
-  box(12.6, 0.7, 9.4, matStone, 0, 1.25, 0);          // 上基座（收分）
-  box(12.0, 0.18, 8.8, matPave, 0, 1.69, 0);         // 台面铺砖
-
-  // ---------- 门楼：Gate Tower 立于平台中央，正面朝南(-Z) ----------
-  acquire('gate-tower.glb', function (gate) {
-    gate.position.set(0, 1.78, 0);
-    group.add(gate);
-  });
-
-  // ---------- 两侧外墙：wall-straight 规整直段 ----------
-  function addWall(x, z, rotY) {
-    acquire('wall-straight.glb', function (w) {
-      w.position.set(x, 0, z);
-      w.rotation.y = rotY;
-      group.add(w);
-    });
-  }
-  // 右侧四段（沿 X 向东）
-  for (let i = 0; i < 4; i++) {
-    addWall(6.7 + 4.1 * (i + 0.5), 0, 0);
-    addWall(-(6.7 + 4.1 * (i + 0.5)), 0, 0);
-  }
-
-  // ---------- 后侧内瓮城院落：宫墙围合 + 石板铺地 ----------
-  // 左右纵墙（沿 Z）
-  for (let i = 0; i < 2; i++) {
-    addWall(6.7, 3.0 + 4.1 * (i + 0.5), Math.PI / 2);
-    addWall(-6.7, 3.0 + 4.1 * (i + 0.5), Math.PI / 2);
-  }
-  // 后横墙（沿 X）
-  for (let i = 0; i < 3; i++) {
-    addWall(-4.1 + 4.1 * i, 11.2, 0);
-  }
-  // 院落铺地 paving 3×3
-  [-2, 0, 2].forEach(function (gx) {
-    [-2, 0, 2].forEach(function (gz) {
-      acquire('paving.glb', function (p) {
-        p.position.set(gx * 4, 0.08, 3.0 + gz * 4);
-        group.add(p);
+  loader.load(
+    MODEL_BASE + 'zhonghua-ai.glb',
+    function (gltf) {
+      const obj = gltf.scene;
+      obj.traverse(function (o) {
+        if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
       });
-    });
-  });
-
-  // ---------- 登城马道：steps 两段 + 外侧栏杆（贴平台东侧外壁） ----------
-  acquire('steps.glb', function (s1) {
-    s1.position.set(8.4, 0, -1.0);
-    group.add(s1);
-  });
-  acquire('steps.glb', function (s2) {
-    s2.position.set(8.4, 1.15, -1.0);
-    group.add(s2);
-  });
-  acquire('balustrade.glb', function (b1) {
-    b1.position.set(10.6, 0.5, -1.0);
-    b1.rotation.y = Math.PI / 2;
-    group.add(b1);
-  });
-  acquire('balustrade.glb', function (b2) {
-    b2.position.set(10.6, 1.65, -1.0);
-    b2.rotation.y = Math.PI / 2;
-    group.add(b2);
-  });
+      // 自动居中并落地，缩放到高度约 10
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const scale = 10 / Math.max(size.y, 1e-6);
+      obj.scale.setScalar(scale);
+      obj.position.x = -center.x * scale;
+      obj.position.z = -center.z * scale;
+      obj.position.y = -box.min.y * scale;
+      modelHolder.add(obj);
+    },
+    undefined,
+    function (err) { console.error('模型加载失败', err); }
+  );
 
   // ---------- 热点标注 ----------
   const spots = [
-    { key: 'tai', pos: [0, 5.6, 0], title: '主城台', desc: '分层收分的石砌基座上承门楼，正中为主城门道，两侧壁设藏兵洞；台面居高临下控制城门通道。' },
-    { key: 'weng', pos: [0, 1.6, 7.5], title: '内瓮城院落', desc: '三道内瓮城围合出的纵深空间，俯视呈“目”字形；敌军一旦深入，闸门落下便被困于瓮城之中，是明代首创的内瓮城形制。' },
-    { key: 'madao', pos: [8.4, 1.6, -1.0], title: '登城马道', desc: '城砖砌筑的台阶登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
+    { key: 'tai', pos: [0, 6.2, 0], title: '主城台', desc: '高大砖石城台上承城楼，正中为主城门道；两侧壁设藏兵洞，台面居高临下控制城门通道。' },
+    { key: 'weng', pos: [0, 1.8, 6], title: '内瓮城院落', desc: '三道内瓮城围合出的纵深空间，俯视呈“目”字形；敌军一旦深入，闸门落下便被困于瓮城之中，是明代首创的内瓮城形制。' },
+    { key: 'madao', pos: [9, 1.8, -1], title: '登城马道', desc: '城砖砌筑的台阶登城通道，可运送军需物资，也可供守军策马直登城头，是城台与城头之间的快速通道。' }
   ];
 
   const spotTitle = document.getElementById('w3d-spot-title');
@@ -289,7 +162,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 9;
-  controls.maxDistance = 52;
+  controls.maxDistance = 56;
   controls.maxPolarAngle = Math.PI * 0.48;
 
   // ---------- 点击热点 ----------
