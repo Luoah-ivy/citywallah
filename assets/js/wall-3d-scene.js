@@ -175,6 +175,18 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
         { key: 'arch', pos: [0, 3.0, -4.15], title: '单孔拱券门洞', desc: '神策门主城门为单孔拱券，门洞深邃；现存门扇为包铁皮的实木大门，钉有铆钉，厚重坚固，是明代城门防御形制的实物见证。' },
         { key: 'lou', pos: [0, 7.7, 0.4], title: '镝楼（城楼）', desc: '镝楼即城门台上的瞭望城楼。神策门镝楼为双层重檐、黑瓦深木，形制朴素，是南京明城墙中保留下来的早期城楼实例。' }
       ]
+    },
+    {
+      id: 'qingliang',
+      name: '清凉门',
+      model: 'qingliang-ai.glb',
+      cam: { pos: [0, 7, -24], target: [0, 4, 0] },
+      title: '清凉门 · 石头城下',
+      desc: '清凉门是明代南京京城十三门之一，位于城西清凉山麓，坐东朝西，是南京现存保留明代城门本体的代表性城门。主城门为单孔拱券，据《南京城墙志》记载，门券高约 8.8 米、宽约 5.87 米、进深约 16 米；台上城楼（镝楼）已不存，城顶曾留有一块凿有两个绞孔的绞关石。史载门外曾有半圆形内瓮城，今已不存，具体形制仍有研究讨论。',
+      spots: [
+        { key: 'arch', pos: [0, 6.3, -5.8], title: '单孔拱券门洞', desc: '清凉门主城门为单孔拱券结构，门洞深邃，券壁以城砖与条石砌成，门券高约 8.8 米、宽约 5.87 米、进深约 16 米，是明代城门的实物遗存。' },
+        { key: 'wall', pos: [-4.0, 5.6, -6.6], title: '明代砖石城墙', desc: '城墙以城砖与块石混砌，顶部设垛口，墙面可见历代修缮与风化痕迹；城顶原有的绞关石上凿有绞孔，用于启闭城门。' }
+      ]
     }
   ];
 
@@ -385,5 +397,15 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   loadGate(initGate);
 
   // 调试 / 自动化核验钩子（不影响正常交互）
-  window.__w3d = { camera: camera, controls: controls, scene: scene, renderer: renderer, GATES: GATES, loadGate: loadGate };
+  window.__w3d = {
+    camera: camera, controls: controls, scene: scene, renderer: renderer, GATES: GATES, loadGate: loadGate, THREE: THREE,
+    pickAt: function (nx, ny) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      const pointer = new THREE.Vector2(nx * 2 - 1, -(ny * 2 - 1));
+      const rc = new THREE.Raycaster();
+      rc.setFromCamera(pointer, camera);
+      const hits = rc.intersectObjects(modelHolder.children, true);
+      return hits.length ? hits[0].point.toArray().map(function (v) { return +v.toFixed(2); }) : null;
+    }
+  };
 })();
