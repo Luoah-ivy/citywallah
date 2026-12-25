@@ -14,7 +14,13 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   const stage = document.getElementById('wall3d-stage');
   if (!stage || typeof THREE === 'undefined') return;
 
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  function detectDark() {
+    if (document.documentElement.getAttribute('data-theme') === 'dark') return true;
+    if (document.body && document.body.classList.contains('dark-mode')) return true;
+    try { if (localStorage.getItem('dark-mode') === 'true') return true; } catch (e) {}
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  let isDark = detectDark();
 
   // ---------- 基础场景 ----------
   const scene = new THREE.Scene();
@@ -30,6 +36,62 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   renderer.toneMappingExposure = 1.06;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   stage.appendChild(renderer.domElement);
+
+  // ---------- 加载 / 进度 / 失败重试遮罩 ----------
+  const uiStyle = document.createElement('style');
+  uiStyle.textContent = [
+    '#wall3d-stage{position:relative;}',
+    '.w3d-loading{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(223,233,236,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);transition:opacity .3s ease;}',
+    'html[data-theme="dark"] .w3d-loading{background:rgba(18,24,28,.62);}',
+    '.w3d-loading.hide{opacity:0;pointer-events:none;}',
+    '.w3d-loading-card{min-width:230px;max-width:82%;padding:22px 24px;border-radius:16px;background:rgba(255,255,255,.94);color:#2b3a42;box-shadow:0 14px 44px rgba(20,40,50,.20);text-align:center;font-family:inherit;}',
+    'html[data-theme="dark"] .w3d-loading-card{background:rgba(30,38,44,.95);color:#e6edf0;}',
+    '.w3d-spinner{width:34px;height:34px;margin:0 auto 12px;border:3px solid rgba(79,127,166,.25);border-top-color:#4f7fa6;border-radius:50%;animation:w3dspin .8s linear infinite;}',
+    '@keyframes w3dspin{to{transform:rotate(360deg);}}',
+    '.w3d-loading-text{font-size:15px;font-weight:600;margin-bottom:6px;}',
+    '.w3d-loading-sub{font-size:12.5px;line-height:1.65;opacity:.72;}',
+    '.w3d-retry{margin-top:14px;padding:8px 20px;border:0;border-radius:999px;background:#4f7fa6;color:#fff;font-size:13px;cursor:pointer;}',
+    '.w3d-retry:hover{background:#426c8c;}'
+  ].join('');
+  document.head.appendChild(uiStyle);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'w3d-loading';
+  overlay.innerHTML =
+    '<div class="w3d-loading-card">' +
+    '<div class="w3d-spinner"></div>' +
+    '<div class="w3d-loading-text"></div>' +
+    '<div class="w3d-loading-sub"></div>' +
+    '<button type="button" class="w3d-retry" style="display:none">重新加载</button>' +
+    '</div>';
+  stage.appendChild(overlay);
+  const uiSpinner = overlay.querySelector('.w3d-spinner');
+  const loadingText = overlay.querySelector('.w3d-loading-text');
+  const loadingSub = overlay.querySelector('.w3d-loading-sub');
+  const retryBtn = overlay.querySelector('.w3d-retry');
+  let currentGate = null;
+  retryBtn.addEventListener('click', function () { if (currentGate) loadGate(currentGate); });
+
+  function showLoading(name) {
+    overlay.classList.remove('hide');
+    uiSpinner.style.display = 'block';
+    retryBtn.style.display = 'none';
+    loadingText.textContent = '正在载入「' + name + '」';
+    loadingSub.textContent = '模型较大，首次加载与解码可能需要一些时间…';
+  }
+  function setLoadProgress(p) {
+    if (typeof p === 'number' && isFinite(p) && p > 0 && p < 1) {
+      loadingSub.textContent = '正在下载模型… ' + Math.round(p * 100) + '%';
+    }
+  }
+  function hideLoading() { overlay.classList.add('hide'); }
+  function showLoadError(name) {
+    overlay.classList.remove('hide');
+    uiSpinner.style.display = 'none';
+    retryBtn.style.display = 'inline-block';
+    loadingText.textContent = '「' + name + '」加载失败';
+    loadingSub.textContent = '可能是网络较慢或模型解码超时，请检查网络后重试。';
+  }
 
   scene.fog = new THREE.Fog(isDark ? 0x222b31 : 0xdfe9ec, 34, 90);
 
@@ -58,6 +120,17 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
+
+  // 主题在页面脚本之后才切换时，实时同步地面与雾色
+  function applyTheme() {
+    isDark = detectDark();
+    if (scene.fog) scene.fog.color.set(isDark ? 0x222b31 : 0xdfe9ec);
+    ground.material.color.set(isDark ? 0x2b2f31 : 0xb9c4ac);
+  }
+  try {
+    new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (document.body) new MutationObserver(applyTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
 
   const group = new THREE.Group();
   scene.add(group);
@@ -89,6 +162,18 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
       spots: [
         { key: 'tai', pos: [0, 7.4, 3.2], title: '城台门楼', desc: '灰砖城台之上为绿瓦双亭式门楼，三孔券洞贯通南北，台上围栏临湖。' },
         { key: 'arch', pos: [0, 2.8, -9.6], title: '三孔券门', desc: '并排三孔拱券门洞，中间一孔略宽，旧时为入城通道，今为滨湖游览出入口。' }
+      ]
+    },
+    {
+      id: 'shence',
+      name: '神策门',
+      model: 'shence-ai.glb',
+      cam: { pos: [1.5, 6.2, -18], target: [0, 4.3, 0] },
+      title: '神策门 · 和平门',
+      desc: '神策门建于明洪武九年（1376 年），坐南朝北，位于玄武湖西北角，是南京明城墙中保留外瓮城形制的代表性城门，也保留了旧时镝楼。外瓮城随山势呈瓦刀形，瓮城门屈曲而开，便于防御；民国时期城门更名“和平门”。',
+      spots: [
+        { key: 'arch', pos: [0, 3.0, -4.15], title: '单孔拱券门洞', desc: '神策门主城门为单孔拱券，门洞深邃；现存门扇为包铁皮的实木大门，钉有铆钉，厚重坚固，是明代城门防御形制的实物见证。' },
+        { key: 'lou', pos: [0, 7.7, 0.4], title: '镝楼（城楼）', desc: '镝楼即城门台上的瞭望城楼。神策门镝楼为双层重檐、黑瓦深木，形制朴素，是南京明城墙中保留下来的早期城楼实例。' }
       ]
     }
   ];
@@ -165,7 +250,10 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     });
   }
 
+  let loadSeq = 0;
   function loadGate(gate) {
+    currentGate = gate;
+    const seq = ++loadSeq;
     // 清掉上一座城门的模型与热点
     modelHolder.children.slice().forEach(function (o) { disposeObject(o); modelHolder.remove(o); });
     // 各城门可使用独立取景机位
@@ -179,9 +267,13 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     if (spotTitle) spotTitle.textContent = gate.title;
     if (spotDesc) spotDesc.textContent = gate.desc;
 
+    showLoading(gate.name);
+
     loader.load(
       MODEL_BASE + gate.model,
       function (gltf) {
+        // 切换到其他城门后，旧请求迟到则直接丢弃并释放
+        if (seq !== loadSeq) { disposeObject(gltf.scene); return; }
         const obj = gltf.scene;
         obj.traverse(function (o) {
           if (o.isMesh) {
@@ -201,11 +293,20 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
         obj.position.z = -center.z * scale;
         obj.position.y = -box.min.y * scale;
         modelHolder.add(obj);
+        hideLoading();
         // 兜底：部分内置浏览器会节流渲染帧，模型异步加载完成后补绘一次
         renderer.render(scene, camera);
       },
-      undefined,
-      function (err) { console.error('模型加载失败', gate.model, err); }
+      function (xhr) {
+        if (seq === loadSeq && xhr && xhr.lengthComputable && xhr.total > 0) {
+          setLoadProgress(xhr.loaded / xhr.total);
+        }
+      },
+      function (err) {
+        if (seq !== loadSeq) return;
+        console.error('模型加载失败', gate.model, err);
+        showLoadError(gate.name);
+      }
     );
   }
 
@@ -282,4 +383,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   const initId = new URLSearchParams(location.search).get('gate');
   const initGate = GATES.find(function (g) { return g.id === initId; }) || GATES[0];
   loadGate(initGate);
+
+  // 调试 / 自动化核验钩子（不影响正常交互）
+  window.__w3d = { camera: camera, controls: controls, scene: scene, renderer: renderer, GATES: GATES, loadGate: loadGate };
 })();
