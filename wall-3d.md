@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "云端逛城墙"
-description: "南京明清城墙 · 中华门实景图文与 3D 示意游览：走读天下第一瓮城的城门、拱券门洞、三道内瓮城、藏兵洞与马道，并以三维模型还原城台形制。"
+description: "南京明清城墙 · 中华门实景图文与 3D 示意游览：结合实拍影像与形制资料介绍城门、拱券门洞、三道内瓮城、藏兵洞与马道，附一个三维城台示意模型。"
 permalink: /wall-3d/
 ---
 
@@ -153,6 +153,10 @@ permalink: /wall-3d/
   <!-- 六、3D 城台示意 -->
   <section class="wt-section" id="model3d">
     <div class="wt-media wt-3d-stage-wrap">
+      <div class="wt-gate-switch" role="tablist" aria-label="切换城门">
+        <button type="button" class="wt-gate-btn on" data-gate="zhonghua">中华门</button>
+        <button type="button" class="wt-gate-btn" data-gate="xuanwu">玄武门</button>
+      </div>
       <div id="wall3d-stage" class="wt-3d-stage"></div>
       <aside class="wt-3d-card" aria-live="polite">
         <h3 id="w3d-spot-title">3D 城台示意</h3>
@@ -162,7 +166,7 @@ permalink: /wall-3d/
     <div class="wt-text">
       <h2>六、3D 城台示意</h2>
       <p>
-        配合上方实拍影像，这里以三维模型还原城台、拱券门洞、三道内瓮城、城楼、城墙垛口与藏兵洞的
+        配合上方实拍影像，这里以三维模型示意呈现城台、拱券门洞、三道内瓮城、城楼、城墙垛口与藏兵洞的
         相对位置关系。场景可自由拖拽旋转、滚轮缩放；点击场景里的标注点，即可查看对应防御节点。
       </p>
       <p class="wt-note">
@@ -357,6 +361,15 @@ permalink: /wall-3d/
 
   /* 3D 场景 */
   .wt-3d-stage-wrap { position: relative; }
+  .wt-gate-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .wt-gate-btn {
+    background: rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1px solid rgba(120, 155, 180, 0.3); color: #2b3540;
+    border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .wt-gate-btn.on { background: var(--primary-color, #5e8fae); color: #fff; border-color: transparent; }
   .wt-3d-stage {
     width: 100%;
     height: 420px;
@@ -439,6 +452,7 @@ permalink: /wall-3d/
   html[data-theme="dark"] .wt-nav a,
   html[data-theme="dark"] .wt-spot-card,
   html[data-theme="dark"] .wt-3d-card,
+  html[data-theme="dark"] .wt-gate-btn,
   html[data-theme="dark"] .wt-stat-card { background: rgba(26, 33, 42, 0.82); color: #eee; border-color: rgba(255,255,255,0.14); }
   html[data-theme="dark"] .wt-nav a:hover { background: rgba(40, 50, 60, 0.95); }
   html[data-theme="dark"] .wt-hero, html[data-theme="dark"] .wt-media { border-color: rgba(255,255,255,0.12); }
@@ -531,4 +545,4 @@ permalink: /wall-3d/
   }
 }
 </script>
-<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=23"></script>
+<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=24"></script>
