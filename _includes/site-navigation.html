@@ -47,9 +47,11 @@
       <span class="hamburger-line"></span>
     </button>
 
+    <!-- Desktop right-side actions: theme toggle + social links -->
+    <div class="nav-actions">
     <!-- Desktop Theme Toggle Switch -->
-    <button 
-      class="theme-toggle theme-toggle-desktop" 
+    <button
+      class="theme-toggle theme-toggle-desktop"
       id="theme-toggle"
       aria-label="Toggle dark mode"
       aria-pressed="false"
@@ -79,6 +81,7 @@
       {% endfor %}
     </div>
     {% endif %}
+    </div><!-- /.nav-actions -->
   </div>
 
   <!-- Mobile Menu Overlay -->
@@ -149,5 +152,65 @@
   .mobile-nav-link { padding: 0.375rem 0; }
   @media (max-width: 767px) {
     .nav-menu-desktop { display: none; }
+  }
+
+  /* 修复桌面端：主题开关绝对居中会压住中间菜单（穿模）。
+     改为 左面包屑 / 中菜单 / 右操作区 三列网格，主题开关回到文档流。 */
+  @media (min-width: 768px) {
+    .site-navigation .nav-container {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem;
+    }
+    .site-navigation .nav-path {
+      justify-self: start;
+      min-width: 0;
+    }
+    .site-navigation .nav-menu-desktop {
+      justify-self: center;
+      display: flex !important;
+      align-items: center;
+      gap: 1.1rem;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+    .site-navigation .nav-actions {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+    .site-navigation .theme-toggle-desktop {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      transform: none !important;
+      flex: 0 0 auto;
+    }
+    .site-navigation .theme-toggle-desktop:active {
+      transform: scale(0.95) !important;
+    }
+    .site-navigation .nav-social-desktop { flex: 0 0 auto; }
+  }
+
+  /* 中等宽度收紧间距，避免菜单与右侧操作区拥挤 */
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .site-navigation .nav-menu-desktop { gap: 0.7rem; }
+    .site-navigation .nav-menu-desktop .nav-link { font-size: 0.85rem; }
+    .site-navigation .nav-social .social-label { display: none; }
+    .site-navigation .nav-path .nav-current { max-width: 140px; }
+    .site-navigation .nav-actions { gap: 0.7rem; }
+  }
+
+  /* 移动端：回到两端布局，隐藏右侧操作区（汉堡菜单内已有主题/社交） */
+  @media (max-width: 767px) {
+    .site-navigation .nav-container {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-navigation .nav-actions { display: none !important; }
   }
 </style>
