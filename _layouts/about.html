@@ -35,15 +35,15 @@ layout: default
         <!-- 3D Wall Entry -->
         <section class="wall3d-entry">
             <div class="wall3d-entry-body">
-                <h2 class="section-title">云端逛城墙 · 实景与 3D 游览</h2>
-                <p class="section-description">以中华门瓮城为核心：航拍实拍影像走读城门、拱券门洞、三道内瓮城、藏兵洞与马道，并配可交互的三维城台示意。</p>
+                <h2 class="section-title">云端逛城墙 · 图文与 3D 示意</h2>
+                <p class="section-description">以中华门瓮城为例，结合实拍照片与形制资料，介绍城门、拱券门洞、内瓮城、藏兵洞与马道，并附一个可交互的三维城台示意模型。</p>
                 <a href="{{ '/wall-3d/' | relative_url }}" class="section-button">
                     进入云端游览
                     <span class="btn-icon">→</span>
                 </a>
             </div>
             <div class="wall3d-entry-visual" aria-hidden="true">
-                <i class="fa-solid fa-landmark"></i>
+                <img src="{{ '/assets/images/wall/zhonghua-gate-jaksha.jpg' | relative_url }}" alt="" loading="lazy" decoding="async" />
             </div>
         </section>
 
@@ -85,23 +85,32 @@ layout: default
     margin-bottom: 2rem;
     padding: 1.5rem 1.75rem;
     border-radius: 20px;
-    background: linear-gradient(135deg, rgba(94, 143, 174, 0.12), rgba(94, 143, 174, 0.04));
-    border: 1px solid rgba(120, 155, 180, 0.25);
-    box-shadow: 0 12px 30px rgba(60, 84, 102, 0.12);
+    background: linear-gradient(135deg, rgba(94, 143, 174, 0.14), rgba(94, 143, 174, 0.05));
+    border: 1px solid rgba(120, 155, 180, 0.28);
+    box-shadow: 0 14px 34px rgba(60, 84, 102, 0.14);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .wall3d-entry-body { flex: 1; }
+  .wall3d-entry:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(60, 84, 102, 0.18);
+  }
+  .wall3d-entry-body { flex: 1; min-width: 0; }
   .wall3d-entry-body .section-title { margin-bottom: 8px; }
   .wall3d-entry-body .section-description { margin-bottom: 14px; }
   .wall3d-entry-visual {
-    flex: 0 0 200px;
+    flex: 0 0 210px;
     height: 150px;
     border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow: hidden;
     background: linear-gradient(160deg, #dfe9ec, #c3d6dc);
+    border: 1px solid rgba(120, 155, 180, 0.25);
   }
-  .wall3d-entry-visual i { font-size: 3rem; color: var(--primary-color, #5e8fae); }
+  .wall3d-entry-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   html[data-theme="dark"] .wall3d-entry { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); }
   html[data-theme="dark"] .wall3d-entry-visual { background: linear-gradient(160deg, #26313a, #1d272e); }
   @media (max-width: 600px) {
