@@ -156,6 +156,7 @@ permalink: /wall-3d/
       <div class="wt-gate-switch" role="tablist" aria-label="切换城门">
         <button type="button" class="wt-gate-btn on" data-gate="zhonghua">中华门</button>
         <button type="button" class="wt-gate-btn" data-gate="xuanwu">玄武门</button>
+        <button type="button" class="wt-gate-btn" data-gate="shence">神策门</button>
       </div>
       <div id="wall3d-stage" class="wt-3d-stage"></div>
       <aside class="wt-3d-card" aria-live="polite">
@@ -166,13 +167,25 @@ permalink: /wall-3d/
     <div class="wt-text">
       <h2>六、3D 城台示意</h2>
       <p>
-        配合上方实拍影像，这里以三维模型示意呈现城台、拱券门洞、三道内瓮城、城楼、城墙垛口与藏兵洞的
-        相对位置关系。场景可自由拖拽旋转、滚轮缩放；点击场景里的标注点，即可查看对应防御节点。
+        这里用三维模型示意呈现南京明城墙三座代表性城门：<strong>中华门</strong>（内瓮城与藏兵洞）、
+        <strong>玄武门</strong>（三孔券门与台上门楼）、<strong>神策门（和平门）</strong>（单孔拱券、外瓮城与镝楼）。
+        可在上方按钮切换城门，拖拽旋转、滚轮缩放，点击场景中的标注点查看对应结构说明。
       </p>
       <p class="wt-note">
-        说明：本场景是依据公开形制数据与中华门实景照片、瓮城航拍图生成的比例示意模型，用于课堂研究展示，并非测绘级的文物复原；
-        模型由 AI 多视图生成后经减面压缩，建筑细部、比例与真实遗存存在差异。
+        说明：以上模型依据公开形制资料与实景照片，由 AI 图生 3D 生成并经压缩，仅作课堂研究的比例示意，
+        并非测绘级文物复原；建筑细部、比例与周边环境和真实遗存存在差异，城墙与瓮城的完整格局请以实景及权威资料为准。
       </p>
+      <div class="wt-gate-more">
+        <h3>为什么选这三座门？</h3>
+        <ul>
+          <li><strong>中华门（聚宝门）</strong>：城南正门，明代内瓮城与藏兵洞的代表，规模最大、结构最复杂。</li>
+          <li><strong>玄武门</strong>：1931 年为连通玄武湖辟开的三孔券门，1984 年在台上重建绿瓦双亭式门楼，是城北滨湖游览入口。</li>
+          <li><strong>神策门（和平门）</strong>：明洪武九年（1376 年）建成，坐南朝北，是南京现存少数保留外瓮城与旧时镝楼的城门；外瓮城随山势呈瓦刀形，瓮城门屈曲而开。</li>
+        </ul>
+        <p class="wt-note">
+          注：城门名称、更名年代及“唯一 / 现存”等表述以南京市城墙保护管理中心等权威资料为准；不同资料对和平门更名年份记载略有出入，本页取“民国时期更名”的稳妥说法。
+        </p>
+      </div>
     </div>
   </section>
 
@@ -545,4 +558,4 @@ permalink: /wall-3d/
   }
 }
 </script>
-<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=24"></script>
+<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=25"></script>
