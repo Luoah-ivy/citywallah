@@ -1321,6 +1321,61 @@
       else renderAlbumsView();
     }
 
+    // ===== 加载优先级：当前曲立即加载；列表循环时后台预载顺序上的下一首 =====
+    // 模板里的 <audio> 已带 preload="auto"，这里再显式兜底，保证选中的当前曲优先加载。
+    audio.preload = "auto";
+
+    // 隐藏的预载元素：提前把“下一首”拉进浏览器 HTTP 缓存，切歌时主 audio 直接命中缓存。
+    var prefetchAudio = new Audio();
+    prefetchAudio.preload = "auto";
+    // 与主 audio 的 crossorigin="anonymous" 保持一致，避免 CORS 模式不同导致缓存不共享。
+    prefetchAudio.crossOrigin = "anonymous";
+    prefetchAudio.setAttribute("aria-hidden", "true");
+    prefetchAudio.style.position = "absolute";
+    prefetchAudio.style.width = "1px";
+    prefetchAudio.style.height = "1px";
+    prefetchAudio.style.opacity = "0";
+    prefetchAudio.style.pointerEvents = "none";
+    prefetchAudio.style.left = "-9999px";
+    if (document.body) document.body.appendChild(prefetchAudio);
+
+    var prefetchTimer = null;
+    var prefetchToken = 0;
+    var prefetchIndex = -1;
+
+    function saveDataSaver() {
+      try { return !!(navigator.connection && navigator.connection.saveData); }
+      catch (e) { return false; }
+    }
+
+    // 作废当前预载：清掉等待定时器、释放预载元素；已下载的响应仍留在 HTTP 缓存中。
+    function cancelPrefetch() {
+      prefetchToken++;
+      if (prefetchTimer !== null) { clearTimeout(prefetchTimer); prefetchTimer = null; }
+      prefetchIndex = -1;
+      try { prefetchAudio.pause(); } catch (e) {}
+      prefetchAudio.removeAttribute("src");
+      try { prefetchAudio.load(); } catch (e) {}
+    }
+
+    // 仅在“列表循环”且当前曲已真正出声后，延迟预载顺序上的下一首，避免和当前曲抢首帧。
+    // 单曲循环仍是当前曲，无需预载；随机播放的下一首不确定，不提前下载；省流模式也不预载。
+    function schedulePrefetch() {
+      if (mode !== "list" || saveDataSaver()) { cancelPrefetch(); return; }
+      if (audio.paused || TRACKS.length <= 1) return;
+      var target = (current + 1) % TRACKS.length;
+      if (target === current) return;
+      if (prefetchTimer !== null || prefetchIndex === target) return; // 已安排或已在预载同一首
+      var token = prefetchToken;
+      prefetchTimer = setTimeout(function () {
+        prefetchTimer = null;
+        if (token !== prefetchToken || mode !== "list" || audio.paused) return;
+        prefetchIndex = target;
+        prefetchAudio.src = audioBase + TRACKS[target].file;
+        prefetchAudio.load();
+      }, 1200);
+    }
+
     function loadTrack(index) {
       current = (index + TRACKS.length) % TRACKS.length;
       var track = TRACKS[current];
@@ -1338,6 +1393,8 @@
       renderList();
       renderLyrics();
       saveState();
+      // 切歌后作废旧的下一首预载；新曲出声后由 playing 事件重新安排预载。
+      cancelPrefetch();
     }
 
     function openPanel() {
@@ -1391,6 +1448,8 @@
       mode = MODES[(idx + 1) % MODES.length];
       updateModeIcon();
       saveState();
+      // 切到列表循环则安排预载；切到单曲/随机则释放已有预载。
+      schedulePrefetch();
     }
 
     function randomIndex() {
@@ -1464,7 +1523,7 @@
     });
 
     // 音频真正就绪并开始出声（playing）才转动唱片；缓冲未完成前不转
-    audio.addEventListener("playing", function () { startSpin(); });
+    audio.addEventListener("playing", function () { startSpin(); schedulePrefetch(); });
     // 缓冲等待时暂停旋转
     audio.addEventListener("waiting", function () { stopSpin(); });
 
