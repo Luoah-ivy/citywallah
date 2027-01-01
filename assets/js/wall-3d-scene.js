@@ -111,6 +111,11 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   const fill = new THREE.DirectionalLight(0xbcd4e8, 0.35);
   fill.position.set(-12, 10, -14);
   scene.add(fill);
+  // 中山门三孔正面朝 -Z，而主光偏 +Z；单独补一盏正面冷光，避免正面砖券过暗（仅该门显示）
+  const zsFrontFill = new THREE.DirectionalLight(0xdcecff, 0.95);
+  zsFrontFill.position.set(-8, 13, -28);
+  zsFrontFill.visible = false;
+  scene.add(zsFrontFill);
 
   // ---------- 地面 ----------
   const ground = new THREE.Mesh(
@@ -180,7 +185,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
       id: 'zhongshan',
       name: '中山门',
       model: 'zhongshan-ai.glb',
-      cam: { pos: [-11, 8.5, -44], target: [0, 4.4, 0] },
+      cam: { pos: [-10, 8, -40], target: [0, 4.3, 0] },
       title: '中山门 · 朝阳门',
       desc: '中山门旧称朝阳门，是明代南京都城东门，因最先迎日而得名。1928 年为迎孙中山灵柩奉安中山陵，拆除原朝阳门与瓮城，1931 年改筑为三孔多跨连拱券门：中券宽约 10 米、高约 10.5 米，两侧券门略小，城门进深约 15 米。原城楼在近代战火中损毁，今所见三孔券门主要为民国时期改筑的遗存。',
       spots: [
@@ -278,6 +283,8 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   function loadGate(gate) {
     currentGate = gate;
     const seq = ++loadSeq;
+    // 中山门使用专属正面补光，其余城门恢复默认光照
+    zsFrontFill.visible = (gate.id === 'zhongshan');
     // 清掉上一座城门的模型与热点
     modelHolder.children.slice().forEach(function (o) { disposeObject(o); modelHolder.remove(o); });
     // 各城门可使用独立取景机位
@@ -406,6 +413,8 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
   // 默认加载第一座城门（可用 ?gate=xuanwu 指定初始城门，便于调试）
   const initId = new URLSearchParams(location.search).get('gate');
   const initGate = GATES.find(function (g) { return g.id === initId; }) || GATES[0];
+  // 直达指定城门时，同步顶部切换按钮的高亮状态
+  gateBtns.forEach(function (b) { b.classList.toggle('on', b.dataset.gate === initGate.id); });
   loadGate(initGate);
 
   // 调试 / 自动化核验钩子（不影响正常交互）
