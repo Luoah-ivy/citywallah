@@ -276,6 +276,16 @@ layout: default
     .wall3d-entry { grid-template-columns: 1fr; gap: 22px; padding: 24px; border-radius: 20px; }
     .wall3d-entry-visual { aspect-ratio: 16 / 10; order: 2; }
     .wall3d-entry-cta { width: 100%; justify-content: center; }
+    .wall3d-entry-cap {
+      top: 12px;
+      bottom: auto;
+      left: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(20, 40, 54, 0.42);
+      backdrop-filter: blur(8px);
+      text-shadow: none;
+    }
   }
   @media (max-width: 480px) {
     .wall3d-entry { padding: 20px; margin-bottom: 1.75rem; }
