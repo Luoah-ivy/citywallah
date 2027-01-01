@@ -77,7 +77,11 @@
 </div>
 
 <audio id="mp-audio" preload="auto" crossorigin="anonymous"></audio>
-<script>window.MP_BASE = "{{ '/assets' | relative_url }}";</script>
+<script>
+  window.MP_BASE = "{{ '/assets' | relative_url }}";
+  // 音频源走国内对象存储（阿里云 OSS 上海）；若要切回站点本地 /assets/audio/，删除下一行即可
+  window.MP_AUDIO_BASE = "https://luoah-citywallah-audio.oss-cn-shanghai.aliyuncs.com/audio/";
+</script>
 
 <style>
   :root {

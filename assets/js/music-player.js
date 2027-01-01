@@ -1032,8 +1032,13 @@
 
     if (!audio || !fab || !panel) return;
 
-    var audioBase = (window.MP_BASE || "/assets") + "/audio/";
-    var coverBase = (window.MP_BASE || "/assets") + "/images/covers/";
+    var localBase = window.MP_BASE || "/assets";
+    // 音频可单独指向国内对象存储/CDN：配置 window.MP_AUDIO_BASE（完整基址，结尾斜杠可省略）；
+    // 未配置时仍走站点本地 /assets/audio/。封面始终走站点本地，不受影响。
+    var audioBase = window.MP_AUDIO_BASE
+      ? String(window.MP_AUDIO_BASE).replace(/\/?$/, "/")
+      : localBase + "/audio/";
+    var coverBase = localBase + "/images/covers/";
     var current = 0;
     var compact = true;
     var query = "";
