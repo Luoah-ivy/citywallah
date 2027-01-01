@@ -157,6 +157,7 @@ permalink: /wall-3d/
         <button type="button" class="wt-gate-btn on" data-gate="zhonghua">中华门</button>
         <button type="button" class="wt-gate-btn" data-gate="xuanwu">玄武门</button>
         <button type="button" class="wt-gate-btn" data-gate="shence">神策门</button>
+        <button type="button" class="wt-gate-btn" data-gate="zhongshan">中山门</button>
         <button type="button" class="wt-gate-btn" data-gate="qingliang">清凉门</button>
       </div>
       <div id="wall3d-stage" class="wt-3d-stage"></div>
@@ -168,8 +169,9 @@ permalink: /wall-3d/
     <div class="wt-text">
       <h2>六、3D 城台示意</h2>
       <p>
-        这里用三维模型示意呈现南京明城墙四座代表性城门：<strong>中华门</strong>（内瓮城与藏兵洞）、
+        这里用三维模型示意呈现南京明城墙五座代表性城门：<strong>中华门</strong>（内瓮城与藏兵洞）、
         <strong>玄武门</strong>（三孔券门与台上门楼）、<strong>神策门（和平门）</strong>（单孔拱券、外瓮城与镝楼）、
+        <strong>中山门（朝阳门）</strong>（1931 年改筑的三孔连拱券门，旧为明代都城东门）、
         <strong>清凉门</strong>（明代单孔拱券、砖石城墙与垛口）。
         可在上方按钮切换城门，拖拽旋转、滚轮缩放，点击场景中的标注点查看对应结构说明。
       </p>
@@ -178,11 +180,12 @@ permalink: /wall-3d/
         并非测绘级文物复原；建筑细部、比例与周边环境和真实遗存存在差异，城墙与瓮城的完整格局请以实景及权威资料为准。
       </p>
       <div class="wt-gate-more">
-        <h3>为什么选这四座门？</h3>
+        <h3>为什么选这五座门？</h3>
         <ul>
           <li><strong>中华门（聚宝门）</strong>：城南正门，明代内瓮城与藏兵洞的代表，规模最大、结构最复杂。</li>
           <li><strong>玄武门</strong>：1931 年为连通玄武湖辟开的三孔券门，1984 年在台上重建绿瓦双亭式门楼，是城北滨湖游览入口。</li>
           <li><strong>神策门（和平门）</strong>：明洪武九年（1376 年）建成，坐南朝北，是南京现存少数保留外瓮城与旧时镝楼的城门；外瓮城随山势呈瓦刀形，瓮城门屈曲而开。</li>
+          <li><strong>中山门（朝阳门）</strong>：旧称朝阳门，为明代南京都城东门；1928—1931 年为迎奉孙中山灵柩安葬中山陵，拆除旧朝阳门与瓮城、改筑为三孔多跨连拱券门，中券高大、两侧略小，是民国时期城门改造的代表性遗存。</li>
           <li><strong>清凉门</strong>：明代京城十三门之一，位于城西清凉山麓，单孔拱券、台上城楼已不存，是南京现存保留明代城门本体的代表性城门；门外旧有半圆形内瓮城，今已不存，具体形制仍有研究讨论。</li>
         </ul>
         <p class="wt-note">
@@ -561,4 +564,4 @@ permalink: /wall-3d/
   }
 }
 </script>
-<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=26"></script>
+<script type="module" src="{{ '/assets/js/wall-3d-scene.js' | relative_url }}?v=27"></script>
